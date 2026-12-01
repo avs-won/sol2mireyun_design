@@ -37,7 +37,7 @@ export default function AffiliatePage({ slug, locale }: Props) {
           servicesTitle: "핵심 전문 영역",
           highlightsTitle: "차별화된 강점",
           channelsTitle: "공식 채널 및 상담",
-          channelsLead: "각 사업의 전문성과 소식을 독립 채널로 전합니다. 정식 오픈과 동시에 공식 SNS와 상담이 연결됩니다.",
+          channelsLead: "전화와 이메일로 문의하실 수 있습니다. 사업별 소셜 채널은 연결을 준비하고 있습니다.",
           groupConsultBtn: "그룹 온라인 상담으로 이동",
           otherTitle: "미래연 그룹의 다른 사업",
           openNewTab: "새 탭 열기 ↗",
@@ -51,7 +51,7 @@ export default function AffiliatePage({ slug, locale }: Props) {
           servicesTitle: "Core Practice Areas",
           highlightsTitle: "Distinctive Strengths",
           channelsTitle: "Dedicated Channels & Inquiry",
-          channelsLead: "Each company maintains independent social channels and specialist support, activating upon launch.",
+          channelsLead: "Please contact us by phone or email. Dedicated social channels are being prepared.",
           groupConsultBtn: "Go to Online Consultation",
           otherTitle: "Other Mireyun Group Companies",
           openNewTab: "Open Site ↗",
@@ -107,6 +107,9 @@ export default function AffiliatePage({ slug, locale }: Props) {
       </header>
 
       <main id="main">
+        <p className="bg-surface px-5 py-3 text-center text-[13px] leading-relaxed text-fg-soft">
+          {locale === "ko" ? "사업별 홈페이지 검토 시안입니다. 콘텐츠와 채널은 확인 후 보완될 예정입니다." : "Business website preview. Content and channels are subject to review."}
+        </p>
         {/* 풀블리드 시네마틱 딥 컬러 히어로 */}
         <section
           id="aff-overview"

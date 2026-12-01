@@ -141,7 +141,7 @@ export default function Hero({ locale }: Props) {
 
       {/* 하단 중앙 스크롤 유도 빔 */}
       <a
-        href="#vision"
+        href="#affiliates"
         aria-label={t.scrollLabel}
         className="group absolute bottom-[78px] left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2.5 sm:flex"
       >
