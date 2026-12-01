@@ -57,7 +57,7 @@ export const affiliates: AffiliateData[] = [
       text: "#a8e6cc",
       surface: "#0b1713",
       border: "rgba(42, 139, 102, 0.3)",
-      image: "/v5/aff-ip.jpg",
+      image: "/v5/mirae-ip.jpg",
     },
     stepNo: "01",
     stepRole: {
@@ -210,7 +210,7 @@ export const affiliates: AffiliateData[] = [
       text: "#a6ceff",
       surface: "#0a1220",
       border: "rgba(59, 130, 214, 0.3)",
-      image: "/v5/aff-biz.jpg",
+      image: "/v5/mirae-biz.jpg",
     },
     stepNo: "02",
     stepRole: {
@@ -363,7 +363,7 @@ export const affiliates: AffiliateData[] = [
       text: "#f5b4ca",
       surface: "#170b11",
       border: "rgba(201, 82, 122, 0.3)",
-      image: "/v5/aff-dream.jpg",
+      image: "/v5/mirae-dream.jpg",
     },
     stepNo: "03",
     stepRole: {

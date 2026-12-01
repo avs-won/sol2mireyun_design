@@ -56,20 +56,32 @@ export default function Header({ locale }: Props) {
         {t.skipToMain}
       </a>
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[110] flex justify-center px-4 sm:px-6">
+      <header
+        className={`pointer-events-none fixed inset-x-0 top-0 z-[110] flex justify-center transition-all duration-300 ${
+          compact ? "px-4 sm:px-6" : "px-0"
+        }`}
+      >
+        {/* 최상단에서만 뒷 영상과 경계 없이 부드럽게 이어지는 풀와이드 상단 페이드 */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none fixed inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#07090f]/70 via-[#07090f]/28 to-transparent transition-opacity duration-500 ${
+            compact ? "opacity-0" : "opacity-100"
+          }`}
+        />
+
         <motion.div
           layout
-          initial={{ marginTop: 0, maxWidth: 1440, borderRadius: 0 }}
+          initial={{ marginTop: 0, borderRadius: 0 }}
           animate={{
             marginTop: compact ? 14 : 0,
-            maxWidth: compact ? 980 : 1440,
+            maxWidth: compact ? 1020 : 2560,
             borderRadius: compact ? 9999 : 0,
           }}
           transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.8 }}
           className={`pointer-events-auto relative flex w-full items-center justify-between gap-4 transition-colors duration-300 ${
             compact
-              ? "h-[60px] border border-white/15 bg-[#0b0f18]/84 px-5 shadow-[0_14px_40px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:px-6"
-              : "h-[var(--header-h)] border-b border-transparent bg-gradient-to-b from-black/55 to-transparent px-2 sm:px-6"
+              ? "h-[60px] border border-white/14 bg-[#0b0f18]/86 px-5 shadow-[0_14px_40px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:px-6"
+              : "h-[var(--header-h)] border-b border-white/[0.08] bg-transparent px-[var(--gutter)]"
           }`}
         >
           {/* 스크롤 수축 시 하단 미세 골드 림 라이트 */}
@@ -157,31 +169,25 @@ export default function Header({ locale }: Props) {
               </a>
             </div>
 
-            {/* Aceternity Moving Border 스타일 회전 빛 테두리 그룹사 버튼 */}
+            {/* 절제된 글래스 스타일 그룹사 버튼 (뒷 영상과 자연스럽게 조화) */}
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label={t.affiliatesDrawerTitle}
-              className="group relative inline-flex min-h-9 overflow-hidden rounded-full p-[1.5px] transition-transform duration-200 active:scale-95"
+              className="group inline-flex min-h-9 items-center gap-2 rounded-full border border-white/22 bg-white/[0.07] px-3.5 py-1.5 text-[13px] font-semibold text-fg backdrop-blur-md transition-all duration-200 hover:border-accent/70 hover:bg-white/[0.14] active:scale-95"
             >
-              <span
-                aria-hidden="true"
-                className="v5-moving-border-ring absolute inset-[-120%] bg-[conic-gradient(from_0deg,transparent_0_240deg,#d4b475_300deg,#fff3d6_335deg,transparent_360deg)] opacity-80 group-hover:opacity-100"
-              />
-              <span className="relative inline-flex items-center gap-2 rounded-full bg-[#0d121d] px-3.5 py-1.5 text-[13px] font-semibold text-fg transition-colors group-hover:bg-[#151d2e]">
-                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" className="shrink-0 text-accent-soft">
-                  <circle cx="3" cy="3" r="1.4" fill="currentColor" />
-                  <circle cx="8" cy="3" r="1.4" fill="currentColor" />
-                  <circle cx="13" cy="3" r="1.4" fill="currentColor" />
-                  <circle cx="3" cy="8" r="1.4" fill="currentColor" />
-                  <circle cx="8" cy="8" r="1.4" fill="currentColor" />
-                  <circle cx="13" cy="8" r="1.4" fill="currentColor" />
-                  <circle cx="3" cy="13" r="1.4" fill="currentColor" />
-                  <circle cx="8" cy="13" r="1.4" fill="currentColor" />
-                  <circle cx="13" cy="13" r="1.4" fill="currentColor" />
-                </svg>
-                <span className="hidden sm:inline">{t.affiliatesBtn}</span>
-              </span>
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" className="shrink-0 text-accent-soft">
+                <circle cx="3" cy="3" r="1.4" fill="currentColor" />
+                <circle cx="8" cy="3" r="1.4" fill="currentColor" />
+                <circle cx="13" cy="3" r="1.4" fill="currentColor" />
+                <circle cx="3" cy="8" r="1.4" fill="currentColor" />
+                <circle cx="8" cy="8" r="1.4" fill="currentColor" />
+                <circle cx="13" cy="8" r="1.4" fill="currentColor" />
+                <circle cx="3" cy="13" r="1.4" fill="currentColor" />
+                <circle cx="8" cy="13" r="1.4" fill="currentColor" />
+                <circle cx="13" cy="13" r="1.4" fill="currentColor" />
+              </svg>
+              <span className="hidden sm:inline">{t.affiliatesBtn}</span>
             </button>
 
             <button

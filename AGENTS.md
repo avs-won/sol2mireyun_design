@@ -7,3 +7,177 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+---
+
+# 미래연 그룹 홈페이지 리뉴얼 — AI 에이전트 공용 지침 & 작업 인수인계 (`AGENTS.md`)
+
+> 이 문서는 **Antigravity, Claude Code, Codex, Cursor 등 어떤 AI 코딩 툴로 전환하더라도 맥락 손실 없이 이어서 작업**하기 위한 단일 진실 공급원(Single Source of Truth)입니다.
+
+---
+
+## 1. AI 에이전트 필수 운영 규칙
+
+1. **언어**: 모든 설명, 문서, 커밋 메시지, 작업 로그는 **한국어**로 작성합니다.
+2. **작업 후 인수인계 의무 (매우 중요)**:
+   - 의미 있는 코드 변경, 의사결정, 외부 커뮤니케이션 정리, 배포 작업이 끝나면 **반드시 이 파일 하단의 `## 6. 현재 상태 및 다음 할 일`과 `## 7. 작업 인수인계 로그 (Handoff Log)`를 최신화**하세요.
+   - 다음 AI 에이전트가 즉시 이어받을 수 있도록 변경한 파일, 확인한 명령/빌드 결과, 남은 TODO와 주의사항을 간결하게 남깁니다.
+3. **Next.js 16 상단 규칙 유지**: 맨 위 `<!-- BEGIN:nextjs-agent-rules -->` ~ `<!-- END:nextjs-agent-rules -->` 블록은 `next dev`가 자동 관리하므로 삭제하거나 수정하지 마세요.
+4. **시안 격리 아키텍처 준수**:
+   - 이 프로젝트는 하나의 Next.js 앱 안에 여러 디자인 시안(`v2`, `v3`, `v4`, `v5`)을 공존시키는 구조입니다.
+   - 각 시안은 독립된 루트 레이아웃(`src/app/(vN)/layout.tsx`)과 격리된 CSS(`vN.css`의 `@source`)를 사용하므로 다른 시안의 스타일·폰트·모션에 영향을 주지 마세요.
+   - 공용 문구·사실 정보는 `src/content/`에서 관리하고, 시안 목록과 하단 전환 버튼(`DraftSwitcher`)은 `src/lib/drafts.ts`에서 단일 관리합니다.
+5. **검수 배포 보안/마스킹 규칙**:
+   - 시안 공유용 정적 배포(`DEPLOY_TARGET=pages`, `scripts/deploy-draft.mjs`)는 연락처/개인정보 마스킹 및 실제 메일 발송 비활성화 상태를 유지해야 합니다.
+   - 실제 상담 폼 발송(`/api/contact`, Resend)은 정식 오픈 환경에서만 환경변수(`RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`)를 연결합니다.
+
+---
+
+## 2. 기술 스택 및 핵심 명령어
+
+- **프레임워크**: Next.js 16.4 (`App Router`, Turbopack), React 19, TypeScript 5, Tailwind CSS 4 (`@tailwindcss/turbopack`)
+- **모션/인터랙션**: GSAP 3.15 (`@gsap/react`, ScrollTrigger, SplitText), Lenis 1.3, Motion 14
+- **폰트**: Pretendard(로컬 번들 포함) 및 시안별 전용 서체
+- **주요 명령어** (`mireyun-web` 폴더 기준):
+  - 개발 서버: `npm run dev` (`http://localhost:3000`)
+  - 프로덕션 빌드: `npm run build`
+  - 린트: `npm run lint`
+  - GitHub Pages 정적 배포: `drafts-unified` 또는 `main` 브랜치 push 시 `.github/workflows/deploy-draft.yml`이 `scripts/deploy-draft.mjs`를 실행해 `gh-pages` 브랜치에 자동 배포
+
+---
+
+## 3. 클라이언트 요구사항 요약 (11/20 & 11/28 미팅 기준)
+
+### 3-1. 사이트 구조 (총 4개 사이트)
+- **그룹 대표 홈페이지** 1개 + **사업별 독립 홈페이지** 3개 연결 구조 (레퍼런스: 기흥그룹 `https://kiheunggroup.com/`)
+  1. 미래연 그룹 대표 홈페이지
+  2. 국제특허법률사무소 미래연 (`/v5/ip`)
+  3. ㈜솔투미래연 (`/v5/biz`)
+  4. 사단법인 꿈을 키우는 세상 (`/v5/dream`)
+- **이동 방식**: 그룹 홈페이지에서 각 사업별 홈페이지 이동 시 **기존 탭이 사라지지 않고 새 탭(`target="_blank"`)으로 독립 오픈** 요청.
+- 각 사업별 홈페이지는 서로 다른 디자인·콘텐츠·SNS 연결 구조를 가짐.
+
+### 3-2. 브랜드 컬러 & 톤앤매너
+- 특허법률사무소: 기존 연두색 → **딥그린** 등 깊고 세련된 톤으로 발전 가능
+- ㈜솔투미래연: **파란색 / 딥네이비** 계열
+- 사단법인 꿈을 키우는 세상: 기존 핑크 → **버건디 / 로즈** 등 세련된 톤으로 발전 가능
+- 그룹 대표 컬러: **아직 미정** (시안 통해 제안 필요)
+- 벤치마킹: 기흥그룹(그룹-계열사 연결 구조), 한화그룹(현대적 대형 비주얼·여백·철학 표현), 특허법인 BLT(보수적 특허법인 탈피, 현대적 전문기업 이미지)
+
+### 3-3. 콘텐츠 & 정체성
+- **수치 강조 지양**: 기존 72건 수행실적을 삭제할 필요는 없으나, 숫자를 메인에 크게 강조하면 대형 특허법인과 비교될 수 있으므로 지양.
+- **핵심 강조 포인트**:
+  - 그룹의 존재 목적·미션·비전 및 기업 철학
+  - 핵심 메시지 계승·발전: *"태양처럼 빛나도록, 그림자처럼 늘 곁에서"*, *"기술이 권리가 되고, 권리가 자금이 되도록"*
+  - 지식재산권 확보 → 기술사업화까지의 원스톱 지원, IP 금융 및 기업 성장 지원
+  - 최신 수행 사례·실적 및 **지속적으로 업데이트할 수 있는 구조**
+
+### 3-4. 다국어·채널·스코프·일정
+- **다국어**: **한국어 / 영어(KR/EN) 전환 필수**.
+- **마케팅·상담 채널 연결**: Instagram, 카카오톡 채널, WhatsApp, LINE, 온라인 상담.
+- **스코프 제외 (별도 프로젝트)**: 다채널 통합 상담관리 대시보드, AI 특허 분석 플랫폼. (교육/컨설팅 사업은 향후 확장 가능한 구조만 고려)
+- **일정 전략 (11/28 추가 요청)**: 대표님이 마케팅 연계를 위해 오픈 시점 단축 희망 → **그룹 대표 홈페이지 우선 완성·오픈 → 3개 사업별 홈페이지 순차 확장(약 2개월 내 목표)**.
+
+---
+
+## 4. 협업 구조 및 저장소 현황 (아벵 vs 초린)
+
+| 구분 | 아벵 (현재 로컬 워크스페이스) | 초린 (공동 개발/관리자) |
+| :--- | :--- | :--- |
+| **GitHub 레포** | `https://github.com/avs-won/sol2mireyun_design.git` | `https://github.com/JOSEPH-61ST/sol2mireyun_backup` (비공개) |
+| **작업 브랜치** | `drafts-unified` | `byACH` (`c198bee` 시점에서 분기) |
+| **온라인 검수 주소** | GitHub Pages (`https://avs-won.github.io/sol2mireyun_design/`) | Cloudflare Pages (`https://sol2mireyun-backup.pages.dev/`) |
+| **현재 V5 시안 방향** | **`V5 (Sol2 Horizon)`**: 다크 시네마틱 그룹 게이트웨이 (KR/EN + 3개 법인 페이지, GSAP 모션) | **`V5 Basic` → Modern Corporate Gateway**: 한화·BLT 계열의 밝고 현대적인 기업형 |
+
+### 합의 예정 협업 로드맵
+1. **1단계 (시안 확정)**: 초린(밝은 기업형 V5) vs 아벵(빛과 그림자·시네마틱 `V5 Sol2 Horizon`) 2가지 대비되는 시안을 대표님께 빠르게 제시해 방향 확정 (또는 장점 결합).
+2. **2단계 (그룹 대표 우선 오픈)**: 방향 확정 직후 **공통 저장소와 배포 파이프라인 단일화** → 그룹 대표 홈페이지(KR/EN + 채널 연결) 최우선 오픈.
+3. **3단계 (법인별 확장)**: 확정된 디자인 시스템 기반으로 3개 법인 독립 홈페이지 병렬 개발.
+
+---
+
+## 5. 코드베이스 및 시안 현황
+
+- `src/app/(hub)/` — `/` 시안 선택 허브 페이지
+- `src/app/(v2)/`, `src/drafts/v2/` — **v2 명세서**: 특허 도면 콘셉트
+- `src/app/(v3)/`, `src/drafts/v3/` — **v3 Editorial Swiss**: 라이트 정통 법률사무소형 (`design-system/mireyun-v3/MASTER.md`)
+- `src/app/(v4)/`, `src/drafts/v4/` — **v4 Seal**: 다크·골드 시네마틱 입자 모핑형
+- `src/app/(v5)/`, `src/drafts/v5/` — **v5 Sol2 Horizon**: 다크 시네마틱 그룹 게이트웨이
+  - 라우트: `/v5`, `/v5/ip`, `/v5/biz`, `/v5/dream` 및 영문 `/v5/en`, `/v5/en/ip`, `/v5/en/biz`, `/v5/en/dream`
+- `src/content/` — 시안 공용 텍스트/실적 데이터(`results.source.json` 등)
+- `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`)
+- `src/app/api/contact/route.ts` — Resend 기반 공용 문의 API
+
+---
+
+## 6. 현재 상태 및 다음 할 일 (Next Actions)
+
+### 현재 상태 (2026-12-02 기준 — V5 미디어·Awwwards·리앤목 스타일 개편 커밋 완료)
+- `drafts-unified` 브랜치에 V5 Hero 듀얼 비디오 크로스페이드 루프, 3개 법인 실사 이미지 교체, Awwwards + 리앤목 레퍼런스 기반 UI/UX 개편(News & Insights, 특허법인 6대 기술 분야 매트릭스, 시네마틱 아코디언, 인터랙티브 원스톱), AI 인수인계 문서(`AGENTS.md`, `CLAUDE.md`) 반영 및 원격 push 완료.
+- `drafts-unified` push 시 `.github/workflows/deploy-draft.yml`이 `gh-pages`(`https://avs-won.github.io/sol2mireyun_design/`)에 자동 배포됨.
+- 신규 추가된 V5 미디어 에셋 (`mireyun-web/public/v5/`):
+  - `hero-bg.mp4` (38.3MB — **Cloudflare Pages 단일 파일 25MB 제한 및 초기 로딩 속도 고려해 추후 3~8MB 이하 웹 최적화 압축 권장**)
+  - `mirae-ip.jpg` (2.78MB), `mirae-biz.jpg` (3.66MB), `mirae-dream.jpg` (365KB)
+- 로컬 검증 결과: `tsc --noEmit` 0 errors, `http://localhost:3000/v5`, `/v5/dream`, `/v5/ip` 데스크톱 브라우저 실검증 완료.
+
+### 우선순위 TODO
+- [ ] GitHub Actions 배포 완료 후 온라인 주소(`https://avs-won.github.io/sol2mireyun_design/v5/`) 최종 확인 및 초린님께 링크 공유·회신
+- [ ] 배포 최적화: `public/v5/hero-bg.mp4` (38.3MB) 및 대용량 이미지(`mirae-ip.jpg`, `mirae-biz.jpg`) 웹용 압축 (Cloudflare Pages 25MB 제한 및 초기 로딩 속도 최적화)
+- [ ] 초린님 `V5 Basic` (`https://sol2mireyun-backup.pages.dev/v5-basic/`) 확인 및 피드백 정리
+- [ ] 초린님과 실무 합의 항목 확정:
+  1. 대표님 1차 시안 리뷰 목표일
+  2. 확정 후 공통 GitHub 저장소 및 배포 환경(Cloudflare Pages vs GitHub Pages 등) 단일화 기준
+  3. 4개 사이트 도메인/URL 구조 (별도 도메인 vs 서브도메인 vs 서브패스)
+  4. 클라이언트 제공 자료 수급 일정 (영문 카피, 최신 사례, 공식 SNS/상담 링크, 고해상도 로고/사진)
+
+---
+
+## 7. 작업 인수인계 로그 (Handoff Log)
+
+> 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-02 (Antigravity — V5 Hero 심리스 영상 루프 & Awwwards 스타일 UI/UX 개편)
+- **작업 내용**:
+  - 사용자가 `public/v5/`에 추가한 배경 영상(`mireyun-webpublicv5hero-bg.mp4` → `hero-bg.mp4`로 파일명 정리)과 3개 법인 실사 사진(`mirae-ip.jpg`, `mirae-biz.jpg`, `mirae-dream.jpg`) 반영.
+  - **Hero 심리스 크로스페이드 루프 & 헤더 경계 개선**: 짧은 배경 영상이 끝날 때 뚝 끊기지 않도록 A/B 듀얼 `<video>` 교차 디졸브(1.6초 전환) + 재생/일시정지 컨트롤 적용 (우측 하단 3대 사업 도크는 사용자 피드백으로 제거). `Header.tsx` 최상단에서 박스형 그라데이션이 뒷 영상과 어색하게 끊기던 문제를 풀와이드 투명 헤더 + 화면 전체 상단 소프트 페이드 + 절제된 글래스 `그룹사` 버튼으로 수정.
+  - **Awwwards 기업 그룹·건축·로펌 수상작 패턴 기반 전체 UI/UX 전면 개편**:
+    - `Affiliates.tsx`: 정적 3열 카드 → 상단 3단계 밸류체인 탭 바 + 풀와이드 시네마틱 확장 아코디언(`flex-[2.15]` / `flex-[0.82]`) + 사진별 맞춤 포컬 포인트(`mirae-biz` 대비 보정, `mirae-dream` 해변 실루엣 보존).
+    - `OneStop.tsx`: 정적 4열 텍스트 → 좌측 Sticky 요약/진행 게이지/법인 바로가기 + 우측 4단계 인터랙티브 액티브 스택.
+    - `Stories.tsx`: 기본 `<details>` → 대표 3건 아키텍처 블록 + 카테고리 필터 탭이 있는 인터랙티브 수행실적 아카이브.
+    - `Leadership.tsx`: 샴페인 골드 앰비언트 광원 + 대형 인용문 + 2×2 크리덴셜 매트릭스.
+    - `Insights.tsx` & `content/insights.ts`: 리앤목특허법인 News & Insights 허브 레퍼런스를 반영해 지속 업데이트 가능한 통합 인사이트 데이터 모듈을 신설하고, 그룹 메인(`/v5`)에 법인별 필터 탭 + 우측 Sticky 핵심 요약 브리프 리더 섹션 및 상단 `인사이트` GNB 메뉴 추가.
+    - `AffiliatePage.tsx`: `/v5/ip`, `/v5/biz`, `/v5/dream` 히어로 구도·대비 재조정(특히 `/v5/dream` 해변 실루엣 노출 최적화), 좌측 Sticky 서비스 레이아웃, 타 법인 실사 썸네일 이동 카드 적용. 특히 특허법인(`/v5/ip`) 전용 **6대 핵심 기술 분야 매트릭스**(`#aff-industries`) 및 3개 법인별 **관련 인사이트·소식**(`#aff-insights`) 섹션 연동.
+  - `tsc --noEmit` 통과 및 `http://localhost:3000/v5`, `/v5/dream`, `/v5/ip` 브라우저 실검증 완료.
+- **수정/생성 파일**:
+  - `public/v5/hero-bg.mp4` (파일명 정리)
+  - `src/app/(v5)/v5.css` (건축적 미세 그레인·아코디언 트랜지션 보강)
+  - `src/drafts/v5/content/affiliates.ts` (3개 법인 이미지 경로 `mirae-*.jpg`로 교체)
+  - `src/drafts/v5/content/group.ts` (상단 네비게이션 `인사이트` 메뉴 추가)
+  - `src/drafts/v5/content/insights.ts` (지속 업데이트용 통합 인사이트 · 특허법인 6대 기술 분야 데이터 신설)
+  - `src/drafts/v5/components/GroupPage.tsx` (`Insights` 섹션 연결)
+  - `src/drafts/v5/components/Header.tsx` (최상단 풀와이드 투명 헤더 + 소프트 페이드 + 글래스 그룹사 버튼)
+  - `src/drafts/v5/components/sections/Hero.tsx` (듀얼 비디오 크로스페이드 + 재생/일시정지 컨트롤)
+  - `src/drafts/v5/components/sections/Affiliates.tsx` (풀와이드 시네마틱 아코디언)
+  - `src/drafts/v5/components/sections/OneStop.tsx` (인터랙티브 Sticky 원스톱 보드)
+  - `src/drafts/v5/components/sections/Stories.tsx` (에디토리얼 인덱스 + 카테고리 필터 아카이브)
+  - `src/drafts/v5/components/sections/Insights.tsx` (필터형 News & Insights 브리프 리더 신설)
+  - `src/drafts/v5/components/sections/Leadership.tsx` (2×2 크리덴셜 아키텍처 리더십)
+  - `src/drafts/v5/components/AffiliatePage.tsx` (3개 법인 독립 페이지 히어로/서비스/기술분야 매트릭스/법인 인사이트/하단 카드 리파인)
+- **다음 에이전트 참고사항**:
+  - **중요**: `public/v5/hero-bg.mp4`가 38.3MB 원본 상태이므로, GitHub/Cloudflare Pages 배포 전에 반드시 3~8MB 수준(H.264, 1080p, 무음, `-movflags +faststart`)으로 압축할 것. (`mirae-ip.jpg` 2.78MB, `mirae-biz.jpg` 3.66MB도 500KB 이하 웹 최적화 권장)
+  - 기존 미사용 구 이미지(`aff-ip.jpg`, `aff-biz.jpg`, `aff-dream.jpg`)는 백업 차원에서 아직 남겨두었음.
+  - PowerShell 환경에서 스크립트 실행 정책 때문에 `npm` 대신 `npm.cmd`, `tsc` 대신 `node_modules\.bin\tsc.cmd` 사용 필요.
+
+### 2026-12-02 (Antigravity)
+- **작업 내용**:
+  - 초린님 공유 메시지(11/20·11/28 클라이언트 미팅, 벤치마킹, `V5 Basic` Cloudflare Pages 배포, 협업 제안)와 로컬 `mireyun-web` 상태를 대조 분석.
+  - 초린님이 `c198bee` 시점에서 분기하여 아벵님의 `V5 (Sol2 Horizon)` 작업물을 아직 모르고 있음을 파악하고, 3단계 협업 로드맵(2안 비교 제시 → 레포 통합·그룹 우선 오픈 → 3법인 병렬 확장) 및 회신 초안 정리.
+  - 다른 AI 툴(Claude Code, Codex, Cursor 등)에서도 맥락을 이어받을 수 있도록 `mireyun-web/AGENTS.md`, `mireyun-web/CLAUDE.md`, 상위 워크스페이스 `AGENTS.md` 인수인계 체계 구축.
+- **수정/생성 파일**:
+  - `mireyun-web/AGENTS.md` (프로젝트 지침·요구사항·협업 현황·인수인계 로그 작성)
+  - `mireyun-web/CLAUDE.md` (`AGENTS.md` 참조 포인터 생성)
+  - `../AGENTS.md` (상위 워크스페이스 진입 포인터 생성)
+- **다음 에이전트 참고사항**:
+  - 코드 파일(`src/`)은 아직 변경하지 않았음.
+  - 다음 요청이 들어오면 우선 `V5 (Sol2 Horizon)`의 클라이언트 체크리스트 점검 또는 `gh-pages` 최신 배포 점검으로 이어가면 됨.
+

@@ -9,6 +9,7 @@ import Vision from "./sections/Vision";
 import Affiliates from "./sections/Affiliates";
 import OneStop from "./sections/OneStop";
 import Stories from "./sections/Stories";
+import Insights from "./sections/Insights";
 import Leadership from "./sections/Leadership";
 import Connect from "./sections/Connect";
 import Footer from "./sections/Footer";
@@ -32,6 +33,7 @@ export default function GroupPage({ locale }: Props) {
         <Vision locale={locale} />
         <OneStop locale={locale} />
         <Stories locale={locale} />
+        <Insights locale={locale} />
         <Leadership locale={locale} />
         <Connect locale={locale} />
       </main>
