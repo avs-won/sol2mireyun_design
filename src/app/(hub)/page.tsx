@@ -5,6 +5,24 @@ import { site } from "@/content/site";
 
 /** 시안별 미니 미리보기 — 실제 화면 캡처 대신 각 시안의 색 · 형태 문법을 축약해 그린다 */
 function Thumb({ id }: { id: DraftId }) {
+  if (id === "v5")
+    return (
+      <div className="relative h-full overflow-hidden bg-[#07090f]">
+        <Image src={asset("/v5/hero-sol.jpg")} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-center opacity-85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07090f]/90 via-[#07090f]/45 to-transparent" />
+        <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="h-3 w-28 rounded-sm bg-[#f4f5f7]" />
+            <div className="h-3 w-24 rounded-sm bg-[#edd6a7]" />
+          </div>
+          <div className="flex gap-1.5">
+            <span className="h-6 w-2 rounded-full bg-[#2a8b66]" />
+            <span className="h-6 w-2 rounded-full bg-[#3b82d6]" />
+            <span className="h-6 w-2 rounded-full bg-[#c9527a]" />
+          </div>
+        </div>
+      </div>
+    );
   if (id === "v4")
     return (
       <div className="relative h-full overflow-hidden bg-[#070b14]">
@@ -92,8 +110,8 @@ export default function HubPage() {
             <br />
             골라 보세요.
           </h1>
-          <p className="rise mt-6 max-w-[36em] text-[17px] text-mute" style={{ animationDelay: "220ms" }}>
-            같은 내용(기존 홈페이지의 정보)을 세 가지 디자인으로 만들었습니다. 각 시안 화면 아래의 버튼으로 언제든 다른 시안으로 바로 넘어갈 수 있습니다.
+          <p className="rise mt-6 max-w-[38em] text-[17px] text-mute" style={{ animationDelay: "220ms" }}>
+            최신 그룹 홈페이지 게이트웨이(v5)부터 기존 리뉴얼 시안(v2·v3·v4)까지 한곳에서 비교할 수 있습니다. 각 화면 아래 버튼으로 언제든 다른 시안으로 바로 이동할 수 있습니다.
           </p>
         </section>
 
