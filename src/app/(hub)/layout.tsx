@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./hub.css";
 import { asset } from "@/lib/env";
 import { site } from "@/content/site";
 
-const serif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-instrument", display: "swap" });
+const serif = localFont({
+  src: [
+    { path: "../../fonts/instrumentserif/InstrumentSerif-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/instrumentserif/InstrumentSerif-Italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.url),

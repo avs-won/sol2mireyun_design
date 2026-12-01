@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./v4.css";
 import Header from "@/drafts/v4/components/Header";
@@ -9,17 +9,20 @@ import { asset, IS_DRAFT } from "@/lib/env";
 import { contact, site } from "@/content/site";
 import { ceo } from "@/content/ceo";
 
-const serif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+const serif = localFont({
+  src: [
+    { path: "../../fonts/instrumentserif/InstrumentSerif-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/instrumentserif/InstrumentSerif-Italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-instrument",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
+const mono = localFont({
+  src: [
+    { path: "../../fonts/ibmplexmono/IBMPlexMono-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/ibmplexmono/IBMPlexMono-Medium.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-plex-mono",
   display: "swap",
 });

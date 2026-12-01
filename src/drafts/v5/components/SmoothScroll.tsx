@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, prefersReduced } from "@/drafts/v5/lib/motion";
-import { createV5Snap } from "@/drafts/v5/lib/snap";
 
 type W = Window & { __v5lenis?: Lenis | null };
 
@@ -22,16 +21,12 @@ export default function SmoothScroll() {
 
     let lenis: Lenis | null = null;
     let tick: ((t: number) => void) | null = null;
-    let detachSnap: (() => void) | null = null;
 
     if (!prefersReduced()) {
-      const snap = createV5Snap();
       lenis = new Lenis({
         lerp: 0.095,
         smoothWheel: true,
-        virtualScroll: snap.virtualScroll,
       });
-      detachSnap = snap.attach(lenis);
       lenis.on("scroll", ScrollTrigger.update);
       tick = (t: number) => lenis?.raf(t * 1000);
       gsap.ticker.add(tick);
@@ -69,7 +64,6 @@ export default function SmoothScroll() {
       document.removeEventListener("click", onClick);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("load", refresh);
-      detachSnap?.();
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
       (window as W).__v5lenis = null;

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { asset } from "@/lib/env";
-import { affiliates, futureExpansion, type Locale } from "@/drafts/v5/content/affiliates";
+import { affiliates, type Locale } from "@/drafts/v5/content/affiliates";
 import { navConfig } from "@/drafts/v5/content/group";
 
 type Props = {
@@ -93,10 +93,6 @@ export default function AffiliateDrawer({ open, onClose, locale }: Props) {
             </a>
           ))}
 
-          <div className="mt-3 border-t border-line pt-6">
-            <p className="text-[14px] font-semibold text-fg-soft">{futureExpansion.title[locale]}</p>
-            <p className="mt-1.5 text-[13.5px] leading-[1.65] text-fg-mute">{futureExpansion.desc[locale]}</p>
-          </div>
         </div>
       </div>
     </div>

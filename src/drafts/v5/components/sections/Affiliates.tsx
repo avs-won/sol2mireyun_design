@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { asset } from "@/lib/env";
-import { affiliates, futureExpansion, type AffiliateSlug, type Locale } from "@/drafts/v5/content/affiliates";
+import { affiliates, type AffiliateSlug, type Locale } from "@/drafts/v5/content/affiliates";
 import { affiliatesSectionContent } from "@/drafts/v5/content/group";
 import SpotlightCard from "@/drafts/v5/components/ui/SpotlightCard";
 
@@ -66,46 +66,8 @@ export default function Affiliates({ locale }: Props) {
           <p className="text-[16px] leading-[1.75] text-fg-mute lg:col-span-5">{t.lead}</p>
         </div>
 
-        {/* 3개 법인 연결 흐름 시각화 바 (권리 확보 → 자금·사업화 → 사회적 환원) */}
-        <div className="mt-10 hidden items-center justify-between gap-3 rounded-2xl border border-line bg-surface/80 px-6 py-4 md:flex">
-          {affiliates.map((aff, idx) => {
-            const isActive = focused === aff.slug;
-            return (
-              <div key={aff.slug} className="flex flex-1 items-center gap-3">
-                <button
-                  type="button"
-                  onMouseEnter={() => setFocused(aff.slug)}
-                  onMouseLeave={() => setFocused(null)}
-                  onClick={() => setFocused((prev) => (prev === aff.slug ? null : aff.slug))}
-                  className={`flex flex-1 items-center gap-3 rounded-xl px-3.5 py-2 text-left transition-all duration-300 ${
-                    isActive ? "bg-white/[0.08]" : "hover:bg-white/[0.04]"
-                  }`}
-                >
-                  <span
-                    className="flex size-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold text-white"
-                    style={{ backgroundColor: aff.theme.deep, border: `1px solid ${aff.theme.glow}` }}
-                  >
-                    {idx + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate text-[14px] font-bold" style={{ color: aff.theme.text }}>
-                      {aff.headlineKeyword[locale]}
-                    </p>
-                    <p className="truncate text-[12px] text-fg-mute">{aff.shortName[locale]}</p>
-                  </div>
-                </button>
-                {idx < affiliates.length - 1 && (
-                  <svg viewBox="0 0 24 12" width="22" height="12" aria-hidden="true" className="shrink-0 text-white/25">
-                    <path d="M1 6h20M16 1l5 5-5 5" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
         {/* 3열 직관 시네마틱 카드 (글자 최소화 · 아이콘 + 대형 핵심 키워드 전면 배치) */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {affiliates.map((aff, idx) => {
             const isHighlighted = focused === aff.slug;
             return (
@@ -166,7 +128,7 @@ export default function Affiliates({ locale }: Props) {
                           <AffiliateSymbol slug={aff.slug} color={aff.theme.text} />
                         </span>
                         <span className="text-[13px] font-semibold text-white/85">
-                          {idx + 1} · {aff.stepRole[locale]}
+                          {aff.role[locale]}
                         </span>
                       </div>
                       <span
@@ -194,15 +156,12 @@ export default function Affiliates({ locale }: Props) {
                         {aff.oneLiner[locale]}
                       </p>
 
-                      <div className="mt-6 flex items-center justify-between border-t border-white/12 pt-5">
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-white/12 pt-5">
                         <span className="text-[13px] font-medium text-white/60">
                           {aff.briefTags[locale].join(" · ")}
                         </span>
                         <span className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-bold text-white">
-                          <span>{t.openSite}</span>
-                          <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
-                            →
-                          </span>
+                          <span>{t.openSite} ↗</span>
                         </span>
                       </div>
                     </div>
@@ -213,11 +172,6 @@ export default function Affiliates({ locale }: Props) {
           })}
         </div>
 
-        {/* 향후 확장 1줄 안내 */}
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-line pt-7 md:flex-row md:items-center">
-          <p className="text-[15.5px] font-semibold text-fg">{futureExpansion.title[locale]}</p>
-          <p className="max-w-[58ch] text-[14px] leading-[1.7] text-fg-mute">{futureExpansion.desc[locale]}</p>
-        </div>
       </div>
     </section>
   );

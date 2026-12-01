@@ -20,30 +20,30 @@ export const navConfig: Record<
   ko: {
     brandSub: "미래연 그룹",
     links: [
-      { id: "vision", label: "그룹소개" },
       { id: "affiliates", label: "사업분야" },
+      { id: "vision", label: "그룹소개" },
       { id: "onestop", label: "원스톱 가치" },
-      { id: "stories", label: "주요사례" },
+      { id: "stories", label: "수행 이력" },
       { id: "connect", label: "문의하기" },
     ],
     affiliatesBtn: "그룹사",
     affiliatesDrawerTitle: "미래연 그룹사 바로가기",
-    affiliatesDrawerSub: "선택한 사업의 공식 홈페이지가 새 탭에서 열립니다.",
+    affiliatesDrawerSub: "선택한 사업 소개가 새 탭에서 열립니다.",
     openNewTab: "새 탭 열기",
     skipToMain: "본문으로 건너뛰기",
   },
   en: {
     brandSub: "Mireyun Group",
     links: [
-      { id: "vision", label: "About" },
       { id: "affiliates", label: "Businesses" },
+      { id: "vision", label: "About" },
       { id: "onestop", label: "One-Stop" },
-      { id: "stories", label: "Stories" },
+      { id: "stories", label: "Selected Work" },
       { id: "connect", label: "Contact" },
     ],
     affiliatesBtn: "Companies",
     affiliatesDrawerTitle: "Mireyun Group Companies",
-    affiliatesDrawerSub: "Each company website opens in a new tab.",
+    affiliatesDrawerSub: "Each business overview opens in a new tab.",
     openNewTab: "Open site",
     skipToMain: "Skip to main content",
   },
@@ -63,8 +63,8 @@ export const heroContent: Record<
   }
 > = {
   ko: {
-    lines: ["기술이 권리가 되고,", "권리가 자금이 되며,", "성장이 내일이 되도록."],
-    sub: "태양처럼 빛나도록, 그림자처럼 늘 곁에서 — 지식재산·기술사업화·사회적 가치를 하나로 잇는 미래연 그룹입니다.",
+    lines: ["기술이 권리가 되고,", "권리가 성장으로 이어지도록."],
+    sub: "특허 전략부터 기술사업화와 IP 금융까지, 기업의 가능성을 함께 키우는 미래연 그룹입니다.",
     ctaPrimary: "사업분야 보기",
     ctaSecondary: "상담 및 채널",
     floatingLabel: "미래연 소식",
@@ -73,8 +73,8 @@ export const heroContent: Record<
     scrollLabel: "아래로 스크롤",
   },
   en: {
-    lines: ["Where technology becomes rights,", "rights become capital,", "and growth shapes tomorrow."],
-    sub: "So you shine like the Sun, always beside you like a Shadow — Mireyun Group connects IP, enterprise growth, and social impact.",
+    lines: ["From technology to IP,", "from IP to growth."],
+    sub: "From IP strategy to commercialization and IP finance, Mireyun Group supports businesses as they grow.",
     ctaPrimary: "Explore Businesses",
     ctaSecondary: "Connect with Us",
     floatingLabel: "Group Update",
@@ -99,7 +99,7 @@ export const visionContent: Record<
   ko: {
     kicker: "그룹 철학",
     statementLines: ["태양처럼 빛나도록,", "그림자처럼 늘 곁에서."],
-    lead: "우리는 단순한 출원 건수를 앞세우지 않습니다. 기업이 현장에서 마주한 기술·자금·성장의 문제를 끝까지 함께 해결하는 것이 미래연 그룹의 존재 이유입니다.",
+    lead: "기업과 연구자의 기술이 권리가 되고 성장의 기회로 이어지도록, 미래연은 필요한 전문성을 연결하며 곁에서 함께합니다.",
     pillars: [
       {
         title: "존재 목적",
@@ -107,7 +107,7 @@ export const visionContent: Record<
       },
       {
         title: "원스톱 연결",
-        desc: "법률·공학·금융 전문가가 처음부터 한 테이블에서 설계해 출원·인증·자금 조달의 단절을 없앱니다.",
+        desc: "지식재산부터 기술사업화와 금융까지, 기업의 상황에 필요한 전문성을 연결합니다.",
       },
       {
         title: "사회적 동행",
@@ -118,7 +118,7 @@ export const visionContent: Record<
   en: {
     kicker: "Philosophy",
     statementLines: ["So you shine like the Sun,", "always beside you like a Shadow."],
-    lead: "We do not measure our worth by volume alone. We exist to solve the real technological, financial, and growth challenges innovative enterprises face.",
+    lead: "We bring expertise together to help businesses and researchers protect their technology and turn it into opportunities for growth.",
     pillars: [
       {
         title: "Our Purpose",
@@ -126,7 +126,7 @@ export const visionContent: Record<
       },
       {
         title: "One-Stop Integration",
-        desc: "Engineers, patent attorneys, and finance specialists work together from day one to connect IP directly to capital.",
+        desc: "Connecting expertise in intellectual property, commercialization, and finance around each business’s needs.",
       },
       {
         title: "Shared Impact",
@@ -148,323 +148,44 @@ export const affiliatesSectionContent: Record<
   ko: {
     kicker: "사업분야",
     title: "세 개의 전문성, 하나의 미래연",
-    lead: "각 사업은 독립된 브랜드와 전용 채널로 운영됩니다. 원하는 사업을 선택하면 새 탭에서 전용 홈페이지가 열립니다.",
-    openSite: "홈페이지 바로가기",
+    lead: "기술을 보호하는 전문성, 기업의 성장을 돕는 전략, 다음 세대를 위한 나눔. 미래연의 세 사업을 소개합니다.",
+    openSite: "사업 소개 보기 (새 탭)",
   },
   en: {
     kicker: "Businesses",
     title: "Three Specialized Pillars, One Group",
-    lead: "Each company operates with its own brand identity and dedicated channels. Select any business to open its website in a new tab.",
-    openSite: "Visit Website",
+    lead: "Protecting ideas, supporting business growth, and sharing opportunity with the next generation. Explore the three parts of Mireyun Group.",
+    openSite: "Explore (opens in a new tab)",
   },
 };
 
-export const oneStopContent: Record<
-  Locale,
-  {
-    kicker: string;
-    title: string;
-    lead: string;
-    credentialsTitle: string;
-    credentialsSub: string;
-    officialCredentials: Array<{
-      authority: string;
-      status: string;
-      designation: string;
-      scope: string;
-    }>;
-    steps: Array<{
-      step: string;
-      title: string;
-      desc: string;
-      owner: AffiliateSlug;
-      ownerLabel: string;
-    }>;
-  }
-> = {
+export const oneStopContent: Record<Locale, {
+  kicker: string;
+  title: string;
+  lead: string;
+  steps: Array<{ title: string; desc: string; owner: AffiliateSlug; ownerLabel: string }>;
+}> = {
   ko: {
     kicker: "원스톱 가치",
-    title: "특허에서 멈추지 않고\n자금과 시장, 내일까지 이어집니다.",
-    lead: "권리화와 사업화·금융이 분리되지 않도록, 여섯 단계의 흐름을 하나의 팀으로 연결합니다.",
-    credentialsTitle: "정부 지정 및 주요 공신력",
-    credentialsSub: "대한민국 주요 정부 부처·공공기관 및 금융권이 공식 지정·인정한 전문기관입니다.",
-    officialCredentials: [
-      {
-        authority: "산업통상자원부",
-        status: "정부 공식 지정",
-        designation: "지정 기술거래기관",
-        scope: "국가 공인 기술이전 · 기술거래 중개 및 사업화 전문기관 자격",
-      },
-      {
-        authority: "중소벤처기업부 · 기술보증기금",
-        status: "공식 지정",
-        designation: "민간기술거래기관",
-        scope: "중소·벤처기업 유망 기술 매칭 및 기술금융 연계 지원",
-      },
-      {
-        authority: "한국산업기술진흥원 (KIAT)",
-        status: "공식 협력 선정",
-        designation: "IP사업화 컨설팅 협력업체",
-        scope: "국가 R&D 성과물의 지재권 확보 및 사업화 전략 컨설팅",
-      },
-      {
-        authority: "국내 주요 금융기관",
-        status: "공식 자문 위촉",
-        designation: "기술이전 자문기관",
-        scope: "보유 특허 기반 IP 금융 · 투자 연계 및 기술가치 자문",
-      },
-    ],
+    title: "기술의 가능성을\n기업의 성장으로 연결합니다.",
+    lead: "기업마다 필요한 지원은 다릅니다. 미래연은 기술과 사업의 상황에 맞춰 권리화부터 사업화까지 필요한 전문성을 연결합니다.",
     steps: [
-      {
-        step: "1",
-        title: "기술 진단 · 전략 설계",
-        desc: "시장성과 공백 기술을 특허맵 관점에서 정밀하게 진단합니다.",
-        owner: "ip",
-        ownerLabel: "특허법률사무소",
-      },
-      {
-        step: "2",
-        title: "지식재산 권리화",
-        desc: "투자 심사와 분쟁을 버틸 수 있는 강력한 국내외 특허를 구축합니다.",
-        owner: "ip",
-        ownerLabel: "특허법률사무소",
-      },
-      {
-        step: "3",
-        title: "인증 · 기술가치평가",
-        desc: "기업 인증과 기술평가로 대외 신뢰도와 금융 접근성을 높입니다.",
-        owner: "biz",
-        ownerLabel: "솔투미래연",
-      },
-      {
-        step: "4",
-        title: "IP 금융 · 정책자금 · TIPS",
-        desc: "권리화된 자산을 정책자금·보증·R&D·민간 투자로 연결합니다.",
-        owner: "biz",
-        ownerLabel: "솔투미래연",
-      },
-      {
-        step: "5",
-        title: "기술이전 · 글로벌 사업화",
-        desc: "산학연 기술거래와 사업 모델 고도화로 시장 진입을 가속합니다.",
-        owner: "biz",
-        ownerLabel: "솔투미래연",
-      },
-      {
-        step: "6",
-        title: "사회적 가치 환원",
-        desc: "기업의 성장이 다음 세대의 교육과 꿈으로 이어지게 합니다.",
-        owner: "dream",
-        ownerLabel: "꿈을 키우는 세상",
-      },
+      { title: "기술과 시장 살펴보기", desc: "보유 기술과 특허 환경을 살펴보고 사업에 필요한 방향을 함께 정합니다.", owner: "ip", ownerLabel: "특허법률사무소 미래연" },
+      { title: "지식재산 권리화", desc: "핵심 기술을 보호할 수 있도록 국내외 출원과 지식재산 전략을 지원합니다.", owner: "ip", ownerLabel: "특허법률사무소 미래연" },
+      { title: "가치와 자금 전략", desc: "기술과 기업의 성장 단계에 맞춰 기술가치평가와 IP 금융·자금 전략을 검토합니다.", owner: "biz", ownerLabel: "솔투미래연" },
+      { title: "기술이전과 사업화", desc: "기술이전과 사업화 전략을 통해 기술이 시장에서 활용될 기회를 찾습니다.", owner: "biz", ownerLabel: "솔투미래연" },
     ],
   },
   en: {
-    kicker: "One-Stop Value",
-    title: "Beyond Patent Filings.\nConnected to Capital and Markets.",
-    lead: "We unite IP protection, financing, and commercialization into six continuous stages under one roof.",
-    credentialsTitle: "Government Designations & Recognition",
-    credentialsSub: "Officially designated and accredited by Korean ministries, public agencies, and financial institutions.",
-    officialCredentials: [
-      {
-        authority: "Ministry of Trade, Industry & Energy (MOTIE)",
-        status: "Officially Designated",
-        designation: "Designated Technology Transfer Agency",
-        scope: "Accredited to broker national technology transfers and commercialization",
-      },
-      {
-        authority: "Ministry of SMEs & Startups · KOTEC",
-        status: "Officially Designated",
-        designation: "Private Technology Transfer Institution",
-        scope: "Matching SMEs with validated R&D and technology-backed financing",
-      },
-      {
-        authority: "Korea Institute for Advancement of Technology (KIAT)",
-        status: "Selected Partner",
-        designation: "IP Commercialization Consulting Partner",
-        scope: "Strategic IP acquisition and commercialization advisory for R&D outputs",
-      },
-      {
-        authority: "Major Financial Institutions",
-        status: "Appointed Advisor",
-        designation: "Technology Transfer Advisory Institution",
-        scope: "Advisory on IP-backed financing, valuation, and technology transactions",
-      },
-    ],
+    kicker: "Connected Expertise",
+    title: "Connecting technology\nto business growth.",
+    lead: "Every business has different needs. We bring together the right expertise, from IP protection to commercialization, for each situation.",
     steps: [
-      {
-        step: "1",
-        title: "Technology Diagnosis",
-        desc: "Mapping white spaces and competitor landscapes before R&D or filing.",
-        owner: "ip",
-        ownerLabel: "Patent & Law",
-      },
-      {
-        step: "2",
-        title: "IP Protection",
-        desc: "Building defensible domestic and international patent portfolios.",
-        owner: "ip",
-        ownerLabel: "Patent & Law",
-      },
-      {
-        step: "3",
-        title: "Valuation & Certification",
-        desc: "Elevating market credibility through valuation and corporate certifications.",
-        owner: "biz",
-        ownerLabel: "Sol2 Mireyun",
-      },
-      {
-        step: "4",
-        title: "IP Finance & TIPS",
-        desc: "Unlocking IP-backed loans, grants, TIPS, and venture capital pathways.",
-        owner: "biz",
-        ownerLabel: "Sol2 Mireyun",
-      },
-      {
-        step: "5",
-        title: "Transfer & Scale-Up",
-        desc: "Accelerating market entry via licensing and global partnerships.",
-        owner: "biz",
-        ownerLabel: "Sol2 Mireyun",
-      },
-      {
-        step: "6",
-        title: "Social Impact",
-        desc: "Channeling enterprise growth back into education for the next generation.",
-        owner: "dream",
-        ownerLabel: "Growing Dreams",
-      },
+      { title: "Understand the opportunity", desc: "Explore the technology, IP landscape, and business priorities together.", owner: "ip", ownerLabel: "Mireyun Patent & Law" },
+      { title: "Protect intellectual property", desc: "Support domestic and international filings and IP strategy for core technologies.", owner: "ip", ownerLabel: "Mireyun Patent & Law" },
+      { title: "Explore value and finance", desc: "Consider technology valuation and IP finance strategies suited to the business.", owner: "biz", ownerLabel: "Sol2 Mireyun" },
+      { title: "Transfer and commercialize", desc: "Find opportunities to bring technology to market through transfer and commercialization.", owner: "biz", ownerLabel: "Sol2 Mireyun" },
     ],
-  },
-};
-
-export type CaseStory = {
-  id: string;
-  category: "all" | "ip" | "biz" | "update";
-  affiliate: AffiliateSlug;
-  tag: Record<Locale, string>;
-  title: Record<Locale, string>;
-  summary: Record<Locale, string>;
-  result: Record<Locale, string>;
-};
-
-export const caseStories: CaseStory[] = [
-  {
-    id: "case-ip-finance",
-    category: "biz",
-    affiliate: "biz",
-    tag: { ko: "IP · 자금 연계", en: "IP & Finance" },
-    title: {
-      ko: "초기 딥테크 기업의 원천특허 재설계 및 TIPS · 정책자금 연계",
-      en: "Core Patent Restructuring & TIPS Financing for a Deep-Tech Startup",
-    },
-    summary: {
-      ko: "권리 범위가 좁아 투자 심사에 어려움을 겪던 기업의 핵심 청구항을 보강하고, 사업화 자금 로드맵을 동시에 설계했습니다.",
-      en: "Reinforced narrow core patent claims while structuring a parallel funding and commercialization roadmap.",
-    },
-    result: {
-      ko: "기술성 평가 신뢰도 확보 및 정부 R&D · 정책자금 연계 기반 완성",
-      en: "Elevated technical credibility and secured a structured funding pathway.",
-    },
-  },
-  {
-    id: "case-patent-map",
-    category: "ip",
-    affiliate: "ip",
-    tag: { ko: "특허맵 · 기술전략", en: "Patent Strategy" },
-    title: {
-      ko: "제조 · 전자 분야 선행기술 정밀 분석 및 회피·공백 특허 구축",
-      en: "Prior-Art Landscape & White-Space Portfolio for Electronics Manufacturing",
-    },
-    summary: {
-      ko: "글로벌 선도 기업의 특허 장벽을 정밀 분석해 침해 회피 설계 방향을 제시하고 핵심 공백 영역의 권리를 선점했습니다.",
-      en: "Analyzed global patent thickets to guide design-around engineering and capture key white-space filings.",
-    },
-    result: {
-      ko: "해외 수출 분쟁 리스크 사전 차단 및 독자 기술 권리망 확보",
-      en: "Mitigated export litigation risks while securing proprietary protection.",
-    },
-  },
-  {
-    id: "case-tech-transfer",
-    category: "biz",
-    affiliate: "biz",
-    tag: { ko: "산학연 기술이전", en: "Tech Transfer" },
-    title: {
-      ko: "대학·연구기관 유망 기술 발굴 및 중소기업 맞춤형 기술이전",
-      en: "University Technology Scouting & Licensing for Growth SMEs",
-    },
-    summary: {
-      ko: "정부 지정 기술거래기관 네트워크를 통해 수요기업에 꼭 맞는 외부 원천기술을 매칭하고 후속 사업화를 밀착 지원했습니다.",
-      en: "Matched validated university IP to industry demand and guided licensing through commercial launch.",
-    },
-    result: {
-      ko: "R&D 기간 단축 및 신규 제품군 조기 시장 진입 발판 마련",
-      en: "Shortened R&D timelines and accelerated new product launch.",
-    },
-  },
-  {
-    id: "update-group-gateway",
-    category: "update",
-    affiliate: "dream",
-    tag: { ko: "그룹 소식", en: "Group News" },
-    title: {
-      ko: "미래연 그룹 통합 홈페이지 및 글로벌 소통 채널 확대",
-      en: "Launching Mireyun Group Gateway & Global Communication Channels",
-    },
-    summary: {
-      ko: "세 법인의 독립 홈페이지 구조와 Instagram · 카카오톡 · WhatsApp · LINE 연계 체계를 구축해 국내외 고객 접점을 넓힙니다.",
-      en: "Connecting three independent brand websites with Instagram, KakaoTalk, WhatsApp, and LINE.",
-    },
-    result: {
-      ko: "지속 업데이트 가능한 그룹 허브 및 멀티 채널 상담 체계 마련",
-      en: "Established an evergreen digital hub ready for continuous updates.",
-    },
-  },
-];
-
-export const storiesSectionContent: Record<
-  Locale,
-  {
-    kicker: string;
-    title: string;
-    lead: string;
-    filters: Array<{ key: "all" | "ip" | "biz" | "update"; label: string }>;
-    archiveBtn: string;
-    archiveTitle: string;
-    archiveSub: string;
-    close: string;
-  }
-> = {
-  ko: {
-    kicker: "주요 사례 및 소식",
-    title: "현장에서 증명된 해법",
-    lead: "단순 건수 대신 기업의 문제를 권리와 자금으로 해결한 대표 사례와 최신 그룹 소식을 전합니다.",
-    filters: [
-      { key: "all", label: "전체" },
-      { key: "ip", label: "특허 · IP" },
-      { key: "biz", label: "사업화 · 금융" },
-      { key: "update", label: "그룹 소식" },
-    ],
-    archiveBtn: "전체 수행실적 아카이브 보기",
-    archiveTitle: "분야별 수행실적 아카이브",
-    archiveSub: "전자 · 기계 · 화학 · 소프트웨어 등 다양한 산업 분야에서 축적된 컨설팅 및 특허맵 이력입니다.",
-    close: "닫기",
-  },
-  en: {
-    kicker: "Cases & Updates",
-    title: "Solutions Proven in Practice",
-    lead: "Highlighting how Mireyun resolves technical and financial hurdles into lasting outcomes.",
-    filters: [
-      { key: "all", label: "All" },
-      { key: "ip", label: "IP Strategy" },
-      { key: "biz", label: "Commercialization" },
-      { key: "update", label: "Group News" },
-    ],
-    archiveBtn: "View Full Track Record",
-    archiveTitle: "Consulting Track Record Archive",
-    archiveSub: "Accumulated consulting and patent-map track record across electronics, mechanics, chemistry, and software.",
-    close: "Close",
   },
 };
 
@@ -491,7 +212,7 @@ export const leadershipContent: Record<
       "前 대우전자 전략연구소 책임연구원",
       "변리사 · 기술거래사 · 기업평가사",
     ],
-    teamTitle: "10년 이상 경력의 융합 전문가 그룹",
+    teamTitle: "다양한 전문성을 연결합니다",
     teamDesc: "이공계·법학·경영·기술경영(MOT) 전문가와 산·학·연 네트워크가 창업 초기부터 해외 진출까지 한 팀으로 동행합니다.",
   },
   en: {
@@ -505,7 +226,7 @@ export const leadershipContent: Record<
       "Former Principal Researcher, Daewoo Electronics",
       "Patent Attorney · Tech Transfer & Valuation Specialist",
     ],
-    teamTitle: "Multidisciplinary Experts with 10+ Years Experience",
+    teamTitle: "Connecting Multidisciplinary Expertise",
     teamDesc: "Specialists across engineering, law, finance, and MOT working seamlessly from early IP architecture to global expansion.",
   },
 };
@@ -586,7 +307,7 @@ export const connectContent: Record<
   ko: {
     kicker: "문의하기",
     title: "가장 편한 채널로\n미래연과 연결하세요.",
-    lead: "공식 소셜·메신저 채널과 온라인 상담을 하나로 연결했습니다. 문의하실 사업 영역을 선택해 남겨 주시면 담당 전문가가 회신합니다.",
+    lead: "전화 또는 이메일로 문의하실 수 있습니다. 소셜·메신저 채널은 연결을 준비하고 있습니다.",
     channelsTitle: "공식 채널",
     phoneLabel: "대표 전화",
     emailLabel: "이메일",
@@ -609,7 +330,7 @@ export const connectContent: Record<
     messagePlaceholder: "보유 기술, 특허·자금 지원, 또는 협력 내용을 편하게 남겨 주세요.",
     submitLabel: "상담 요청 보내기",
     draftNotice: "시안 검토 화면에서는 실제 개인정보 저장 및 메일 발송이 비활성화되어 있습니다.",
-    draftSuccess: "시안 미리보기 확인 완료 — 정식 오픈 시 선택하신 담당 부서로 즉시 연결됩니다.",
+    draftSuccess: "시안 미리보기입니다. 문의 내용은 저장되거나 전송되지 않았습니다.",
     sendingLabel: "전송 중...",
     sentSuccess: "상담 요청이 정상 접수되었습니다. 확인 후 빠르게 회신드리겠습니다.",
     sentError: "현재 온라인 접수가 원활하지 않습니다. 대표 전화 또는 이메일로 연락 부탁드립니다.",
@@ -617,7 +338,7 @@ export const connectContent: Record<
   en: {
     kicker: "Contact",
     title: "Connect with Mireyun\non Your Preferred Channel.",
-    lead: "Official social channels and online consultation in one place. Select an entity and our specialist will get back to you.",
+    lead: "Contact us by phone or email. Social and messaging channels are being prepared.",
     channelsTitle: "Official Channels",
     phoneLabel: "Phone",
     emailLabel: "Email",
@@ -640,7 +361,7 @@ export const connectContent: Record<
     messagePlaceholder: "Tell us about your technology, IP goals, funding needs, or partnership inquiry.",
     submitLabel: "Send Inquiry",
     draftNotice: "Preview mode: personal data submission and email dispatch are disabled.",
-    draftSuccess: "Preview confirmed — upon launch, inquiries route directly to the selected team.",
+    draftSuccess: "This is a preview. Your inquiry was not saved or sent.",
     sendingLabel: "Sending...",
     sentSuccess: "Your inquiry has been received. We will follow up shortly.",
     sentError: "Online submission is currently unavailable. Please contact us via email or phone.",

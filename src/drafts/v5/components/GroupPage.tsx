@@ -28,8 +28,8 @@ export default function GroupPage({ locale }: Props) {
       <FloatingNav locale={locale} />
       <main id="main">
         <Hero locale={locale} />
-        <Vision locale={locale} />
         <Affiliates locale={locale} />
+        <Vision locale={locale} />
         <OneStop locale={locale} />
         <Stories locale={locale} />
         <Leadership locale={locale} />

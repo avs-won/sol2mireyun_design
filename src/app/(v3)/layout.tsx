@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Noto_Serif_KR } from "next/font/google";
+import localFont from "next/font/local";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./v3.css";
 import Header from "@/drafts/v3/components/Header";
@@ -9,16 +9,17 @@ import { asset, IS_DRAFT } from "@/lib/env";
 import { contact, site } from "@/content/site";
 import { ceo } from "@/content/ceo";
 
-const serifKr = Noto_Serif_KR({
-  weight: ["500", "600", "700"],
-  subsets: ["latin"],
+const serifKr = localFont({
+  src: "../../fonts/notoserifkr/NotoSerifKR[wght].woff2",
+  weight: "200 900",
   variable: "--font-noto-serif-kr",
   display: "swap",
   preload: false,
 });
 
-const garamond = EB_Garamond({
-  subsets: ["latin"],
+const garamond = localFont({
+  src: "../../fonts/ebgaramond/EBGaramond[wght].woff2",
+  weight: "400 800",
   variable: "--font-eb-garamond",
   display: "swap",
 });
