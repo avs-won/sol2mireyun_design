@@ -1,7 +1,7 @@
 // 시안 목록 — 첫 화면(/)의 시안 카드와 모든 시안 하단의 전환 버튼이 함께 쓴다.
 // 새 시안을 추가할 때는 여기 한 줄 + src/app/(vN)/ 폴더 하나만 만들면 된다.
 
-export type DraftId = "v2" | "v3" | "v4";
+export type DraftId = "v2" | "v3" | "v4" | "v5";
 
 export type Draft = {
   id: DraftId;
@@ -15,6 +15,16 @@ export type Draft = {
 
 export const drafts: Draft[] = [
   {
+    id: "v5",
+    name: "Sol2 Horizon",
+    concept: "시네마틱 다크 그룹 게이트웨이",
+    summary:
+      "한화그룹·BLT 레퍼런스를 반영한 현대적 다크 그룹 홈페이지(KR/EN) + 3개 법인 독립 새 탭 구조. 풀스크린 비주얼, 스크롤 연동 GSAP 모션, 딥그린·딥네이비·딥버건디 인터랙티브 아코디언 패널로 구성했습니다.",
+    keywords: ["다크 시네마틱", "KR · EN", "3법인 아코디언", "GSAP 모션"],
+    motion: "강함",
+    isNew: true,
+  },
+  {
     id: "v4",
     name: "Seal",
     concept: "권리가 되는 순간",
@@ -22,7 +32,6 @@ export const drafts: Draft[] = [
       "어두운 무대 위에서 빛 입자가 발명 → 권리 → 거래 → 자금으로 모양을 바꿉니다. 첫 화면 한 줄로 '특허 출원부터 자금까지'를 전달하고, 스크롤에 맞춰 장면이 이어지는 시네마틱 시안.",
     keywords: ["입자 모핑", "키네틱 타이포", "고정 장면", "다크 · 골드"],
     motion: "강함",
-    isNew: true,
   },
   {
     id: "v3",
@@ -45,4 +54,4 @@ export const drafts: Draft[] = [
 ];
 
 /** 하단 전환 버튼에 보일 순서 (오래된 것 → 새것) */
-export const switcherOrder: DraftId[] = ["v2", "v3", "v4"];
+export const switcherOrder: DraftId[] = ["v2", "v3", "v4", "v5"];

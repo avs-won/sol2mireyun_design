@@ -1,0 +1,271 @@
+@import "tailwindcss" source(none);
+/* v5 시안 전용 격리 */
+@source "./";
+@source "../../drafts/v5";
+
+/* =========================================================
+   SOL2 MIREYUN v5 — Modern Cinematic Dark Group Gateway
+   - 단일 서체: Pretendard Variable (모노스페이스·개발용 라벨 완전 제거)
+   - 기본 다크 테마 (data-theme="dark"), 추후 라이트 테마 확장 가능 구조
+   - 3개 계열사 딥 톤: 딥그린 · 딥네이비 · 딥버건디
+   ========================================================= */
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --color-bg: var(--v5-bg);
+  --color-surface: var(--v5-surface);
+  --color-surface-2: var(--v5-surface-2);
+  --color-fg: var(--v5-fg);
+  --color-fg-soft: var(--v5-fg-soft);
+  --color-fg-mute: var(--v5-fg-mute);
+  --color-line: var(--v5-line);
+  --color-line-strong: var(--v5-line-strong);
+  --color-accent: var(--v5-accent);
+  --color-accent-soft: var(--v5-accent-soft);
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+:root[data-theme="dark"] {
+  --v5-bg: #07090f;
+  --v5-surface: #0d111a;
+  --v5-surface-2: #141a27;
+  --v5-fg: #f4f5f7;
+  --v5-fg-soft: rgba(244, 245, 247, 0.78);
+  --v5-fg-mute: rgba(244, 245, 247, 0.52);
+  --v5-line: rgba(244, 245, 247, 0.1);
+  --v5-line-strong: rgba(244, 245, 247, 0.22);
+  --v5-accent: #d4b475;
+  --v5-accent-soft: #edd6a7;
+
+  /* 3개 계열사 딥 브랜드 컬러 */
+  --v5-ip-deep: #0f3d2e;
+  --v5-ip-glow: #2a8b66;
+  --v5-ip-text: #a8e6cc;
+
+  --v5-biz-deep: #0e294b;
+  --v5-biz-glow: #3b82d6;
+  --v5-biz-text: #a6ceff;
+
+  --v5-dream-deep: #5c1830;
+  --v5-dream-glow: #c9527a;
+  --v5-dream-text: #f5b4ca;
+
+  --gutter: clamp(20px, 5vw, 88px);
+  --header-h: 76px;
+  color-scheme: dark;
+}
+
+/* 추후 라이트 테마 전환 확장용 토큰 */
+:root[data-theme="light"] {
+  --v5-bg: #f6f5f2;
+  --v5-surface: #ffffff;
+  --v5-surface-2: #edeae3;
+  --v5-fg: #11141b;
+  --v5-fg-soft: rgba(17, 20, 27, 0.78);
+  --v5-fg-mute: rgba(17, 20, 27, 0.56);
+  --v5-line: rgba(17, 20, 27, 0.1);
+  --v5-line-strong: rgba(17, 20, 27, 0.22);
+  --v5-accent: #8c6a2b;
+  --v5-accent-soft: #b38d44;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--header-h);
+    background: var(--v5-bg);
+  }
+
+  body {
+    background: var(--v5-bg);
+    color: var(--v5-fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--v5-accent);
+    color: #07090f;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--v5-accent);
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  summary,
+  label[for],
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+}
+
+/* ---------- 레이아웃 ---------- */
+.v5-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 250;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--v5-accent);
+  color: #07090f;
+  font-size: 14px;
+  font-weight: 700;
+  transition: top 200ms var(--ease-cinematic);
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* 상단 미세 스크롤 진행선 */
+.v5-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 130;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, var(--v5-accent), var(--v5-accent-soft));
+  pointer-events: none;
+}
+
+/* ---------- 타이포 스케일 (Pretendard 단일 서체, 정돈된 기업형) ---------- */
+.v5-kicker {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--v5-accent-soft);
+}
+
+.v5-hero-title {
+  font-size: clamp(36px, 5.4vw, 80px);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.038em;
+}
+
+.v5-section-title {
+  font-size: clamp(30px, 3.8vw, 56px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.034em;
+}
+
+/* ---------- 시네마틱 키네틱 마스크 & 스크롤 유도 ---------- */
+.v5-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+@keyframes v5-scroll-pulse {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.v5-scroll-beam {
+  animation: v5-scroll-pulse 2.2s var(--ease-cinematic) infinite;
+}
+
+@keyframes v5-subtle-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.v5-hero-bg-zoom {
+  animation: v5-subtle-zoom 2.4s var(--ease-cinematic) both;
+}
+
+/* ---------- 3개 계열사 아코디언 패널 ---------- */
+.v5-aff-panel {
+  transition: flex-grow 760ms var(--ease-cinematic), border-color 420ms ease;
+}
+
+.v5-aff-img {
+  transition: transform 950ms var(--ease-cinematic), filter 700ms ease;
+}
+
+/* ---------- Aceternity UI 영감 회전 빛 테두리 (Moving Border) ---------- */
+@keyframes v5-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.v5-moving-border-ring {
+  animation: v5-border-spin 4.5s linear infinite;
+}
+
+@keyframes v5-light-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+    opacity: 0.72;
+  }
+}
+
+.v5-light-drift {
+  animation: v5-light-drift 11s ease-in-out infinite;
+}
+
+/* 모션 감소 접근성 */
+@media (prefers-reduced-motion: reduce) {
+  .v5-scroll-beam,
+  .v5-hero-bg-zoom,
+  .v5-moving-border-ring,
+  .v5-light-drift {
+    animation: none !important;
+  }
+  .v5-aff-panel,
+  .v5-aff-img {
+    transition: none !important;
+  }
+}
