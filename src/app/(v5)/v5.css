@@ -222,11 +222,21 @@
 
 /* ---------- 3개 계열사 아코디언 패널 ---------- */
 .v5-aff-panel {
-  transition: flex-grow 760ms var(--ease-cinematic), border-color 420ms ease;
+  transition: flex-grow 760ms var(--ease-cinematic), border-color 420ms ease, box-shadow 520ms ease;
 }
 
 .v5-aff-img {
   transition: transform 950ms var(--ease-cinematic), filter 700ms ease;
+}
+
+/* ---------- Awwwards Architectural Dark Materiality ---------- */
+.v5-grain {
+  background-image: radial-gradient(rgba(244, 245, 247, 0.045) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.v5-hairline-grid {
+  border-color: rgba(244, 245, 247, 0.11);
 }
 
 /* ---------- Aceternity UI 영감 회전 빛 테두리 (Moving Border) ---------- */
