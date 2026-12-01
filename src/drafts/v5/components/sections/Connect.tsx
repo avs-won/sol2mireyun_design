@@ -140,7 +140,7 @@ export default function Connect({ locale }: Props) {
               <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
                 <dt className="text-fg-mute">{t.phoneLabel}</dt>
                 <dd className="font-semibold text-fg">
-                  {contact.masked ? contact.phone : <a href={contact.phoneHref}>{locale === "en" ? "+82 2 558 9027" : contact.phone}</a>}
+                  {contact.masked ? contact.phone : <a href={contact.phoneHref}>{contact.phone}</a>}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
@@ -151,7 +151,7 @@ export default function Connect({ locale }: Props) {
               </div>
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-fg-mute">{t.addressLabel}</dt>
-                <dd className="text-right text-fg-soft">{locale === "en" && !contact.masked ? "3F, Hallim Building, 956-6 Daechi-dong, Gangnam-gu, Seoul, South Korea" : contact.address}</dd>
+                <dd className="text-right text-fg-soft">{contact.address}</dd>
               </div>
             </dl>
           </div>
