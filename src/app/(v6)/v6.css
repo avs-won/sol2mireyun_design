@@ -1,0 +1,201 @@
+@import "tailwindcss" source(none);
+/* v6 시안 전용 격리 */
+@source "./";
+@source "../../drafts/v6";
+
+/* =========================================================
+   SOL2 MIREYUN v6 — Wide Architectural Corporate Gateway
+   - 단일 서체: Pretendard Variable (세리프·모노스페이스 완전 제거, 굵기·크기·여백으로만 위계 표현)
+   - 와이드 캔버스(max-width: 1720px) + 0px 샤프 아키텍처 + 1px 정밀 헤어라인
+   - 순수 그룹 홈페이지 역할에 집중한 간결한 6대 섹션 구성
+   ========================================================= */
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --color-paper: #ffffff;
+  --color-stone: #f6f4ef;
+  --color-stone-deep: #ece8df;
+  --color-ink: #11141c;
+  --color-ink-soft: #4a505e;
+  --color-ink-mute: #7c8290;
+  --color-hairline: #e6e2d9;
+  --color-hairline-strong: #cfc9bc;
+
+  --color-navy: #0b1220;
+  --color-bronze: #8a6932;
+  --color-bronze-light: #caa86e;
+
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --gutter: clamp(24px, 4vw, 68px);
+  --header-h: 76px;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--header-h);
+    background: #ffffff;
+  }
+
+  body {
+    background: #ffffff;
+    color: #11141c;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: -0.018em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #0b1220;
+    color: #f6f4ef;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8a6932;
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  summary,
+  label[for],
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+}
+
+/* ---------- 와이드 레이아웃 ---------- */
+.v6-wrap {
+  width: 100%;
+  max-width: 1720px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.v6-skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 250;
+  padding: 12px 18px;
+  background: #0b1220;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: top 200ms var(--ease-arch);
+}
+
+.v6-skip-link:focus {
+  top: 16px;
+}
+
+/* 최상단 정밀 2px 스크롤 라인 */
+.v6-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 150;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  background: #8a6932;
+  pointer-events: none;
+}
+
+/* ---------- Pretendard 단일 서체 위계 ---------- */
+.v6-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6932;
+}
+
+.v6-hero-display {
+  font-size: clamp(40px, 5.4vw, 84px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.v6-section-heading {
+  font-size: clamp(30px, 3.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.036em;
+}
+
+.v6-kinetic-statement {
+  font-size: clamp(28px, 4vw, 64px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.038em;
+}
+
+.v6-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* ---------- Edge-to-Edge 3사업 수직 확장 파노라마 ---------- */
+.v6-pillar-strip {
+  transition:
+    flex-grow 820ms var(--ease-arch),
+    filter 500ms ease;
+}
+
+.v6-pillar-photo {
+  transition:
+    transform 1050ms var(--ease-arch),
+    filter 720ms ease;
+}
+
+/* ---------- 미세 스크롤 인디케이터 ---------- */
+@keyframes v6-scroll-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.v6-scroll-beam {
+  animation: v6-scroll-line 2.2s var(--ease-arch) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v6-scroll-beam {
+    animation: none !important;
+  }
+  .v6-pillar-strip,
+  .v6-pillar-photo {
+    transition: none !important;
+  }
+}

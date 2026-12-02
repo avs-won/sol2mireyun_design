@@ -5,6 +5,39 @@ import { site } from "@/content/site";
 
 /** 시안별 미니 미리보기 — 실제 화면 캡처 대신 각 시안의 색 · 형태 문법을 축약해 그린다 */
 function Thumb({ id }: { id: DraftId }) {
+  if (id === "v6")
+    return (
+      <div className="relative grid h-full grid-cols-12 overflow-hidden bg-[#080a10]">
+        {/* 좌측: 시네마틱 다크 Hero & 3사업 쇼케이스 */}
+        <div className="relative col-span-7 overflow-hidden">
+          <Image src={asset("/v5/hero-sol.jpg")} alt="" fill sizes="(max-width: 1024px) 60vw, 35vw" className="object-cover object-center opacity-85" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080a10]/85 via-[#080a10]/40 to-transparent" />
+          <div className="absolute bottom-4 left-4 right-4 space-y-1.5">
+            <div className="h-1.5 w-10 rounded-full bg-[#c9a66b]" />
+            <div className="h-3 w-28 rounded-sm bg-[#f5f4f0]" />
+            <div className="h-3 w-24 rounded-sm bg-[#e6cca0]" />
+            <div className="flex gap-1.5 pt-2">
+              <span className="h-1.5 w-8 rounded-full bg-[#278a65]" />
+              <span className="h-1.5 w-5 rounded-full bg-[#3278cf]" />
+              <span className="h-1.5 w-5 rounded-full bg-[#c74f78]" />
+            </div>
+          </div>
+        </div>
+        {/* 우측: 웜 아이보리 라이트 에디토리얼 섹션 */}
+        <div className="col-span-5 flex flex-col justify-between bg-[#f6f4ef] p-4 text-[#12151c]">
+          <div className="space-y-1.5">
+            <div className="h-1.5 w-8 rounded-full bg-[#8b6a32]" />
+            <div className="h-2.5 w-full rounded-sm bg-[#12151c]" />
+            <div className="h-2.5 w-3/4 rounded-sm bg-[#8b6a32]" />
+          </div>
+          <div className="space-y-2 border-t border-black/10 pt-3">
+            <div className="h-1.5 w-full rounded-sm bg-black/20" />
+            <div className="h-1.5 w-4/5 rounded-sm bg-black/15" />
+            <div className="h-1.5 w-2/3 rounded-sm bg-black/15" />
+          </div>
+        </div>
+      </div>
+    );
   if (id === "v5")
     return (
       <div className="relative h-full overflow-hidden bg-[#07090f]">
@@ -111,13 +144,13 @@ export default function HubPage() {
             골라 보세요.
           </h1>
           <p className="rise mt-6 max-w-[38em] text-[17px] text-mute" style={{ animationDelay: "220ms" }}>
-            최신 그룹 홈페이지 게이트웨이(v5)부터 기존 리뉴얼 시안(v2·v3·v4)까지 한곳에서 비교할 수 있습니다. 각 화면 아래 버튼으로 언제든 다른 시안으로 바로 이동할 수 있습니다.
+            역할을 명확히 분리한 최신 하이브리드 그룹 게이트웨이(v6)부터 기존 시안(v5·v4·v3·v2)까지 한곳에서 비교할 수 있습니다. 각 화면 아래 버튼으로 언제든 다른 시안으로 바로 이동할 수 있습니다.
           </p>
         </section>
 
-        <ul className="mt-14 grid gap-6 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-6 lg:grid-cols-2">
           {drafts.map((d, i) => (
-            <li key={d.id} className={`rise ${i === 0 ? "lg:col-span-3" : ""}`} style={{ animationDelay: `${300 + i * 90}ms` }}>
+            <li key={d.id} className={`rise ${i === 0 ? "lg:col-span-2" : ""}`} style={{ animationDelay: `${300 + i * 90}ms` }}>
               <a
                 href={asset(`/${d.id}`)}
                 className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-2 transition-[border-color,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-gold/60 ${

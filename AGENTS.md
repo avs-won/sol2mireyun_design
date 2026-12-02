@@ -104,37 +104,77 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - `src/app/(v4)/`, `src/drafts/v4/` — **v4 Seal**: 다크·골드 시네마틱 입자 모핑형
 - `src/app/(v5)/`, `src/drafts/v5/` — **v5 Sol2 Horizon**: 다크 시네마틱 그룹 게이트웨이
   - 라우트: `/v5`, `/v5/ip`, `/v5/biz`, `/v5/dream` 및 영문 `/v5/en`, `/v5/en/ip`, `/v5/en/biz`, `/v5/en/dream`
+- `src/app/(v6)/`, `src/drafts/v6/` — **v6 Architectural Gateway**: 6대 그룹사(기흥·한화·코오롱·LVMH·Kering·Virgin) 분석 기반 고명도 화이트·웜스톤·0px 샤프 아키텍처 순수 그룹 게이트웨이
+  - 라우트: `/v6`, `/v6/en` (그룹 메인 집중 구현) + `/v6/ip`, `/v6/biz`, `/v6/dream`, `/v6/en/ip`, `/v6/en/biz`, `/v6/en/dream` (독립 서브도메인 연결 안내 스텁)
 - `src/content/` — 시안 공용 텍스트/실적 데이터(`results.source.json` 등)
-- `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`)
+- `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`, `v6`)
 - `src/app/api/contact/route.ts` — Resend 기반 공용 문의 API
 
 ---
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-02 기준 — V5 미디어·Awwwards·리앤목 스타일 개편 커밋 완료)
-- `drafts-unified` 브랜치에 V5 Hero 듀얼 비디오 크로스페이드 루프, 3개 법인 실사 이미지 교체, Awwwards + 리앤목 레퍼런스 기반 UI/UX 개편(News & Insights, 특허법인 6대 기술 분야 매트릭스, 시네마틱 아코디언, 인터랙티브 원스톱), AI 인수인계 문서(`AGENTS.md`, `CLAUDE.md`) 반영 및 원격 push 완료.
-- `drafts-unified` push 시 `.github/workflows/deploy-draft.yml`이 `gh-pages`(`https://avs-won.github.io/sol2mireyun_design/`)에 자동 배포됨.
-- 신규 추가된 V5 미디어 에셋 (`mireyun-web/public/v5/`):
-  - `hero-bg.mp4` (38.3MB — **Cloudflare Pages 단일 파일 25MB 제한 및 초기 로딩 속도 고려해 추후 3~8MB 이하 웹 최적화 압축 권장**)
-  - `mirae-ip.jpg` (2.78MB), `mirae-biz.jpg` (3.66MB), `mirae-dream.jpg` (365KB)
-- 로컬 검증 결과: `tsc --noEmit` 0 errors, `http://localhost:3000/v5`, `/v5/dream`, `/v5/ip` 데스크톱 브라우저 실검증 완료.
+### 현재 상태 (2026-12-02 기준 — V6 Wide Architectural Gateway 최종 리파인·빌드·1920×1080 실검증 완료)
+- 초린님 피드백(그룹 vs 3사업 역할 분리 + 6대 그룹사 레퍼런스)과 아벵님 실시간 UI/UX 디렉션 7건을 모두 반영해 **V6 (`Architectural Gateway`)**를 와이드 단일 서체 순수 그룹 게이트웨이로 최종 정제 완료.
+- **최종 V6 핵심 스펙**:
+  - **와이드 캔버스 & 단일 서체**: `max-width: 1720px`, 모노스페이스·세리프 완전 제거하고 **Pretendard Variable 단일 서체**의 굵기·크기·`tabular-nums`로만 정갈한 위계 구성.
+  - **6대 순수 그룹 섹션 순서**: `Hero(100dvh 풀스크린)` → `Businesses(Edge-to-Edge 3분할 확장 파노라마 · 이름/짧은설명/키워드 3요소)` → `Philosophy(스크롤 반응형 매니페스토 + Mission/Vision/Ethos)` → `Values(와이드 1×4 균등 그리드 + 1줄 공신력 스트립)` → `News(초간결 4행 수평 리스트)` → `Channels(사업별 단일 홈페이지 바로가기 3열 + 슬림 그룹 일반 문의)` + `Inset Footer`.
+  - **산하 3개 사업**: 그룹 메인 전체에서 새 탭(`target="_blank"`) 하이퍼링크로 연결하며, 404 방지용 독립 서브도메인 연결 안내 스텁(`/v6/ip`, `/v6/biz`, `/v6/dream` 및 영문) 제공.
+- 검증 결과: `tsc --noEmit` 0 errors, `npm run build` 26/26 정적 프리렌더링 통과, 프로덕션 서버(`http://localhost:3000/v6`, `/v6/en`) `1920×1080` 와이드 브라우저 실검증 0 console/page errors 통과. `drafts-unified` 커밋 및 원격 push 완료.
 
 ### 우선순위 TODO
-- [ ] GitHub Actions 배포 완료 후 온라인 주소(`https://avs-won.github.io/sol2mireyun_design/v5/`) 최종 확인 및 초린님께 링크 공유·회신
+- [ ] GitHub Actions 배포 완료 후 온라인 주소(`https://avs-won.github.io/sol2mireyun_design/v6/`) 최종 확인 및 초린님 회신
 - [ ] 배포 최적화: `public/v5/hero-bg.mp4` (38.3MB) 및 대용량 이미지(`mirae-ip.jpg`, `mirae-biz.jpg`) 웹용 압축 (Cloudflare Pages 25MB 제한 및 초기 로딩 속도 최적화)
-- [ ] 초린님 `V5 Basic` (`https://sol2mireyun-backup.pages.dev/v5-basic/`) 확인 및 피드백 정리
-- [ ] 초린님과 실무 합의 항목 확정:
-  1. 대표님 1차 시안 리뷰 목표일
-  2. 확정 후 공통 GitHub 저장소 및 배포 환경(Cloudflare Pages vs GitHub Pages 등) 단일화 기준
-  3. 4개 사이트 도메인/URL 구조 (별도 도메인 vs 서브도메인 vs 서브패스)
-  4. 클라이언트 제공 자료 수급 일정 (영문 카피, 최신 사례, 공식 SNS/상담 링크, 고해상도 로고/사진)
+- [ ] 초린님과 실무 합의 후 3개 독립 사업 홈페이지(특허: BLT·리앤목 / 솔투: 미쓰이·yet2 / 꿈키세: Virgin Unite·아산나눔재단) 분업 제작 및 서브도메인(`ip.` / `biz.` / `dream.`) 연결 구조 확정
 
 ---
 
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-02 (Antigravity — V6 와이드·단일 Pretendard·초간결 그룹 홈페이지 리파인)
+- **작업 내용**:
+  - 아벵님 실시간 화면 피드백 7건 전면 반영:
+    1. 전체 콘텐츠 컨테이너를 `1400px` → `1720px` 와이드 캔버스로 확장.
+    2. `Hero` `max-h` 제한을 제거해 `100dvh`로 브라우저 세로 높이 100% 꽉 차게 보정, 우측 `LATEST UPDATE` 카드 및 세리프 부제 제거.
+    3. V6 전체에서 `font-mono`·`font-serif`(EB Garamond / Noto Serif KR) 완전 제거 → **Pretendard Variable 단일 서체** + 굵기·크기·`tabular-nums` 위계로 통일.
+    4. 섹션 순서를 초린님 제안대로 재배치(`Hero` → **`Businesses` 메인** → `Philosophy` → `Values` → `News` → `Channels`).
+    5. `Businesses` 각 패널을 **① 이름 · ② 짧은 1줄 설명 · ③ 브랜드 키워드 나열 + 홈페이지 바로가기 ↗** 3요소로 극도로 정제.
+    6. `Values`의 불균형했던 4종 혼합 블록을 **와이드 1×4 균등 수평 그리드 + 1줄 대외 공신력 스트립**으로 재구성.
+    7. `News`를 필터·대형 카드·요약 박스 없는 **초간결 4행 수평 리스트**로 축소, `Channels`에서도 중복 인스타/카카오/라인 배지를 제거하고 **사업별 단일 공식 홈페이지 바로가기 3열 카드** + 슬림 일반 문의 바로 단순화.
+  - `tsc --noEmit`, `npm run build`(26/26), `1920×1080` 와이드 브라우저 실검증(0 errors) 완료.
+- **수정 파일**:
+  - `src/app/(v6)/layout.tsx`, `src/app/(v6)/v6.css`
+  - `src/drafts/v6/content/{businesses,group,news}.ts`
+  - `src/drafts/v6/components/{GroupPage,CompaniesDrawer,BusinessPortalStub}.tsx`
+  - `src/drafts/v6/components/sections/{Hero,Businesses,KineticStatement,Values,News,Channels,Footer}.tsx`
+
+### 2026-12-02 (Antigravity — V6 Architectural Gateway 신설 및 6대 그룹사 레퍼런스 기반 전면 리디자인)
+- **작업 내용**:
+  - 초린님 피드백(그룹 홈페이지 vs 개별 3사업 홈페이지 역할 분리, 서브도메인 구조, 레퍼런스 구분)을 반영해 V5를 보존한 채 **V6 (`src/app/(v6)/`, `src/drafts/v6/`)** 신규 격리 시안 제작.
+  - 기흥그룹, 한화그룹, 코오롱그룹, LVMH, Kering, Virgin Group 6개 홈페이지를 브라우저로 직접 분석해 V5(다크·둥근 글래스)와 완전히 다른 **고명도 화이트(`#FFFFFF`) · 웜 스톤(`#F7F4EE`) · 0px 샤프 아키텍처 · 1px 헤어라인 · 로컬 세리프(`EB Garamond` / `Noto Serif KR`) + `Pretendard` 페어링** 디자인 시스템 구축.
+  - **6대 순수 그룹 섹션 구현 (KR/EN 완비)**:
+    - `Header.tsx` & `SectionRail.tsx` & `CompaniesDrawer.tsx`: 풀와이드 투명→순백 1px 헤어라인 스티키 헤더, 2xl 좌측 수직 섹션 레일, LVMH 결 샤프 화이트 계열사 드로어.
+    - `Hero.tsx`: 100svh 핏 풀블리드 A/B 크로스페이드 비디오 + 샤프 화이트 `LATEST UPDATE` 카드 + 하단 기흥 결 3사업 수평 인덱스 바(플로팅 `DraftSwitcher` 겹침 방지 패딩 적용).
+    - `KineticStatement.tsx`: 한화 반응형 텍스트 원리를 미래연 고유 '빛과 그림자' 철학으로 재해석한 GSAP `ScrollTrigger scrub` 어절별 명암 리빌 매니페스토 + 3컬럼 Mission/Vision/Ethos 헤어라인 그리드.
+    - `Businesses.tsx`: 순백 인트로 + 웜 스톤 3사업 스위처 바 + 화면 좌우 끝까지 꽉 차는 Edge-to-Edge Zero-Gap Zero-Radius 3분할 확장 파노라마 (새 탭 하이퍼링크 연결).
+    - `Values.tsx`: 순백 12컬럼 에디토리얼 스프레드 (3단계 가치 순환 · 지정 공신력 · 세리프 넘버링 `01~04` 공통 경쟁력 · 미드나잇 네이비 `FUTURE HORIZON` 블록).
+    - `News.tsx`: 웜 스톤 뉴스룸 2×2 샤프 화이트 카드 그리드 + `#` 토픽 태그 + 필터 탭 + 인라인 에디토리얼 브리프 리더.
+    - `Channels.tsx` & `Footer.tsx`: 순백 3사업 독립 홈페이지·SNS 디렉터리 + 접이식 그룹 일반 문의(마스킹 규칙 준수) + LVMH 결 인셋 미드나잇 네이비·Virgin 결 브랜드 선언 인용구 푸터.
+  - 산하 3개 사업 하이퍼링크(`/v6/ip`, `/v6/biz`, `/v6/dream` 및 `/v6/en/...`)에 404 방지용 `BusinessPortalStub.tsx` 연결 및 시안 허브(`src/lib/drafts.ts`, `src/app/(hub)/page.tsx`)에 `v6` 등록.
+  - `tsc --noEmit`, 클린 `npm run build`(26/26 정적 프리렌더링), 프로덕션 서버(`next start`) 브라우저 실검증(1440×900, 0 console/page errors) 완료.
+- **수정/생성 파일**:
+  - `src/app/(v6)/layout.tsx`, `src/app/(v6)/v6.css`
+  - `src/app/(v6)/v6/page.tsx`, `src/app/(v6)/v6/en/page.tsx`, `src/app/(v6)/v6/{ip,biz,dream}/page.tsx`, `src/app/(v6)/v6/en/{ip,biz,dream}/page.tsx`
+  - `src/drafts/v6/lib/motion.ts`
+  - `src/drafts/v6/content/{businesses,group,news}.ts`
+  - `src/drafts/v6/components/{GroupPage,Header,SectionRail,CompaniesDrawer,SmoothScroll,BusinessPortalStub}.tsx`
+  - `src/drafts/v6/components/sections/{Hero,KineticStatement,Businesses,Values,News,Channels,Footer}.tsx`
+  - `src/lib/drafts.ts`, `src/app/(hub)/page.tsx`
+- **다음 에이전트 참고사항**:
+  - 로컬 프로덕션 서버(`next start`, `http://localhost:3000`)가 백그라운드로 실행 중일 수 있음. 코드 수정 후 `next dev` 전환 시 기존 포트 3000 프로세스를 정리할 것.
+  - Next.js 16 Turbopack dev에서 `@theme` CSS 토큰을 대폭 변경할 경우 구 CSS 청크가 캐시될 수 있으므로 `.next` 삭제 후 클린 빌드/재시작 권장.
 
 ### 2026-12-02 (Antigravity — V5 Hero 심리스 영상 루프 & Awwwards 스타일 UI/UX 개편)
 - **작업 내용**:
