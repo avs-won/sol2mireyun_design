@@ -1,5 +1,5 @@
 :HL["/sol2mireyun_design/_next/static/chunks/3128gf4n0mlrw.css","style"]
-:HL["/sol2mireyun_design/_next/static/chunks/2qw8e67b6b61y.css","style"]
+:HL["/sol2mireyun_design/_next/static/chunks/3gjk-9k4o3hct.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"UF-tlG71A1iE4Sljgi-Xk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"LCP1VyGQay7M5EMZcAOvf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
