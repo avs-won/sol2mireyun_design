@@ -7,7 +7,7 @@
    SOL2 MIREYUN v6 — Wide Architectural Corporate Gateway
    - 단일 서체: Pretendard Variable (세리프·모노스페이스 완전 제거, 굵기·크기·여백으로만 위계 표현)
    - 와이드 캔버스(max-width: 1720px) + 0px 샤프 아키텍처 + 1px 정밀 헤어라인
-   - 순수 그룹 홈페이지 역할에 집중한 간결한 6대 섹션 구성
+   - 순수 그룹 홈페이지 역할에 집중한 5개 섹션 + 문의 흡수 푸터 (2026-12-08 심플화)
    ========================================================= */
 
 @theme {
@@ -168,32 +168,7 @@
     filter 720ms ease;
 }
 
-/* ---------- 미세 스크롤 인디케이터 ---------- */
-@keyframes v6-scroll-line {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-}
-
-.v6-scroll-beam {
-  animation: v6-scroll-line 2.2s var(--ease-arch) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .v6-scroll-beam {
-    animation: none !important;
-  }
   .v6-pillar-strip,
   .v6-pillar-photo {
     transition: none !important;

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { asset } from "@/lib/env";
-import { businesses, type Locale } from "@/drafts/v6/content/businesses";
+import type { Locale } from "@/drafts/v6/content/businesses";
 import { heroContent } from "@/drafts/v6/content/group";
 import { gsap, prefersReduced } from "@/drafts/v6/lib/motion";
 
@@ -13,12 +13,11 @@ type Props = {
 
 /**
  * 섹션 1 — 그룹 대표 영상 & 브랜드 메시지 (100dvh 풀스크린 · 와이드 캔버스)
- * - 브라우저 세로 높이에 상단부터 하단까지 정확히 꽉 차는 100dvh 구조
- * - Pretendard 단일 서체의 굵기·크기 위계 + A/B 심리스 크로스페이드 배경 영상
+ * - 빛과 그림자 배경 영상 + 슬로건 + 단일 CTA만 남긴 심플 구성
+ * - 3사업 인덱스 바·SCROLL 표시는 Businesses 섹션과 중복되어 제거 (2026-12-08)
  */
 export default function Hero({ locale }: Props) {
   const t = heroContent[locale];
-  const basePrefix = locale === "en" ? "/v6/en" : "/v6";
 
   const rootRef = useRef<HTMLElement | null>(null);
   const bgRef = useRef<HTMLDivElement | null>(null);
@@ -233,16 +232,11 @@ export default function Hero({ locale }: Props) {
       {/* 상단 헤더 공간 */}
       <div className="h-[var(--header-h)] shrink-0" aria-hidden="true" />
 
-      {/* 메인 히어로 콘텐츠: 와이드 폭에서 영상과 메시지에 온전히 집중 */}
-      <div className="v6-wrap relative z-10 my-auto py-8">
+      {/* 메인 히어로 콘텐츠: 슬로건 · 한 줄 소개 · 단일 CTA */}
+      <div className="v6-wrap relative z-10 my-auto pb-24 pt-8">
         <div className="max-w-[960px]">
-          <div data-v6-hero-fade className="flex items-center gap-3">
-            <span className="h-[2px] w-8 bg-bronze-light" aria-hidden="true" />
-            <span className="text-[12px] font-bold tracking-[0.18em] text-bronze-light">{t.eyebrow}</span>
-          </div>
-
           <h1
-            className={`mt-5 font-bold text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.4)] ${
+            className={`font-bold text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.4)] ${
               locale === "en"
                 ? "text-[clamp(34px,4.5vw,70px)] leading-[1.12] tracking-[-0.032em]"
                 : "v6-hero-display"
@@ -259,95 +253,49 @@ export default function Hero({ locale }: Props) {
 
           <p
             data-v6-hero-fade
-            className="mt-6 max-w-[58ch] text-[clamp(16px,1.35vw,19.5px)] font-normal leading-[1.76] text-white/84"
+            className="mt-7 max-w-[52ch] text-[clamp(16px,1.35vw,19.5px)] font-normal leading-[1.76] text-white/84"
           >
             {t.sub}
           </p>
 
-          <div data-v6-hero-fade className="mt-9 flex flex-wrap items-center gap-3">
+          <div data-v6-hero-fade className="mt-10">
             <a
               href="#businesses"
               className="inline-flex h-12 items-center gap-3 bg-white px-7 text-[14.5px] font-bold text-navy transition-colors hover:bg-bronze-light"
             >
-              <span>{t.ctaPrimary}</span>
-              <span aria-hidden="true">→</span>
+              <span>{t.cta}</span>
+              <span aria-hidden="true">↓</span>
             </a>
-            <a
-              href="#philosophy"
-              className="inline-flex h-12 items-center gap-2 border border-white/40 bg-black/20 px-7 text-[14.5px] font-semibold text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-navy"
-            >
-              <span>{t.ctaSecondary}</span>
-            </a>
-            <button
-              type="button"
-              onClick={togglePlayback}
-              aria-label={
-                isPaused
-                  ? locale === "ko"
-                    ? "배경 영상 재생"
-                    : "Play background video"
-                  : locale === "ko"
-                    ? "배경 영상 일시정지"
-                    : "Pause background video"
-              }
-              className="inline-flex size-12 items-center justify-center border border-white/30 bg-black/25 text-white/85 backdrop-blur-xs transition-colors hover:border-white hover:text-white"
-            >
-              {isPaused ? (
-                <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
-                  <path d="M4.2 2.8l9 5.2-9 5.2V2.8z" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
-                  <rect x="3.5" y="3" width="3" height="10" />
-                  <rect x="9.5" y="3" width="3" height="10" />
-                </svg>
-              )}
-            </button>
           </div>
         </div>
       </div>
 
-      {/* 최하단: 3사업 수평 인덱스 바 (단일 Pretendard, 하단 시안 스위처와 충분한 간격 확보) */}
-      <div className="relative z-10 border-t border-white/16 bg-[#0b1220]/58 backdrop-blur-xs">
-        <div className="v6-wrap flex items-center justify-between gap-6 pb-16 pt-4 sm:pb-16">
-          <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-8">
-            {businesses.map((biz) => (
-              <a
-                key={biz.slug}
-                href={asset(`${basePrefix}/${biz.slug}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 border-t border-white/28 pt-3 text-left transition-colors hover:border-bronze-light"
-              >
-                <div className="min-w-0">
-                  <span className="block text-[12px] font-medium tabular-nums text-white/60">
-                    {biz.stepNo} · {biz.pillarLabel[locale]}
-                  </span>
-                  <span className="mt-1 block truncate text-[15px] font-bold tracking-[-0.02em] text-white/95 group-hover:text-white">
-                    {biz.shortName[locale]}
-                  </span>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="text-[14px] font-medium text-white/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-bronze-light"
-                >
-                  ↗
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <a
-            href="#businesses"
-            className="hidden shrink-0 items-center gap-2.5 pl-6 text-[11.5px] font-bold tracking-[0.18em] text-white/70 hover:text-white xl:inline-flex"
-          >
-            <span>{t.scrollLabel}</span>
-            <span className="relative block h-5 w-px overflow-hidden bg-white/30">
-              <span className="v6-scroll-beam absolute inset-x-0 top-0 h-1/2 bg-bronze-light" />
-            </span>
-          </a>
-        </div>
-      </div>
+      {/* 배경 영상 재생/일시정지 (접근성 컨트롤 · 우측 하단 미니멀 배치) */}
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-label={
+          isPaused
+            ? locale === "ko"
+              ? "배경 영상 재생"
+              : "Play background video"
+            : locale === "ko"
+              ? "배경 영상 일시정지"
+              : "Pause background video"
+        }
+        className="absolute bottom-24 right-[var(--gutter)] z-10 inline-flex size-10 items-center justify-center border border-white/30 bg-black/25 text-white/80 backdrop-blur-xs transition-colors hover:border-white hover:text-white"
+      >
+        {isPaused ? (
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true">
+            <path d="M4.2 2.8l9 5.2-9 5.2V2.8z" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true">
+            <rect x="3.5" y="3" width="3" height="10" />
+            <rect x="9.5" y="3" width="3" height="10" />
+          </svg>
+        )}
+      </button>
     </section>
   );
 }

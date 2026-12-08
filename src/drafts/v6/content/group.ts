@@ -1,8 +1,9 @@
 import type { Locale } from "./businesses";
 
 /**
- * 미래연 그룹 대표 홈페이지 (v6) 다국어 콘텐츠 — 초간결 순수 그룹 게이트웨이
- * 순서: Hero → 세 사업 소개(메인) → 그룹 철학·미션·비전 → 공통 가치·경쟁력 → 주요 소식(간략) → 채널·문의
+ * 미래연 그룹 대표 홈페이지 (v6) 다국어 콘텐츠 — 심플 그룹 게이트웨이
+ * 순서: Hero → 세 사업 소개(메인) → 그룹 철학 → 공통 가치 → 주요 소식 → 푸터(그룹 일반 문의 흡수)
+ * 카피 원칙: 과장·비교 유발 표현과 수치 강조를 지양하고, 쉬운 한 문장으로 씁니다.
  */
 
 export const navContent: Record<
@@ -26,7 +27,7 @@ export const navContent: Record<
       { id: "philosophy", label: "그룹 철학" },
       { id: "values", label: "공통 가치" },
       { id: "news", label: "주요 소식" },
-      { id: "channels", label: "채널 · 문의" },
+      { id: "contact", label: "문의" },
     ],
     companiesBtn: "계열사",
     drawerTitle: "미래연 그룹 독립 홈페이지",
@@ -40,9 +41,9 @@ export const navContent: Record<
     links: [
       { id: "businesses", label: "Businesses" },
       { id: "philosophy", label: "Philosophy" },
-      { id: "values", label: "Core Values" },
+      { id: "values", label: "Values" },
       { id: "news", label: "News" },
-      { id: "channels", label: "Channels" },
+      { id: "contact", label: "Contact" },
     ],
     companiesBtn: "Companies",
     drawerTitle: "Mireyun Group Brand Sites",
@@ -55,51 +56,39 @@ export const navContent: Record<
 export const heroContent: Record<
   Locale,
   {
-    eyebrow: string;
     lines: string[];
     sub: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-    scrollLabel: string;
+    cta: string;
   }
 > = {
   ko: {
-    eyebrow: "SOL2 MIREYUN GROUP",
     lines: ["태양처럼 빛나도록,", "그림자처럼 늘 곁에서."],
-    sub: "기술의 권리화부터 기업의 성장, 다음 세대를 위한 나눔까지 — 세 개의 독립된 전문성이 하나의 미래연으로 연결됩니다.",
-    ctaPrimary: "세 사업 살펴보기",
-    ctaSecondary: "그룹 철학",
-    scrollLabel: "SCROLL",
+    sub: "지식재산, 기술사업화, 사회공헌. 세 가지 전문성이 하나의 미래연으로 이어집니다.",
+    cta: "세 사업 살펴보기",
   },
   en: {
-    eyebrow: "SOL2 MIREYUN GROUP",
     lines: ["So you shine like the Sun,", "always beside you like a Shadow."],
-    sub: "From intellectual property to enterprise growth and social impact — three independent pillars connected as one Mireyun Group.",
-    ctaPrimary: "Explore Businesses",
-    ctaSecondary: "Our Philosophy",
-    scrollLabel: "SCROLL",
+    sub: "Intellectual property, commercialization, and social impact — three areas of expertise, one Mireyun.",
+    cta: "Explore Businesses",
   },
 };
 
 export const businessesSectionContent: Record<
   Locale,
   {
-    eyebrow: string;
     title: string;
     lead: string;
     openSiteShort: string;
   }
 > = {
   ko: {
-    eyebrow: "OUR BUSINESSES",
     title: "미래연 그룹의 세 사업",
-    lead: "각 사업은 독립된 브랜드와 홈페이지로 운영됩니다. 관심 있는 영역을 선택해 공식 홈페이지로 바로 이동하세요.",
+    lead: "각 사업은 독립된 홈페이지에서 자세히 안내합니다.",
     openSiteShort: "홈페이지 바로가기",
   },
   en: {
-    eyebrow: "OUR BUSINESSES",
-    title: "Three Pillars of Mireyun Group",
-    lead: "Each business operates with its own dedicated website and specialist team. Select a pillar to visit its official site.",
+    title: "Three Businesses of Mireyun",
+    lead: "Each business introduces its work in detail on its own website.",
     openSiteShort: "Visit Website",
   },
 };
@@ -107,81 +96,54 @@ export const businessesSectionContent: Record<
 export const philosophyContent: Record<
   Locale,
   {
-    eyebrow: string;
+    label: string;
     kineticPhrases: Array<{ text: string; highlight?: boolean }>;
     subCaption: string;
     pillars: Array<{
-      index: string;
       label: string;
-      title: string;
       desc: string;
     }>;
   }
 > = {
   ko: {
-    eyebrow: "PHILOSOPHY · MISSION · VISION",
+    label: "그룹 철학",
     kineticPhrases: [
-      { text: "아이디어가" },
-      { text: "강한 권리가 되고," },
-      { text: "권리가" },
-      { text: "기업의 성장으로,", highlight: true },
-      { text: "그 성장이 다시" },
-      { text: "다음 세대의 꿈으로", highlight: true },
-      { text: "이어지도록." },
+      { text: "아이디어가 권리로," },
+      { text: "권리가 성장으로,", highlight: true },
+      { text: "성장이 다시" },
+      { text: "다음 세대의 꿈으로.", highlight: true },
     ],
     subCaption:
-      "미래연은 고객이 태양처럼 빛날 수 있도록 가장 든든한 그림자로 곁을 지키는 대한민국 대표 IP·성장 파트너 그룹입니다.",
+      "미래연은 고객이 태양처럼 빛날 수 있도록 그림자처럼 곁을 지킵니다. 눈에 띄는 수치보다, 한 기업과 한 사람의 가능성을 끝까지 함께하는 일을 우선합니다.",
     pillars: [
       {
-        index: "01",
-        label: "MISSION",
-        title: "존재 목적",
-        desc: "소중한 기술이 서류에 머무르지 않고, 시장에서 살아 움직이는 권리와 성장 자산이 되도록 설계합니다.",
+        label: "미션",
+        desc: "기술이 서류에 머무르지 않고, 시장에서 쓰이는 권리와 성장 자산이 되도록 돕습니다.",
       },
       {
-        index: "02",
-        label: "VISION",
-        title: "지향하는 미래",
-        desc: "지식재산 권리화, 기술사업화·IP 금융, 사회적 나눔을 하나의 선순환으로 연결하는 그룹으로 도약합니다.",
-      },
-      {
-        index: "03",
-        label: "ETHOS",
-        title: "변치 않는 태도",
-        desc: "눈에 띄는 수치보다 한 기업과 한 사람의 가능성을 끝까지 책임지는 깊은 전문성과 신뢰를 최우선으로 삼습니다.",
+        label: "비전",
+        desc: "지식재산, 기술사업화, 사회공헌을 하나의 선순환으로 잇는 그룹이 됩니다.",
       },
     ],
   },
   en: {
-    eyebrow: "PHILOSOPHY · MISSION · VISION",
+    label: "Philosophy",
     kineticPhrases: [
-      { text: "Where ideas" },
-      { text: "become resilient rights," },
-      { text: "where rights" },
-      { text: "unlock enterprise growth,", highlight: true },
-      { text: "and growth returns" },
-      { text: "as light for the next generation.", highlight: true },
+      { text: "Ideas into rights," },
+      { text: "rights into growth,", highlight: true },
+      { text: "and growth into" },
+      { text: "the next generation’s dreams.", highlight: true },
     ],
     subCaption:
-      "SOL2 MIREYUN stands beside innovators like a steadfast shadow so that their technology and enterprise can shine like the sun.",
+      "Mireyun stands beside its clients like a shadow so they can shine like the sun — valuing the full potential of each company and each person over headline numbers.",
     pillars: [
       {
-        index: "01",
-        label: "MISSION",
-        title: "Our Purpose",
-        desc: "Ensuring breakthroughs evolve from paperwork into defensible rights and lasting momentum for scale.",
+        label: "Mission",
+        desc: "Helping technology move beyond paperwork to become rights and growth assets that work in the market.",
       },
       {
-        index: "02",
-        label: "VISION",
-        title: "Our Horizon",
-        desc: "Building a premier group seamlessly linking intellectual property, commercialization, finance, and social impact.",
-      },
-      {
-        index: "03",
-        label: "ETHOS",
-        title: "Our Principle",
-        desc: "Choosing enduring trust and multidisciplinary craft over vanity metrics at every stage of partnership.",
+        label: "Vision",
+        desc: "A group that links intellectual property, commercialization, and social impact in one virtuous cycle.",
       },
     ],
   },
@@ -190,11 +152,8 @@ export const philosophyContent: Record<
 export const valuesContent: Record<
   Locale,
   {
-    eyebrow: string;
     title: string;
-    lead: string;
     strengths: Array<{
-      no: string;
       title: string;
       desc: string;
     }>;
@@ -203,32 +162,26 @@ export const valuesContent: Record<
   }
 > = {
   ko: {
-    eyebrow: "CORE VALUES & COMPETITIVENESS",
-    title: "세 사업이 공유하는\n미래연의 공통 경쟁력",
-    lead: "독립적으로 전문성을 깊게 쌓아가면서도, 고객에게 필요한 순간 하나의 그룹으로 유기적으로 연결됩니다.",
+    title: "세 사업이 공유하는 경쟁력",
     strengths: [
       {
-        no: "01",
         title: "공학 · 법학 · 금융의 융합",
-        desc: "전직 특허청 심사관과 이공계·법학·기술경영·금융 전문가가 기술의 본질부터 시장의 언어까지 함께 해석합니다.",
+        desc: "기술의 본질부터 시장의 언어까지 함께 해석합니다.",
       },
       {
-        no: "02",
-        title: "권리화에서 사업화까지 원스톱",
-        desc: "출원 첫 단계부터 기술평가, TIPS, 정책자금, 기술이전을 함께 내다보는 전략으로 시행착오를 줄입니다.",
+        title: "권리화에서 사업화까지",
+        desc: "출원 단계부터 기술평가·자금·기술이전을 함께 내다봅니다.",
       },
       {
-        no: "03",
-        title: "공공 · 금융이 검증한 공신력",
-        desc: "정부 지정 기술거래기관과 금융기관 협력 자문 네트워크를 기반으로 신뢰할 수 있는 파트너십을 제공합니다.",
+        title: "검증된 공신력",
+        desc: "정부 지정 기술거래기관으로서 믿을 수 있는 협력을 제공합니다.",
       },
       {
-        no: "04",
-        title: "글로벌 확장과 사회적 환원",
-        desc: "해외 출원·글로벌 파트너십으로 무대를 넓히는 한편, 공익 법인을 통해 지속 가능한 나눔을 실천합니다.",
+        title: "글로벌 확장과 나눔",
+        desc: "해외 출원으로 무대를 넓히고, 공익 법인으로 나눔을 이어갑니다.",
       },
     ],
-    credentialsLabel: "대외 지정 공신력",
+    credentialsLabel: "대외 지정",
     credentials: [
       "산업통상부 지정 기술거래기관",
       "중기부 · 기술보증기금 민간기술거래기관",
@@ -237,29 +190,23 @@ export const valuesContent: Record<
     ],
   },
   en: {
-    eyebrow: "CORE VALUES & COMPETITIVENESS",
-    title: "Shared Strengths Across\nMireyun Group",
-    lead: "Each business deepens its own specialty independently while connecting seamlessly whenever clients need integrated support.",
+    title: "Strengths We Share",
     strengths: [
       {
-        no: "01",
         title: "Engineering, Law & Finance",
-        desc: "Former KIPO examiner insight combined with engineering, law, and finance expertise bridges innovation and markets.",
+        desc: "Reading technology from its core to the language of the market.",
       },
       {
-        no: "02",
-        title: "One-Stop Continuity",
-        desc: "Every IP decision looks ahead to valuation, TIPS, policy funding, and licensing across all growth stages.",
+        title: "From Rights to Business",
+        desc: "Looking ahead to valuation, funding, and licensing from the first filing.",
       },
       {
-        no: "03",
-        title: "Designated Credibility",
-        desc: "Backed by government-designated technology transfer credentials and trusted institutional partnerships.",
+        title: "Proven Credibility",
+        desc: "Trusted collaboration as a government-designated tech transfer agency.",
       },
       {
-        no: "04",
-        title: "Global Reach & Social Impact",
-        desc: "Supporting cross-border growth while reinvesting expertise and care into the next generation.",
+        title: "Global Reach & Giving",
+        desc: "Widening the stage abroad while giving back through a public-interest foundation.",
       },
     ],
     credentialsLabel: "Designations",
@@ -275,29 +222,20 @@ export const valuesContent: Record<
 export const newsSectionContent: Record<
   Locale,
   {
-    eyebrow: string;
     title: string;
-    lead: string;
   }
 > = {
   ko: {
-    eyebrow: "GROUP NEWS",
-    title: "그룹 및 사업별 주요 소식",
-    lead: "미래연 그룹과 세 사업의 최근 소식을 간결하게 전합니다.",
+    title: "주요 소식",
   },
   en: {
-    eyebrow: "GROUP NEWS",
-    title: "Latest Group Updates",
-    lead: "Key announcements and highlights across Mireyun Group.",
+    title: "Latest News",
   },
 };
 
-export const channelsContent: Record<
+export const contactContent: Record<
   Locale,
   {
-    eyebrow: string;
-    title: string;
-    lead: string;
     generalTitle: string;
     generalDesc: string;
     openFormBtn: string;
@@ -325,12 +263,9 @@ export const channelsContent: Record<
   }
 > = {
   ko: {
-    eyebrow: "BRAND PORTALS & INQUIRY",
-    title: "사업별 공식 홈페이지 연결",
-    lead: "각 사업의 상세 안내, SNS 소통 및 전문 상담은 개별 공식 홈페이지에서 운영됩니다. 그룹 일반 문의는 아래 대표 창구를 이용해 주세요.",
     generalTitle: "미래연 그룹 일반 문의",
-    generalDesc: "그룹 제휴·협력 또는 대표 문의가 필요하실 때 편하게 남겨 주세요.",
-    openFormBtn: "일반 문의 남기기",
+    generalDesc: "그룹 제휴·협력 문의를 남겨 주세요. 사업별 상담은 각 홈페이지에서 받습니다.",
+    openFormBtn: "문의 남기기",
     closeFormBtn: "양식 접기",
     phoneLabel: "대표 전화",
     emailLabel: "이메일",
@@ -354,12 +289,9 @@ export const channelsContent: Record<
     },
   },
   en: {
-    eyebrow: "BRAND PORTALS & INQUIRY",
-    title: "Official Brand Websites",
-    lead: "Detailed services, social channels, and consultations live on each independent website. Use the group desk below for general inquiries.",
-    generalTitle: "Mireyun Group General Desk",
-    generalDesc: "Reach out for group-level partnerships or general inquiries.",
-    openFormBtn: "General Inquiry",
+    generalTitle: "Mireyun Group General Inquiry",
+    generalDesc: "Reach out for group partnerships. Business consultations are handled on each website.",
+    openFormBtn: "Send an Inquiry",
     closeFormBtn: "Hide Form",
     phoneLabel: "Phone",
     emailLabel: "Email",
@@ -387,28 +319,22 @@ export const channelsContent: Record<
 export const footerContent: Record<
   Locale,
   {
-    tagline: string;
-    businessesTitle: string;
-    sitemapTitle: string;
+    familyTitle: string;
     hubLink: string;
     topLabel: string;
     previewNote: string;
   }
 > = {
   ko: {
-    tagline: "태양처럼 빛나도록, 그림자처럼 늘 곁에서.",
-    businessesTitle: "독립 사업 홈페이지",
-    sitemapTitle: "그룹 메뉴",
+    familyTitle: "사업별 홈페이지",
     hubLink: "전체 시안 비교",
-    topLabel: "TOP",
+    topLabel: "맨 위로",
     previewNote: "V6 그룹 게이트웨이 시안",
   },
   en: {
-    tagline: "So you shine like the Sun, always beside you like a Shadow.",
-    businessesTitle: "Independent Brand Sites",
-    sitemapTitle: "Navigation",
+    familyTitle: "Business Websites",
     hubLink: "All Design Drafts",
-    topLabel: "TOP",
+    topLabel: "Top",
     previewNote: "V6 Group Gateway Preview",
   },
 };

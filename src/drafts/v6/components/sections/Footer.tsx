@@ -3,97 +3,70 @@ import { asset } from "@/lib/env";
 import { site } from "@/content/site";
 import { businesses, type Locale } from "@/drafts/v6/content/businesses";
 import { footerContent, navContent } from "@/drafts/v6/content/group";
+import GroupContact from "./GroupContact";
 
 type Props = {
   locale: Locale;
 };
 
-/** 와이드 인셋 미드나잇 네이비 푸터 (단일 Pretendard) */
+/**
+ * 와이드 인셋 미드나잇 네이비 푸터 (단일 Pretendard)
+ * - 그룹 일반 문의를 흡수 (#contact) — 별도 Channels 섹션 제거 (2026-12-08 심플화)
+ * - 사업별 홈페이지는 한 줄 패밀리 사이트 링크로만 표기, 슬로건 반복·사이트맵 제거
+ */
 export default function Footer({ locale }: Props) {
   const t = footerContent[locale];
   const nav = navContent[locale];
   const basePrefix = locale === "en" ? "/v6/en" : "/v6";
 
   return (
-    <footer className="border-t border-hairline bg-stone pb-32 pt-10">
+    <footer id="contact" className="bg-paper pb-32 pt-4">
       <div className="v6-wrap">
         <div className="bg-navy px-7 py-12 text-white sm:px-12 sm:py-14">
-          <div className="flex flex-col justify-between gap-8 border-b border-white/15 pb-10 lg:flex-row lg:items-end">
-            <div>
-              <Image
-                src={asset("/brand/logo.png")}
-                alt={nav.logoAlt}
-                width={109}
-                height={54}
-                className="h-8 w-auto brightness-0 invert"
-              />
-              <p className="mt-5 text-[clamp(20px,2vw,28px)] font-bold tracking-[-0.03em] text-white">
-                {t.tagline}
-              </p>
-            </div>
+          <Image
+            src={asset("/brand/logo.png")}
+            alt={nav.logoAlt}
+            width={109}
+            height={54}
+            className="mb-9 h-8 w-auto brightness-0 invert"
+          />
 
-            <a
-              href="#top"
-              aria-label={locale === "ko" ? "맨 위로 이동" : "Back to top"}
-              className="inline-flex size-12 shrink-0 flex-col items-center justify-center rounded-full border border-white/25 text-[10.5px] font-bold tracking-[0.12em] text-white/80 transition-colors hover:border-bronze-light hover:text-bronze-light"
-            >
-              <span aria-hidden="true">↑</span>
-              <span>{t.topLabel}</span>
-            </a>
+          <GroupContact locale={locale} />
+
+          {/* 한 줄 패밀리 사이트 */}
+          <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-7 lg:flex-row lg:items-center lg:justify-between">
+            <span className="text-[12.5px] font-bold text-white/45">{t.familyTitle}</span>
+            <ul className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[14px]">
+              {businesses.map((biz) => (
+                <li key={biz.slug}>
+                  <a
+                    href={asset(`${basePrefix}/${biz.slug}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2.5 font-semibold text-white/80 transition-colors hover:text-white"
+                  >
+                    <span className="size-2" style={{ backgroundColor: biz.theme.accent }} aria-hidden="true" />
+                    <span>{biz.name[locale]}</span>
+                    <span aria-hidden="true" className="text-white/45 group-hover:text-bronze-light">
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="grid gap-10 py-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p className="text-[12px] font-bold tracking-[0.12em] uppercase text-bronze-light">
-                {t.businessesTitle}
-              </p>
-              <ul className="mt-4 divide-y divide-white/12 border-y border-white/12">
-                {businesses.map((biz) => (
-                  <li key={biz.slug}>
-                    <a
-                      href={asset(`${basePrefix}/${biz.slug}`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 py-3 text-[14.5px] text-white/84 transition-colors hover:text-white"
-                    >
-                      <span className="inline-flex items-center gap-3">
-                        <span className="size-2" style={{ backgroundColor: biz.theme.accent }} aria-hidden="true" />
-                        <span className="font-semibold">{biz.name[locale]}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-2 text-[12.5px] text-white/55 group-hover:text-bronze-light">
-                        <span>{biz.subdomain}</span>
-                        <span aria-hidden="true">↗</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:col-span-4 lg:col-start-9">
-              <p className="text-[12px] font-bold tracking-[0.12em] uppercase text-bronze-light">
-                {t.sitemapTitle}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-[14.5px]">
-                {nav.links.map((l) => (
-                  <li key={l.id}>
-                    <a href={`#${l.id}`} className="font-medium text-white/72 transition-colors hover:text-white">
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6">
-                <a href={asset("/")} className="text-[14px] font-bold text-bronze-light hover:text-white">
-                  {t.hubLink} →
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3 border-t border-white/15 pt-6 text-[12.5px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-7 flex flex-col gap-3 border-t border-white/15 pt-6 text-[12.5px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
             <p>{site.copyright}</p>
-            <p>{t.previewNote}</p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href={asset("/")} className="font-semibold text-white/65 hover:text-white">
+                {t.hubLink} →
+              </a>
+              <span>{t.previewNote}</span>
+              <a href="#top" className="font-semibold text-white/65 hover:text-white">
+                ↑ {t.topLabel}
+              </a>
+            </div>
           </div>
         </div>
       </div>

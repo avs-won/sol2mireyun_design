@@ -64,12 +64,12 @@ export const businesses: BusinessItem[] = [
       en: "Mireyun Patent & Law",
     },
     shortDesc: {
-      ko: "기업의 핵심 기술을 흔들리지 않는 지식재산 권리로 설계하고 보호합니다.",
-      en: "Architecting and defending resilient intellectual property rights for core technologies.",
+      ko: "기업과 연구자의 기술과 아이디어를 국내외 지식재산권으로 보호합니다.",
+      en: "Protecting technologies and ideas as intellectual property rights at home and abroad.",
     },
     keywords: {
-      ko: ["특허 · 상표 · 디자인", "전략 특허맵", "글로벌 PCT", "분쟁 대응"],
-      en: ["Patents & Trademarks", "Patent Map", "Global PCT", "Dispute Defense"],
+      ko: ["특허 · 상표 · 디자인", "특허 전략", "해외 출원", "분쟁 대응"],
+      en: ["Patents & Trademarks", "Patent Strategy", "Global Filing", "Disputes"],
     },
     ctaLabel: {
       ko: "홈페이지 바로가기",
@@ -113,8 +113,8 @@ export const businesses: BusinessItem[] = [
       en: "Sol2 Mireyun",
     },
     shortDesc: {
-      ko: "확보된 기술과 지식재산을 자금, 기술거래, 기업의 지속 성장으로 연결합니다.",
-      en: "Connecting intellectual property to capital, licensing, and sustained enterprise growth.",
+      ko: "기술과 지식재산을 기술이전, 사업화, 자금으로 연결합니다.",
+      en: "Connecting technology and IP to licensing, commercialization, and funding.",
     },
     keywords: {
       ko: ["기술사업화", "산학연 기술거래", "IP 금융 · TIPS", "기업 성장 지원"],
@@ -162,8 +162,8 @@ export const businesses: BusinessItem[] = [
       en: "Growing Dreams",
     },
     shortDesc: {
-      ko: "기업과 전문가의 지식과 온기를 나누며 다음 세대의 꿈을 함께 키웁니다.",
-      en: "Sharing knowledge and warmth to empower the next generation’s dreams.",
+      ko: "다음 세대가 꿈을 키울 수 있도록 지식과 온기를 나눕니다.",
+      en: "Sharing knowledge and warmth so the next generation can grow their dreams.",
     },
     keywords: {
       ko: ["청소년 교육", "진로 멘토링", "지역사회 나눔", "참여 · 후원"],

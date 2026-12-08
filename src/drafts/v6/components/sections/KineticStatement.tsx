@@ -11,9 +11,9 @@ type Props = {
 };
 
 /**
- * 섹션 3 — 그룹 철학 · 미션 · 비전 (Warm Stone #F6F4EF · 단일 Pretendard)
- * - 스크롤 진행에 따라 어절별 명암이 그림자에서 선명한 잉크·브론즈로 깨어나는 반응형 타이포그래피
- * - 하단 3컬럼(Mission · Vision · Ethos) 균등 와이드 그리드
+ * 섹션 3 — 그룹 철학 (Warm Stone #F6F4EF · 페이지 유일한 톤 전환 밴드)
+ * - 스크롤 진행에 따라 어절별 명암이 그림자에서 선명한 잉크·브론즈로 깨어나는 2~3줄 반응형 문장
+ * - 하단 2컬럼(미션 · 비전). 태도(Ethos)는 보조 문장에 흡수 (2026-12-08 심플화)
  */
 export default function KineticStatement({ locale }: Props) {
   const t = philosophyContent[locale];
@@ -52,14 +52,14 @@ export default function KineticStatement({ locale }: Props) {
       ref={rootRef}
       id="philosophy"
       data-rail-theme="light"
-      className="relative border-y border-hairline bg-stone py-24 text-ink sm:py-32"
+      className="relative bg-stone py-20 text-ink sm:py-28"
     >
       <div className="v6-wrap">
-        <p className="v6-eyebrow">{t.eyebrow}</p>
+        <p className="text-[13.5px] font-bold text-ink-mute">{t.label}</p>
 
         {/* 스크롤 반응형 대형 문구 무대 */}
-        <div data-kinetic-stage className="py-12 sm:py-16">
-          <h2 className="v6-kinetic-statement max-w-[26ch]">
+        <div data-kinetic-stage className="pb-12 pt-6 sm:pb-14">
+          <h2 className="v6-kinetic-statement max-w-[24ch]">
             {t.kineticPhrases.map((phrase, idx) => (
               <span
                 key={idx}
@@ -78,30 +78,27 @@ export default function KineticStatement({ locale }: Props) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 max-w-[60ch] border-l-2 border-bronze pl-5 text-[16.5px] leading-[1.82] text-ink-soft"
+            className="mt-8 max-w-[62ch] text-[16.5px] leading-[1.82] text-ink-soft"
           >
             {t.subCaption}
           </motion.p>
         </div>
 
-        {/* 균등 3컬럼 Mission · Vision · Ethos */}
-        <div className="grid border-t border-hairline md:grid-cols-3 md:divide-x md:divide-hairline">
+        {/* 2컬럼 미션 · 비전 */}
+        <div className="grid border-t border-hairline md:grid-cols-2 md:divide-x md:divide-hairline">
           {t.pillars.map((pillar, idx) => (
             <motion.article
-              key={pillar.index}
+              key={pillar.label}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-              className="py-9 md:px-9 first:md:pl-0 last:md:pr-0"
+              className="pt-8 md:px-10 first:md:pl-0 last:md:pr-0"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-[14px] font-bold tabular-nums text-bronze">{pillar.index}</span>
-                <span className="text-[11.5px] font-bold tracking-[0.14em] text-ink-mute">{pillar.label}</span>
-              </div>
-
-              <h3 className="mt-4 text-[22px] font-bold tracking-[-0.026em] text-ink">{pillar.title}</h3>
-              <p className="mt-3 text-[15px] leading-[1.78] text-ink-soft">{pillar.desc}</p>
+              <h3 className="text-[13.5px] font-bold text-ink-mute">{pillar.label}</h3>
+              <p className="mt-3 max-w-[40ch] text-[clamp(18px,1.5vw,22px)] font-semibold leading-[1.6] tracking-[-0.024em] text-ink">
+                {pillar.desc}
+              </p>
             </motion.article>
           ))}
         </div>
