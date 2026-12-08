@@ -12,31 +12,17 @@ export type NewsItem = {
 };
 
 /**
- * 그룹 메인용 초간결 주요 소식 (각 1줄 제목 + 1줄 요약)
+ * 그룹 메인용 주요 소식 3건 (각 1줄 제목 + 1줄 요약)
  */
 export const newsItems: NewsItem[] = [
-  {
-    id: "group-architecture-2026",
-    scope: "group",
-    date: "2026.12",
-    sourceLabel: { ko: "미래연 그룹", en: "Mireyun Group" },
-    title: {
-      ko: "미래연 그룹 대표 홈페이지 및 3개 독립 사업 홈페이지 순차 오픈 안내",
-      en: "Launching Mireyun Group Gateway & Three Dedicated Brand Websites",
-    },
-    summary: {
-      ko: "그룹 대표 홈페이지를 중심으로 세 사업의 독립 서브도메인 웹 생태계를 순차 구축합니다.",
-      en: "Rolling out a unified corporate gateway connected to dedicated subdomain brand websites.",
-    },
-  },
   {
     id: "ip-global-strategy",
     scope: "ip",
     date: "2026.11",
     sourceLabel: { ko: "특허법률사무소 미래연", en: "Mireyun Patent & Law" },
     title: {
-      ko: "기술평가와 글로벌 진출을 전제로 한 강한 특허 포트폴리오 설계",
-      en: "Architecting Defensible Patent Portfolios for Valuation & Global Scale",
+      ko: "기술평가와 해외 진출을 고려한 특허 포트폴리오 설계",
+      en: "Designing Patent Portfolios for Valuation and Global Expansion",
     },
     summary: {
       ko: "투자 심사와 해외 PCT 확장을 고려한 지식재산 권리화 기준을 안내합니다.",

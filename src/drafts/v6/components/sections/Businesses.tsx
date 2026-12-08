@@ -53,20 +53,17 @@ export default function Businesses({ locale }: Props) {
   const [active, setActive] = useState<BusinessSlug>("ip");
 
   return (
-    <section id="businesses" data-rail-theme="light" className="relative bg-paper pt-24 text-ink sm:pt-32">
+    <section id="businesses" data-rail-theme="light" className="relative bg-paper pt-20 text-ink sm:pt-28">
       {/* 와이드 순백 에디토리얼 헤더 */}
-      <div className="v6-wrap pb-12">
+      <div className="v6-wrap pb-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <p className="v6-eyebrow">{t.eyebrow}</p>
-            <h2 className="v6-section-heading mt-3.5 text-ink">{t.title}</h2>
-          </div>
+          <h2 className="v6-section-heading text-ink">{t.title}</h2>
           <p className="max-w-[48ch] text-[16px] leading-[1.78] text-ink-soft">{t.lead}</p>
         </div>
       </div>
 
       {/* Edge-to-Edge Zero-Gap, Zero-Radius 3사업 확장 파노라마 */}
-      <div className="flex w-full flex-col lg:h-[680px] lg:flex-row">
+      <div className="flex w-full flex-col lg:h-[640px] lg:flex-row">
         {businesses.map((biz, idx) => {
           const isActive = active === biz.slug;
           const tuning = photoTuning[biz.slug];
@@ -106,23 +103,14 @@ export default function Businesses({ locale }: Props) {
                   />
                 </div>
 
-                {/* 상단: 미니멀 넘버 + 우측 새 탭 화살표 */}
-                <div className="relative z-10 flex items-center justify-between">
+                {/* 상단: 사업 분야 라벨 (넘버링·중복 화살표 제거) */}
+                <div className="relative z-10">
                   <span
-                    className="inline-flex items-center gap-2.5 text-[14px] font-bold tabular-nums tracking-[0.04em]"
+                    className="inline-flex items-center gap-2.5 text-[13.5px] font-bold tracking-[-0.01em]"
                     style={{ color: biz.theme.tint }}
                   >
                     <span className="h-[2px] w-6" style={{ backgroundColor: biz.theme.accent }} aria-hidden="true" />
-                    {biz.stepNo}
-                  </span>
-
-                  <span
-                    aria-hidden="true"
-                    className={`flex size-11 items-center justify-center border text-[16px] transition-all duration-300 ${
-                      isActive ? "border-white bg-white text-navy" : "border-white/35 bg-black/25 text-white"
-                    }`}
-                  >
-                    ↗
+                    {biz.pillarLabel[locale]}
                   </span>
                 </div>
 
