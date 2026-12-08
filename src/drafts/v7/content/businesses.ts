@@ -1,0 +1,228 @@
+export type Locale = "ko" | "en";
+export type BusinessSlug = "ip" | "biz" | "dream";
+export type BusinessCategory = "business" | "foundation";
+
+export type BusinessItem = {
+  slug: BusinessSlug;
+  category: BusinessCategory;
+  subdomain: string;
+  referenceNote: Record<Locale, string>;
+  theme: {
+    /** 글로벌 지주사 × 클라이언트 요구 3대 브랜드 딥톤 (화이트 위 AA 대비 확보) */
+    accent: string;
+    /** 다크 배경(Hero·Philosophy) 위 선명한 보조 포인트 */
+    bright: string;
+    /** 스텁·인용 영역 극미세 서피스 */
+    soft: string;
+    image: string;
+    imageAlt: Record<Locale, string>;
+  };
+  /** 법인격 명시 (Exor · Investor AB 방식 — 지주사 아래 독립 법인 실체 3초 인지) */
+  entityType: Record<Locale, string>;
+  roleTag: Record<Locale, string>;
+  pillarLabel: Record<Locale, string>;
+  name: Record<Locale, string>;
+  shortName: Record<Locale, string>;
+  shortDesc: Record<Locale, string>;
+  keywords: Record<Locale, string[]>;
+  ctaLabel: Record<Locale, string>;
+  v5PreviewPath: Record<Locale, string>;
+  sns: Array<{
+    id: "instagram" | "kakao" | "whatsapp" | "line";
+    label: Record<Locale, string>;
+    status: Record<Locale, string>;
+    href: string | null;
+  }>;
+};
+
+/**
+ * 미래연 그룹 3개 독립 법인 데이터 (v7 — Sovereign Corporate Group)
+ * - 파스텔 기능 카드 대신 '법인격(특허법률사무소 · 주식회사 · 사단법인)'과
+ *   정제된 시그니처 딥톤(Deep Forest Emerald · Prussian Blue · Deep Wine Burgundy)으로
+ *   그룹 산하 3개 독립 법인의 실체를 3초 안에 구분하도록 설계했습니다.
+ */
+export const businesses: BusinessItem[] = [
+  {
+    slug: "ip",
+    category: "business",
+    subdomain: "ip.mireyun.com",
+    referenceNote: {
+      ko: "독립 홈페이지 방향 · BLT · 리앤목특허법인 결 (변리사 소개 · 세부 업무 · 수행실적 · 특허 상담)",
+      en: "Independent Brand Site · Attorneys, Practice Areas, Track Record & Patent Consultation",
+    },
+    theme: {
+      accent: "#12543f",
+      bright: "#56c29b",
+      soft: "#f2f6f4",
+      image: "/v7/biz-ip.jpg",
+      imageAlt: {
+        ko: "딥그린 톤의 현대적 지식 아카이브 도서관 건축 공간과 걸어가는 연구자",
+        en: "Deep-green modern architectural library and knowledge archive with a researcher walking",
+      },
+    },
+    entityType: {
+      ko: "특허법률사무소",
+      en: "Patent & Law Firm",
+    },
+    roleTag: {
+      ko: "지식재산 권리화",
+      en: "IP Protection",
+    },
+    pillarLabel: {
+      ko: "지식재산 권리화",
+      en: "Intellectual Property",
+    },
+    name: {
+      ko: "국제특허법률사무소 미래연",
+      en: "Mireyun International Patent & Law Firm",
+    },
+    shortName: {
+      ko: "특허법률사무소 미래연",
+      en: "Mireyun Patent & Law",
+    },
+    shortDesc: {
+      ko: "기업과 연구자의 기술과 아이디어를 국내외 지식재산권으로 보호합니다.",
+      en: "Protecting technologies and ideas as IP rights at home and abroad.",
+    },
+    keywords: {
+      ko: ["특허 · 상표 · 디자인", "해외 출원", "분쟁 대응"],
+      en: ["Patents & Trademarks", "Global Filing", "IP Disputes"],
+    },
+    ctaLabel: {
+      ko: "공식 홈페이지 바로가기",
+      en: "Visit Official Website",
+    },
+    v5PreviewPath: {
+      ko: "/v5/ip",
+      en: "/v5/en/ip",
+    },
+    sns: [
+      { id: "instagram", label: { ko: "Instagram", en: "Instagram" }, status: { ko: "연계 예정", en: "Soon" }, href: null },
+      { id: "kakao", label: { ko: "카카오톡 채널", en: "KakaoTalk" }, status: { ko: "준비 중", en: "Soon" }, href: null },
+      { id: "whatsapp", label: { ko: "WhatsApp", en: "WhatsApp" }, status: { ko: "준비 중", en: "Soon" }, href: null },
+    ],
+  },
+  {
+    slug: "biz",
+    category: "business",
+    subdomain: "biz.mireyun.com",
+    referenceNote: {
+      ko: "독립 홈페이지 방향 · 미쓰이물산 · yet2 결 (기술사업화 · 기술거래 · IP 금융 · 사업화 로드맵 · 기업 상담)",
+      en: "Independent Brand Site · Commercialization, Tech Transfer, IP Finance & Corporate Advisory",
+    },
+    theme: {
+      accent: "#0d4a7a",
+      bright: "#6eb2e6",
+      soft: "#f1f5f9",
+      image: "/v7/biz-biz.jpg",
+      imageAlt: {
+        ko: "푸른 빛과 황금빛 햇살이 반사되는 현대적 유리 건축 파사드",
+        en: "Contemporary glass facade reflecting deep blue sky and golden sunlight",
+      },
+    },
+    entityType: {
+      ko: "주식회사 · 사업법인",
+      en: "Corporate Venture",
+    },
+    roleTag: {
+      ko: "기술사업화 · IP 금융",
+      en: "Tech & IP Finance",
+    },
+    pillarLabel: {
+      ko: "기술사업화 · IP 금융",
+      en: "Commercialization & Finance",
+    },
+    name: {
+      ko: "㈜솔투미래연",
+      en: "Sol2 Mireyun Co., Ltd.",
+    },
+    shortName: {
+      ko: "㈜솔투미래연",
+      en: "Sol2 Mireyun",
+    },
+    shortDesc: {
+      ko: "보유 기술과 지식재산을 기술이전, 사업화, 성장 자금으로 연결합니다.",
+      en: "Connecting technology and IP to licensing, commercialization, and funding.",
+    },
+    keywords: {
+      ko: ["기술사업화", "산학연 기술거래", "IP 금융 · TIPS"],
+      en: ["Commercialization", "Tech Transfer", "IP Finance & TIPS"],
+    },
+    ctaLabel: {
+      ko: "공식 홈페이지 바로가기",
+      en: "Visit Official Website",
+    },
+    v5PreviewPath: {
+      ko: "/v5/biz",
+      en: "/v5/en/biz",
+    },
+    sns: [
+      { id: "instagram", label: { ko: "Instagram", en: "Instagram" }, status: { ko: "연계 예정", en: "Soon" }, href: null },
+      { id: "kakao", label: { ko: "카카오톡 채널", en: "KakaoTalk" }, status: { ko: "준비 중", en: "Soon" }, href: null },
+      { id: "line", label: { ko: "LINE", en: "LINE" }, status: { ko: "준비 중", en: "Soon" }, href: null },
+    ],
+  },
+  {
+    slug: "dream",
+    category: "foundation",
+    subdomain: "dream.mireyun.com",
+    referenceNote: {
+      ko: "독립 홈페이지 방향 · Virgin Unite · 아산나눔재단 결 (기관 소개 · 활동 및 프로그램 · 참여와 후원 안내)",
+      en: "Independent Brand Site · Foundation Story, Programs, Mentoring & Support",
+    },
+    theme: {
+      accent: "#862642",
+      bright: "#e58ca4",
+      soft: "#f8f2f4",
+      image: "/v7/biz-dream.jpg",
+      imageAlt: {
+        ko: "따뜻한 황금빛 아침 햇살과 빛내림이 비추는 열린 숲길",
+        en: "Golden sunrise rays streaming across an open forest pathway",
+      },
+    },
+    entityType: {
+      ko: "사단법인 · 공익법인",
+      en: "Public Foundation",
+    },
+    roleTag: {
+      ko: "사회공헌 · 나눔",
+      en: "Social Impact",
+    },
+    pillarLabel: {
+      ko: "사회공헌 · 나눔",
+      en: "Social Impact",
+    },
+    name: {
+      ko: "사단법인 꿈을 키우는 세상",
+      en: "Growing Dreams Association",
+    },
+    shortName: {
+      ko: "꿈을 키우는 세상",
+      en: "Growing Dreams",
+    },
+    shortDesc: {
+      ko: "다음 세대가 꿈을 키울 수 있도록 지식과 온기를 나눕니다.",
+      en: "Sharing knowledge and warmth so the next generation can grow their dreams.",
+    },
+    keywords: {
+      ko: ["청소년 교육", "진로 멘토링", "지역사회 나눔"],
+      en: ["Youth Education", "Mentoring", "Community Care"],
+    },
+    ctaLabel: {
+      ko: "공식 홈페이지 바로가기",
+      en: "Visit Official Website",
+    },
+    v5PreviewPath: {
+      ko: "/v5/dream",
+      en: "/v5/en/dream",
+    },
+    sns: [
+      { id: "instagram", label: { ko: "Instagram", en: "Instagram" }, status: { ko: "연계 예정", en: "Soon" }, href: null },
+      { id: "kakao", label: { ko: "카카오톡 채널", en: "KakaoTalk" }, status: { ko: "준비 중", en: "Soon" }, href: null },
+    ],
+  },
+];
+
+export function getBusiness(slug: BusinessSlug): BusinessItem {
+  return businesses.find((b) => b.slug === slug) ?? businesses[0];
+}

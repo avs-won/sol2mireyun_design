@@ -5,6 +5,61 @@ import { site } from "@/content/site";
 
 /** 시안별 미니 미리보기 — 실제 화면 캡처 대신 각 시안의 색 · 형태 문법을 축약해 그린다 */
 function Thumb({ id }: { id: DraftId }) {
+  if (id === "v7")
+    return (
+      <div className="relative grid h-full grid-cols-12 overflow-hidden bg-[#ffffff]">
+        {/* 좌측: 100dvh 풀블리드 WebM Hero + Richemont식 3단 직각 법인 엔트리 */}
+        <div className="relative col-span-6 overflow-hidden bg-[#101419]">
+          <Image src={asset("/v5/hero-sol.jpg")} alt="" fill sizes="(max-width: 1024px) 60vw, 32vw" className="object-cover object-center opacity-90" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1014]/88 via-[#0d1014]/28 to-[#0d1014]/40" />
+          <div className="absolute inset-x-4 bottom-9 space-y-1.5">
+            <div className="h-2.5 w-28 bg-[#ffffff]" />
+            <div className="h-2.5 w-24 bg-[#ffffff]/80" />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 grid h-6 grid-cols-3 divide-x divide-white/15 border-t border-white/20 bg-[#0d1014]/65">
+            <span className="border-t-2 border-[#56c29b]" />
+            <span className="border-t-2 border-[#6eb2e6]" />
+            <span className="border-t-2 border-[#e58ca4]" />
+          </div>
+        </div>
+        {/* 우측: 순백 1px 직각 3단 독립 법인 아키텍처 컬럼 */}
+        <div className="col-span-6 grid grid-cols-3 divide-x divide-[#e2e1dd] bg-[#ffffff] p-3">
+          <div className="flex flex-col px-1.5">
+            <div className="mb-1.5 h-1.5 w-4/5 bg-[#12543f]" />
+            <div className="relative h-20 bg-[#101419]">
+              <Image src={asset("/v7/biz-ip.jpg")} alt="" fill sizes="12vw" className="object-cover" />
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#12543f]" />
+            </div>
+            <div className="mt-2 space-y-1">
+              <div className="h-1.5 w-full bg-[#111315]" />
+              <div className="h-1 w-3/4 bg-[#646972]/50" />
+            </div>
+          </div>
+          <div className="flex flex-col px-1.5">
+            <div className="mb-1.5 h-1.5 w-4/5 bg-[#0d4a7a]" />
+            <div className="relative h-20 bg-[#101419]">
+              <Image src={asset("/v7/biz-biz.jpg")} alt="" fill sizes="12vw" className="object-cover" />
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#0d4a7a]" />
+            </div>
+            <div className="mt-2 space-y-1">
+              <div className="h-1.5 w-full bg-[#111315]" />
+              <div className="h-1 w-3/4 bg-[#646972]/50" />
+            </div>
+          </div>
+          <div className="flex flex-col px-1.5">
+            <div className="mb-1.5 h-1.5 w-4/5 bg-[#862642]" />
+            <div className="relative h-20 bg-[#101419]">
+              <Image src={asset("/v7/biz-dream.jpg")} alt="" fill sizes="12vw" className="object-cover" />
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#862642]" />
+            </div>
+            <div className="mt-2 space-y-1">
+              <div className="h-1.5 w-full bg-[#111315]" />
+              <div className="h-1 w-3/4 bg-[#646972]/50" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   if (id === "v6")
     return (
       <div className="relative grid h-full grid-cols-12 overflow-hidden bg-[#080a10]">
@@ -144,7 +199,7 @@ export default function HubPage() {
             골라 보세요.
           </h1>
           <p className="rise mt-6 max-w-[38em] text-[17px] text-mute" style={{ animationDelay: "220ms" }}>
-            역할을 명확히 분리한 최신 하이브리드 그룹 게이트웨이(v6)부터 기존 시안(v5·v4·v3·v2)까지 한곳에서 비교할 수 있습니다. 각 화면 아래 버튼으로 언제든 다른 시안으로 바로 이동할 수 있습니다.
+            심플하게 정제한 최신 그룹 게이트웨이(v7)부터 기존 시안(v6·v5·v4·v3·v2)까지 한곳에서 비교할 수 있습니다. 각 화면 아래 버튼으로 언제든 다른 시안으로 바로 이동할 수 있습니다.
           </p>
         </section>
 

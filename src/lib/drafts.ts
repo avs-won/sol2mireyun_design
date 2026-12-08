@@ -1,7 +1,7 @@
 // 시안 목록 — 첫 화면(/)의 시안 카드와 모든 시안 하단의 전환 버튼이 함께 쓴다.
 // 새 시안을 추가할 때는 여기 한 줄 + src/app/(vN)/ 폴더 하나만 만들면 된다.
 
-export type DraftId = "v2" | "v3" | "v4" | "v5" | "v6";
+export type DraftId = "v2" | "v3" | "v4" | "v5" | "v6" | "v7";
 
 export type Draft = {
   id: DraftId;
@@ -15,14 +15,23 @@ export type Draft = {
 
 export const drafts: Draft[] = [
   {
+    id: "v7",
+    name: "Sovereign Group",
+    concept: "글로벌 지주사 × 기흥·한화·BLT 대표 그룹 게이트웨이",
+    summary:
+      "클라이언트 지정 3대 레퍼런스(기흥·한화·BLT)와 글로벌 지주사(Exor·Kering·Richemont·Investor AB)를 융합해 AI 장식·파스텔 카드를 걷어낸 시안입니다. 첫 화면 3초 안에 그룹 본사와 3개 독립 법인(특허법률사무소·주식회사·사단법인)을 직관적으로 인식할 수 있습니다.",
+    keywords: ["풀블리드 WebM · 3법인 엔트리", "순백 1px 직각 3단 타일", "딥그린·프로이센블루·버건디", "AE 모션 · KR/EN"],
+    motion: "강함",
+    isNew: true,
+  },
+  {
     id: "v6",
     name: "Architectural Gateway",
     concept: "글로벌 그룹사 에디토리얼 게이트웨이",
     summary:
-      "기흥·한화·코오롱·LVMH·Kering·Virgin 6대 그룹사 분석을 반영해 V5와 완전히 다른 고명도 화이트·웜스톤·0px 샤프 아키텍처로 재설계한 최신 시안입니다. 스크롤 반응형 '빛과 그림자' 문구 애니메이션, Edge-to-Edge 3사업 확장 파노라마, 3개 독립 서브도메인 링크를 담았습니다.",
+      "기흥·한화·코오롱·LVMH·Kering·Virgin 6대 그룹사 분석을 반영해 V5와 완전히 다른 고명도 화이트·웜스톤·0px 샤프 아키텍처로 재설계한 시안입니다. 스크롤 반응형 '빛과 그림자' 문구 애니메이션, Edge-to-Edge 3사업 확장 파노라마, 3개 독립 서브도메인 링크를 담았습니다.",
     keywords: ["에디토리얼 화이트", "스크롤 키네틱 타이포", "Edge-to-Edge 3사업", "KR · EN"],
     motion: "보통",
-    isNew: true,
   },
   {
     id: "v5",
@@ -63,4 +72,4 @@ export const drafts: Draft[] = [
 ];
 
 /** 하단 전환 버튼에 보일 순서 (오래된 것 → 새것) */
-export const switcherOrder: DraftId[] = ["v2", "v3", "v4", "v5", "v6"];
+export const switcherOrder: DraftId[] = ["v2", "v3", "v4", "v5", "v6", "v7"];

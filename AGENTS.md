@@ -106,25 +106,40 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - 라우트: `/v5`, `/v5/ip`, `/v5/biz`, `/v5/dream` 및 영문 `/v5/en`, `/v5/en/ip`, `/v5/en/biz`, `/v5/en/dream`
 - `src/app/(v6)/`, `src/drafts/v6/` — **v6 Architectural Gateway**: 6대 그룹사(기흥·한화·코오롱·LVMH·Kering·Virgin) 분석 기반 고명도 화이트·웜스톤·0px 샤프 아키텍처 순수 그룹 게이트웨이
   - 라우트: `/v6`, `/v6/en` (그룹 메인 집중 구현) + `/v6/ip`, `/v6/biz`, `/v6/dream`, `/v6/en/ip`, `/v6/en/biz`, `/v6/en/dream` (독립 서브도메인 연결 안내 스텁)
+- `src/app/(v7)/`, `src/drafts/v7/`, `public/v7/` — **v7 Sovereign Group**: 글로벌 지주사(Exor·Kering·Richemont·Investor AB·Brookfield·Novo Holdings) × 클라이언트 지정 3대 레퍼런스(기흥·한화·특허법인 BLT) 통합 시안. AI 장식(`+ [03]`·파스텔 SaaS 카드·과한 라운드)을 완전 배제하고, 순백(`#FFFFFF`)·오프화이트(`#F7F6F3`)·딥 차콜(`#101419`) 캔버스 위에 3개 독립 법인(특허법률사무소·주식회사·사단법인) 시그니처 딥톤(`#12543F`/`#0D4A7A`/`#862642`), AE 프리로더·`SplitText`·롤링 텍스트, 100dvh 풀블리드 WebM Hero + 3법인 퀵 엔트리 바, Richemont×Investor AB 0px 직각 1px 3단 법인 그리드 + BLT 원형 화살표(`↗`), 매트 다크 밑줄형 3탭 비전으로 구성
+  - 라우트: `/v7`, `/v7/en` + `/v7/{ip,biz,dream}`, `/v7/en/{ip,biz,dream}`
 - `src/content/` — 시안 공용 텍스트/실적 데이터(`results.source.json` 등)
-- `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`, `v6`)
+- `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`, `v6`, `v7`)
 - `src/app/api/contact/route.ts` — Resend 기반 공용 문의 API
 
 ---
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-02 기준 — V6 Wide Architectural Gateway 최종 리파인·빌드·1920×1080 실검증 완료)
-- 초린님 피드백(그룹 vs 3사업 역할 분리 + 6대 그룹사 레퍼런스)과 아벵님 실시간 UI/UX 디렉션 7건을 모두 반영해 **V6 (`Architectural Gateway`)**를 와이드 단일 서체 순수 그룹 게이트웨이로 최종 정제 완료.
-- **최종 V6 핵심 스펙**:
-  - **와이드 캔버스 & 단일 서체**: `max-width: 1720px`, 모노스페이스·세리프 완전 제거하고 **Pretendard Variable 단일 서체**의 굵기·크기·`tabular-nums`로만 정갈한 위계 구성.
-  - **6대 순수 그룹 섹션 순서**: `Hero(100dvh 풀스크린)` → `Businesses(Edge-to-Edge 3분할 확장 파노라마 · 이름/짧은설명/키워드 3요소)` → `Philosophy(스크롤 반응형 매니페스토 + Mission/Vision/Ethos)` → `Values(와이드 1×4 균등 그리드 + 1줄 공신력 스트립)` → `News(초간결 4행 수평 리스트)` → `Channels(사업별 단일 홈페이지 바로가기 3열 + 슬림 그룹 일반 문의)` + `Inset Footer`.
-  - **산하 3개 사업**: 그룹 메인 전체에서 새 탭(`target="_blank"`) 하이퍼링크로 연결하며, 404 방지용 독립 서브도메인 연결 안내 스텁(`/v6/ip`, `/v6/biz`, `/v6/dream` 및 영문) 제공.
-- 검증 결과: `tsc --noEmit` 0 errors, `npm run build` 26/26 정적 프리렌더링 통과, 프로덕션 서버(`http://localhost:3000/v6`, `/v6/en`) `1920×1080` 와이드 브라우저 실검증 0 console/page errors 통과. `drafts-unified` 커밋 및 원격 push 완료.
+### 현재 상태 (2026-12-08 기준 — V6 심플화 개선안 1~4 적용·빌드·브라우저 검증 완료, 커밋 전)
+- 아벵 V6(`Architectural Gateway`)를 유지하면서 **중복 제거 · 장식 덜기 · 섹션 다이어트 · 카피 톤 정리**를 적용해 더 심플하게 정제.
+- **현재 V6 구성 (5개 섹션 + 문의 흡수 푸터)**: `Hero(100dvh · 슬로건 + 한 줄 소개 + 단일 CTA)` → `Businesses(Edge-to-Edge 3분할 파노라마 · 3사업이 노출되는 유일한 메인 영역)` → `Philosophy(스크롤 반응형 2줄 문장 + 미션·비전 2열 · 페이지 유일한 웜스톤 밴드)` → `Values(제목+한 줄 1×4 + 대외 지정 스트립)` → `News(3행 리스트)` → `Footer #contact(그룹 일반 문의 + 한 줄 패밀리 사이트)`.
+- 공통 스펙 유지: `max-width: 1720px`, Pretendard 단일 서체, 0px 샤프 아키텍처, 3사업 새 탭(`target="_blank"`) 연결, `/v6/{ip,biz,dream}` 및 영문 스텁.
+- 1440×900 기준 페이지 높이 **5,777px → 4,070px (약 30% 감소)**.
+
+### 클라이언트 측 최신 피드백 (2026-12-08, 초린님 전달)
+- 이번 주 **수요일(12/9) 또는 목요일(12/10) 미팅**에서 최종 방향 결정 예정.
+- **그룹 메인 페이지**: 클라이언트 측에서 방향을 따로 알려줄 예정. 이사님은 초린님 `V6-1`(`https://sol2mireyun-backup.pages.dev/v6-1/`)이 더 심플해서 좋아 보인다고 했으나 대표님과는 미합의.
+  - V6-1 구성(비교 참고용): 다크 히어로(도시 야경 영상, "하나의 철학, 세 가지 가능성.") → 사진 3열 사업 카드(새 탭 `/v6-1/ip|biz|dream/`) → 그룹 철학 → 세 사업을 잇는 가치 → 그룹 소식 → 채널·문의. 크림 배경(`#FBFAF7`)·Pretendard·절제된 톤. 개별 페이지는 단순 스텁.
+- **개별 페이지 톤**: 인터랙션을 많이 넣어 눈길을 사로잡는 방향이 좋다는 의견(초린님도 동의). 미팅에서 최종 확정.
+
+### 프로젝트 운영 원칙 (아벵님 확정, 2026-12-08)
+- **아벵과 초린은 각자 독립적으로 시안을 작업**하고, 두 시안을 서로 비교·참고해 더 나은 최종 결과물을 만드는 것이 목표. **초린님 시안(V6-1)을 따라 만드는 것이 아님.**
+- 아벵님 판단: **아벵 V6가 더 나아 보이며, V6를 유지한 채 "심플함"을 조금 더 추구**하는 방향으로 개선. V6-1은 심플함의 기준점으로만 참고.
 
 ### 우선순위 TODO
-- [ ] GitHub Actions 배포 완료 후 온라인 주소(`https://avs-won.github.io/sol2mireyun_design/v6/`) 최종 확인 및 초린님 회신
-- [ ] 배포 최적화: `public/v5/hero-bg.mp4` (38.3MB) 및 대용량 이미지(`mirae-ip.jpg`, `mirae-biz.jpg`) 웹용 압축 (Cloudflare Pages 25MB 제한 및 초기 로딩 속도 최적화)
+- [x] 아벵 V6 그룹 페이지 심플화 개선 1~4 적용 (2026-12-08)
+- [x] 아벵 V7(`Pure Editorial`) 전면 신규 리디자인 제작 — Pexels 신규 조화 실사 3종(`public/v7/biz-{ip,biz,dream}.jpg`), `hero-bg.webm` 연동, AI 색감·박스 버튼 전면 제거 및 순백 아크로매틱 5섹션 + 화이트 스플릿 스텁 완성 (2026-12-08)
+- [ ] 기존 V5·V6 `Hero.tsx`의 삭제된 `/v5/hero-bg.mp4` 참조를 `/v5/hero-bg.webm`으로 동기화할지 결정 및 반영
+- [ ] (미팅 전) 사용자 화면 확인 후 커밋 · `drafts-unified` push(→ GitHub Pages 자동 배포)
+- [ ] 이후: 확정된 그룹 메인 시안에서 이어지는 개별 사업 홈페이지(`/v7/ip|biz|dream` 또는 `/v6/ip|biz|dream`) 인터랙션 강화 제작
+- [ ] GitHub Actions 배포 완료 후 온라인 주소 최종 확인 및 초린님 회신
+- [ ] 배포 최적화: `public/v5/hero-bg.webm`(19.6MB) 추가 경량화(3~6MB 권장) 및 원본 SVG 로고 클라이언트 수령·교체
 - [ ] 초린님과 실무 합의 후 3개 독립 사업 홈페이지(특허: BLT·리앤목 / 솔투: 미쓰이·yet2 / 꿈키세: Virgin Unite·아산나눔재단) 분업 제작 및 서브도메인(`ip.` / `biz.` / `dream.`) 연결 구조 확정
 
 ---
@@ -132,6 +147,61 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-08 (Antigravity — 글로벌 지주사 · 기흥·한화·BLT · Awwwards/Dribbble 통합 V7 Sovereign Group 고도화)
+- **작업 내용**:
+  - 글로벌 대표 지주사 5곳(Exor·Kering·Richemont·Investor AB·Brookfield), Awwwards 지주사(Novo Holdings·Vivium·Reyes Holdings), Dribbble(OLYMPIA·AVA·HCG·Alpine Capital), 그리고 클라이언트 지정 3대 레퍼런스(기흥그룹·한화그룹·특허법인 BLT)를 직접 브라우저로 심층 분석해 V7을 **"3초 만에 그룹 본사로 인식되는 지주사 격"**으로 전면 고도화.
+  - **AI 티 완전 제거**: 에이전시풍 코드 라벨(`+ [03]`·`01~04`), 파스텔 3색 SaaS 기능 카드, 뷰 스위처, 과한 둥근 모서리·그림자를 전부 걷어내고 **순백(`#FFFFFF`) · 오프화이트 웜 스톤(`#F7F6F3`) · 딥 차콜(`#101419`)** 캔버스와 `0px` 직각 건축 프레임·`1px` 헤어라인으로 통일.
+  - **3개 독립 법인 실체와 브랜드 시그니처 딥톤**:
+    - 법인격(`특허법률사무소` / `주식회사 · 사업법인` / `사단법인 · 공익법인`)을 Hero 하단 엔트리 바·Businesses·드로어·스텁에 일관되게 명시.
+    - 3개 시그니처 컬러(**Deep Forest Emerald `#12543F`** · **Richemont Prussian Blue `#0D4A7A`** · **Deep Wine Burgundy `#862642`**)는 배경 칠 대신 법인격 라벨·2~3px 라인·**BLT식 원형 아웃라인 화살표(`.v7-circle-arrow`)**에만 절제 운용.
+  - **신규 Pexels 무료 실사 3종 (`public/v7/`)** + `/v5/hero-bg.webm` 연동 + AE 인트로 프리로더(`IntroPreloader`) + `GSAP SplitText`·`clip-path` 트랙매트·롤링 텍스트(`.v7-roll`) 완성.
+  - **어노테이션 피드백 3건 반영 (하단 3섹션 고도화)**:
+    1. `KineticStatement.tsx` (Philosophy 선순환): 정적 텍스트 탭 → **살아 움직이는 SVG 3법인 선순환 오르빗 다이어그램(흐르는 궤도 대시 + 4.6초 자동 순환 프로그레스 + 클릭/호버 노드)** + **우측 활성 하위 법인 실사 스포트라이트 프리뷰 & 직접 이동 CTA**로 전환.
+    2. `Values.tsx`: 장황한 4열 텍스트 나열을 걷어내고 **3단계 시각 플로우(융합 설계 → 원스톱 연결 → 지속적 동행, 라인 아이콘+화살표)** + **4등분 정부·금융기관 지정 공신력 인장 그리드**로 압축.
+    3. `News.tsx`: 기존 ~507px 높이를 약 절반 수준으로 다이어트한 **초슬림 1줄 3행 뉴스 바**(클릭 시 인라인 브리프 아코디언 펼침)로 정제.
+  - **검증**: `tsc --noEmit` 0 errors, `npm run build` 34/34 정적 프리렌더링 통과, 프로덕션 서버(`http://localhost:3077`) `/v7`·`/v7/en` 멀티 뷰포트(`1440×900`, `375×812`) 실검증 완료 (**0 console/page/404 errors**, `#businesses` 3열 동일 폭 `377px`, `#news` `508px → 263px` 48% 슬림화, SVG 오르빗 노드 전환·인라인 뉴스 아코디언·모바일 3법인 바 텍스트 잘림 해소 모두 합격).
+- **생성/수정 파일**:
+  - 신규: `public/v7/biz-{ip,biz,dream}.jpg`, `src/app/(v7)/{layout.tsx,v7.css}`, `src/app/(v7)/v7/{page.tsx,ip/page.tsx,biz/page.tsx,dream/page.tsx}`, `src/app/(v7)/v7/en/{page.tsx,ip/page.tsx,biz/page.tsx,dream/page.tsx}`, `src/drafts/v7/lib/motion.ts`, `src/drafts/v7/content/{businesses,group,news}.ts`, `src/drafts/v7/components/{IntroPreloader,GroupPage,Header,CompaniesDrawer,SmoothScroll,BusinessPortalStub}.tsx`, `src/drafts/v7/components/sections/{Hero,Businesses,KineticStatement,Values,News,GroupContact,Footer}.tsx`
+  - 수정: `src/lib/drafts.ts`, `src/app/(hub)/page.tsx`, `AGENTS.md`
+- **다음 에이전트 참고사항**:
+  - 사용자가 `public/v5/hero-bg.mp4`를 삭제하고 `public/v5/hero-bg.webm`(19.6MB)으로 교체했으므로, V7은 WebM으로 연결 완료했으나 V5·V6 `Hero.tsx`는 격리 원칙상 미수정 상태(필요 시 사용자 확인 후 동기화).
+  - 로컬에 V6 미커밋 변경분과 V7 신규 시안이 함께 있으므로 커밋 시 분리 또는 의도 확인 후 진행할 것.
+
+### 2026-12-08 (Claude Code — V6 심플화 개선안 1~4 적용)
+- **작업 내용**:
+  1. **중복 제거**: Hero 하단 3사업 인덱스 바 · SCROLL 표시 삭제, `Channels` 섹션(사업 카드 3개가 Businesses와 문구 동일) 삭제 → 그룹 일반 문의는 푸터(`#contact`)로 흡수(`GroupContact.tsx` 신설). 좌측 `SectionRail` 삭제. 푸터의 슬로건 반복·사이트맵 제거, 사업 링크는 한 줄 패밀리 사이트로 축소. 헤더 메뉴 `채널 · 문의` → `문의(#contact)`.
+  2. **장식 덜기**: 영문 아이브로우 라벨(Hero·Businesses·Philosophy·Values·News) 제거(Philosophy만 작은 한글 라벨 "그룹 철학"), 01/02/03 넘버링 제거(Businesses 패널은 사업 분야 라벨로 대체, 상단 중복 ↗ 박스 제거), Hero CTA 3개 → 1개(영상 일시정지는 우측 하단 미니 버튼으로 이동), News 배경을 흰색으로 바꿔 웜스톤 밴드는 Philosophy 1곳만, 공신력 스트립 불릿 골드→회색.
+  3. **섹션 다이어트**: Philosophy 문장 7구 → 4구(2줄), Mission/Vision/Ethos 3열 → 미션·비전 2열(Ethos는 보조 문장에 흡수). Values 리드 문단 삭제·각 항목 제목+한 줄. News 4건 → 3건(사이트 오픈 안내 그룹 항목 삭제)·리드 문단 삭제. 섹션 상하 여백 소폭 축소, 파노라마 높이 680→640px.
+  4. **카피 톤**: "대한민국 대표 IP·성장 파트너 그룹", "흔들리지 않는", "강한 특허", "도약" 등 과장·비교 유발 표현 제거. Hero 소개·사업 설명을 쉬운 한 문장으로 교체(KR/EN 모두).
+- **수정 파일**:
+  - `src/drafts/v6/content/{group,businesses,news}.ts` (`group.ts`: `channelsContent` → `contactContent`, 불필요 필드 eyebrow/scrollLabel/ctaSecondary 등 삭제)
+  - `src/drafts/v6/components/GroupPage.tsx`
+  - `src/drafts/v6/components/sections/{Hero,Businesses,KineticStatement,Values,News,Footer}.tsx`
+  - 신규 `src/drafts/v6/components/sections/GroupContact.tsx`
+  - 삭제 `src/drafts/v6/components/sections/Channels.tsx`, `src/drafts/v6/components/SectionRail.tsx`
+  - `src/app/(v6)/v6.css` (미사용 `v6-scroll-beam` 제거)
+- **검증**: `tsc --noEmit` 통과, `next build` 전체 정적 프리렌더링 통과, dev 서버(`:3100`) `/v6`·`/v6/en` 1440×900 및 375×812 실검증(console error 0, 모바일 가로 넘침 없음, 문의 양식 열림 확인). 1440×900 페이지 높이 5,777px → 4,070px.
+- **다음 에이전트 참고사항**:
+  - 아직 **커밋·push 안 함**(push 시 GitHub Pages 자동 배포되므로 사용자 확인 후 진행).
+  - `eslint`에서 `Hero.tsx`의 `setIsPaused(true)`(prefers-reduced-motion 분기, effect 내부 setState) 1건 오류가 나오지만 **이번 변경 이전부터 있던 문제**이며 미수정.
+  - 연락처는 로컬 dev에서는 마스킹되지 않고 Pages 빌드(`contact.masked`)에서만 마스킹됨 — 기존 동작 그대로.
+  - `CompaniesDrawer.tsx`(헤더 계열사 드로어)는 유틸리티로 판단해 유지(내부에 `SOL2 MIREYUN GROUP` 라벨·`stepNo` 표기 남아 있음).
+
+### 2026-12-08 (Claude Code — 초린님 피드백 정리 · 운영 원칙 확정 · V6 심플화 개선안)
+- **작업 내용**:
+  - 초린님 카톡 피드백(수/목 미팅, 이사님은 초린 V6-1이 심플해서 좋다고 함·대표님 미합의, 개별 페이지는 인터랙션 강화 선호)을 `## 6`에 기록.
+  - 아벵님 확정 원칙 기록: 두 사람은 **독립 시안 작업 후 상호 비교·참고**(V6-1 모방 아님), **아벵 V6를 유지하며 심플함을 더 추구**.
+  - 배포본 `/v6`(1440×900)과 초린 `/v6-1`을 브라우저로 비교. V6 총 높이 약 5,780px·6개 섹션, V6-1은 약 2,800px·5개 섹션.
+- **V6 심플화 개선안 (→ 같은 날 1~4 적용 완료, 위 항목 참고)**:
+  1. **중복 제거(효과 최대)**: 3개 사업이 Hero 하단 인덱스 바 / Businesses 파노라마 / Channels 3열 카드(설명 문구 동일) / Footer / 헤더 계열사 드로어 5곳에 반복 → Businesses 파노라마 1곳만 남기고 Channels 3열 카드 삭제, Hero 하단 인덱스 바 삭제. Channels는 슬림한 일반 문의 띠로 축소 또는 Footer에 흡수.
+  2. **장식 덜기**: 영문 아이브로우 라벨(OUR BUSINESSES 등 6개)과 01/02/03 넘버링 남발 정리, Hero CTA 3개(세 사업·그룹 철학·화살표) → 1개, SCROLL 표시 제거, 배경색 교차(흰/스톤 6회) 축소, 골드 포인트는 한 곳(슬로건)에만.
+  3. **섹션 다이어트**: Philosophy 대형 5줄 매니페스토 → 2~3줄, Mission/Vision/Ethos 3열 → 2열(Ethos는 문장으로 흡수). Values 4열 카드 문구를 제목+1줄로 단축, 공신력 스트립은 유지. News 4행 → 3행.
+  4. **카피 톤 정리**: "대한민국 대표 IP·성장 파트너", "흔들리지 않는" 등 과장·비교 유발 표현 완화(요구사항 3-3 수치·비교 지양과 일치). 사업 설명은 V6-1처럼 쉬운 한 문장.
+  5. **지킬 강점(V6-1 대비 차별점)**: 빛과 그림자 Hero 영상+슬로건, Edge-to-Edge 사업 파노라마(사진 확장), 스크롤 반응형 매니페스토, 공신력 스트립, 와이드 1720px 캔버스.
+  - 목표: 6개 섹션 → 5개(Hero·Businesses·Philosophy·Values·News, 문의는 Footer 흡수), 페이지 높이 약 30% 축소.
+- **수정 파일**: `AGENTS.md`만 변경 (코드 변경 없음).
+- **다음 에이전트 참고사항**: 개선 대상 파일은 `src/drafts/v6/components/sections/{Hero,Businesses,KineticStatement,Values,News,Channels,Footer}.tsx`, `src/drafts/v6/content/{group,businesses,news}.ts`, `src/drafts/v6/components/{Header,SectionRail,CompaniesDrawer}.tsx`. 이후 개별 페이지 제작 시 재활용 후보: `src/drafts/v5/components/AffiliatePage.tsx`, `src/drafts/v2/`(특허 도면 콘셉트), `/v6/{ip,biz,dream}` 스텁(교체 대상).
 
 ### 2026-12-02 (Antigravity — V6 와이드·단일 Pretendard·초간결 그룹 홈페이지 리파인)
 - **작업 내용**:
