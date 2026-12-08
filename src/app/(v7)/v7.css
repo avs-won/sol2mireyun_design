@@ -1,0 +1,329 @@
+@import "tailwindcss" source(none);
+/* v7 시안 전용 격리 */
+@source "./";
+@source "../../drafts/v7";
+
+/* =========================================================
+   SOL2 MIREYUN v7 — Sovereign Corporate Group Gateway
+   - 글로벌 지주사(Exor·Kering·Richemont·Investor AB·Brookfield·Novo Holdings)
+     × 클라이언트 지정 3대 레퍼런스(기흥그룹·한화그룹·특허법인 BLT) 통합
+   - AI 특유의 장식 라벨(+ [03]) · 파스텔 SaaS 카드 · 둥근 박스 · 그림자 완전 제거
+   - 순백(#FFFFFF) · 오프화이트 웜 스톤(#F7F6F3) · 딥 차콜(#101419) 캔버스
+   - 3개 독립 법인 시그니처 컬러는 법인격 라벨 · 2px 라인 · BLT식 원형 화살표에만 절제 운용:
+     Deep Forest Emerald(#12543F) · Prussian Blue(#0D4A7A) · Deep Wine Burgundy(#862642)
+   ========================================================= */
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  /* 순백 + 리치몬트 결 오프화이트 웜 스톤 + BLT/한화 결 딥 차콜 */
+  --color-paper: #ffffff;
+  --color-stone: #f7f6f3;
+  --color-stone-deep: #eceae4;
+  --color-obsidian: #101419;
+
+  --color-ink: #111315;
+  --color-ink-soft: #42464d;
+  /* WCAG AA 통과 (#ffffff 대비 5.4:1, #f7f6f3 대비 5.0:1) */
+  --color-ink-mute: #646972;
+
+  --color-line: #e2e1dd;
+  --color-line-strong: #c8c6c0;
+
+  /* 3개 독립 법인 브랜드 시그니처 (저채도·고신뢰 딥톤) */
+  --color-ip: #12543f;
+  --color-biz: #0d4a7a;
+  --color-dream: #862642;
+
+  --ease-ae: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --gutter: clamp(20px, 4.2vw, 68px);
+  --header-h: 76px;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--header-h);
+    background: #ffffff;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111315;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #101419;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #101419;
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  summary,
+  label[for],
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+}
+
+/* ---------- 레이아웃 ---------- */
+.v7-container {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.v7-skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 260;
+  padding: 10px 18px;
+  background: #101419;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: top 200ms var(--ease-editorial);
+}
+
+.v7-skip-link:focus {
+  top: 16px;
+}
+
+/* 최상단 2px 스크롤 프로그레스 바 */
+.v7-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 160;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  background: #101419;
+  pointer-events: none;
+}
+
+/* ---------- 타이포그래피 위계 ---------- */
+.v7-hero-display {
+  font-size: clamp(36px, 5vw, 76px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.044em;
+}
+
+.v7-heading {
+  font-size: clamp(26px, 2.8vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.038em;
+}
+
+.v7-manifesto {
+  font-size: clamp(28px, 3.8vw, 58px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.04em;
+}
+
+.v7-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* ---------- AE 스타일 듀얼 슬롯 롤링 텍스트 호버 ---------- */
+.v7-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.v7-roll-track {
+  display: inline-flex;
+  flex-direction: column;
+  transition: transform 420ms var(--ease-ae);
+}
+
+.v7-roll-copy {
+  display: block;
+}
+
+.v7-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  display: block;
+  width: 100%;
+}
+
+.group:hover .v7-roll-track,
+.v7-roll:hover .v7-roll-track,
+a:focus-visible .v7-roll-track,
+button:focus-visible .v7-roll-track {
+  transform: translateY(-100%);
+}
+
+/* ---------- 에디토리얼 1px 밑줄 라인 확장 ---------- */
+.v7-link-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.v7-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 360ms var(--ease-ae);
+}
+
+.v7-link-line:hover::after,
+.v7-link-line:focus-visible::after,
+.group:hover .v7-link-line::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ---------- BLT 식 원형 아웃라인 화살표 (호버 시 해당 법인 시그니처 컬러 점등) ---------- */
+.v7-circle-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid var(--accent-color, #111315);
+  color: var(--accent-color, #111315);
+  transition:
+    background-color 300ms var(--ease-ae),
+    color 300ms var(--ease-ae),
+    transform 300ms var(--ease-ae);
+}
+
+.group:hover .v7-circle-arrow,
+a:focus-visible .v7-circle-arrow {
+  background-color: var(--accent-color, #111315);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+/* ---------- 사진 줌 & 아코디언 ---------- */
+.v7-photo-zoom {
+  transition: transform 950ms var(--ease-ae);
+}
+
+.v7-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms var(--ease-ae);
+}
+
+.v7-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.v7-accordion > div {
+  overflow: hidden;
+}
+
+/* ---------- Philosophy 3법인 선순환 SVG 궤도 흐름 & 프로그레스 ---------- */
+@keyframes v7-orbit-flow {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes v7-node-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.14;
+  }
+}
+
+@keyframes v7-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.v7-orbit-dash {
+  stroke-dasharray: 6 10;
+  animation: v7-orbit-flow 9s linear infinite;
+}
+
+.v7-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v7-node-pulse 2.6s ease-in-out infinite;
+}
+
+.v7-tab-timer {
+  transform-origin: left center;
+  animation: v7-progress-fill 4.6s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v7-roll-track,
+  .v7-link-line::after,
+  .v7-circle-arrow,
+  .v7-photo-zoom,
+  .v7-accordion,
+  .v7-skip-link {
+    transition: none !important;
+  }
+  .v7-orbit-dash,
+  .v7-node-halo,
+  .v7-tab-timer {
+    animation: none !important;
+  }
+  .group:hover .v7-roll-track,
+  .v7-roll:hover .v7-roll-track,
+  .group:hover .v7-circle-arrow {
+    transform: none !important;
+  }
+}
