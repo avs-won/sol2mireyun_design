@@ -36,6 +36,7 @@ export const navContent: Record<
     links: [
       { id: "businesses", label: "계열 법인" },
       { id: "philosophy", label: "그룹 철학" },
+      { id: "process", label: "일하는 방식" },
       { id: "values", label: "핵심 경쟁력" },
       { id: "news", label: "그룹 소식" },
       { id: "contact", label: "그룹 문의" },
@@ -58,6 +59,7 @@ export const navContent: Record<
     links: [
       { id: "businesses", label: "Group Entities" },
       { id: "philosophy", label: "Philosophy" },
+      { id: "process", label: "How We Work" },
       { id: "values", label: "Strengths" },
       { id: "news", label: "Newsroom" },
       { id: "contact", label: "Contact" },
@@ -110,14 +112,20 @@ export const businessesSectionContent: Record<
     lead: string;
     openSiteShort: string;
     newTabHint: string;
+    servicesLabel: string;
+    nextHint: string;
+    loopHint: string;
   }
 > = {
   ko: {
     kicker: "GROUP ENTITIES",
     title: "미래연 그룹을 이루는 세 법인",
-    lead: "특허법률사무소, 기술사업화·금융 법인, 공익 사단법인이 각자의 전문 영역을 독립적으로 운영하며 하나의 선순환을 만듭니다.",
+    lead: "기술을 권리로, 권리를 자금과 사업으로, 성장을 다시 사회로. 세 법인이 각자의 전문 영역을 독립적으로 운영하며 하나의 선순환을 만듭니다.",
     openSiteShort: "공식 홈페이지 바로가기",
     newTabHint: "새 탭에서 열림",
+    servicesLabel: "주요 업무",
+    nextHint: "다음 단계로 이어짐",
+    loopHint: "다시 첫 단계로 이어짐",
   },
   en: {
     kicker: "GROUP ENTITIES",
@@ -125,6 +133,9 @@ export const businessesSectionContent: Record<
     lead: "Our patent & law firm, commercialization & IP finance company, and public foundation operate independently in one unified value cycle.",
     openSiteShort: "Visit Official Website",
     newTabHint: "Opens in a new tab",
+    servicesLabel: "Key services",
+    nextHint: "leads to the next stage",
+    loopHint: "returns to the first stage",
   },
 };
 
@@ -134,22 +145,12 @@ export type KineticWord = {
   breakAfter?: boolean;
 };
 
-export type CycleTab = {
-  slug: BusinessSlug;
-  tabTitle: string;
-  headline: string;
-  body: string;
-  entityLabel: string;
-};
-
 export const philosophyContent: Record<
   Locale,
   {
     label: string;
     kineticWords: KineticWord[];
     subCaption: string;
-    tabsHeading: string;
-    cycleTabs: CycleTab[];
     pillars: Array<{
       label: string;
       desc: string;
@@ -172,30 +173,6 @@ export const philosophyContent: Record<
     ],
     subCaption:
       "미래연은 고객이 태양처럼 빛날 수 있도록 그림자처럼 곁을 지킵니다. 화려한 숫자보다 한 기업과 한 사람의 가능성을 끝까지 함께하는 일을 우선합니다.",
-    tabsHeading: "세 축이 만드는 미래연의 선순환",
-    cycleTabs: [
-      {
-        slug: "ip",
-        tabTitle: "기술을 권리로",
-        headline: "단단한 권리화가 모든 성장의 출발점입니다.",
-        body: "연구 성과와 아이디어가 시장에서 안전하게 보호받고 협상력을 갖출 수 있도록 국내외 특허·상표·디자인 전략을 세밀하게 설계합니다.",
-        entityLabel: "국제특허법률사무소 미래연",
-      },
-      {
-        slug: "biz",
-        tabTitle: "권리를 자금과 사업으로",
-        headline: "서류에 머무는 특허를 살아 움직이는 자산으로 바꿉니다.",
-        body: "보유 지식재산을 기술이전, 산학연 기술거래, IP 담보·보증 금융과 TIPS 등 실질적인 기업 성장 동력으로 연결합니다.",
-        entityLabel: "㈜솔투미래연",
-      },
-      {
-        slug: "dream",
-        tabTitle: "성장을 다시 사회로",
-        headline: "전문가가 쌓은 지식과 온기를 다음 세대와 나눕니다.",
-        body: "청소년·청년 창의 교육과 진로 멘토링, 지역사회 나눔을 통해 그룹이 만든 가치가 더 넓은 사회로 환원되도록 함께 걷습니다.",
-        entityLabel: "사단법인 꿈을 키우는 세상",
-      },
-    ],
     pillars: [
       {
         label: "미션",
@@ -228,30 +205,6 @@ export const philosophyContent: Record<
     ],
     subCaption:
       "Mireyun stands beside its clients like a shadow so they can shine like the sun — valuing each company’s and each person’s full potential over headline numbers.",
-    tabsHeading: "One Virtuous Cycle Across Three Pillars",
-    cycleTabs: [
-      {
-        slug: "ip",
-        tabTitle: "Ideas into Rights",
-        headline: "Precision IP protection is where durable growth begins.",
-        body: "We craft domestic and international patent, trademark, and design strategies so innovations stay protected and commercially defensible.",
-        entityLabel: "Mireyun International Patent & Law Firm",
-      },
-      {
-        slug: "biz",
-        tabTitle: "Rights into Growth",
-        headline: "Turning filed patents into active capital and market reach.",
-        body: "We connect IP assets to technology licensing, industry-academia transfer, IP-backed financing, and TIPS growth programs.",
-        entityLabel: "Sol2 Mireyun Co., Ltd.",
-      },
-      {
-        slug: "dream",
-        tabTitle: "Growth into Impact",
-        headline: "Sharing knowledge and warmth with the next generation.",
-        body: "Through youth creative education, career mentoring, and community care, we return the value created by our group back to society.",
-        entityLabel: "Growing Dreams Association",
-      },
-    ],
     pillars: [
       {
         label: "Mission",
@@ -343,6 +296,99 @@ export const valuesContent: Record<
       { org: "MSS & KOTEC", role: "Private Tech Transfer Agency" },
       { org: "KIAT", role: "IP Commercialization Partner" },
       { org: "Financial Institutions", role: "Tech Transfer Advisor" },
+    ],
+  },
+};
+
+/**
+ * 메인 "일하는 방식" 섹션 — 클라이언트 회사 소개서(2026-12 수령) 그룹 공통 내용
+ * - 사업화 6단계(비즈니스 모델 → 기술 로드맵 → IP 확보 → 제품 개발 → 시장 진입 → 확산·성장)와 단계별 담당 법인
+ * - 전문가 네트워크(조직 및 Network) · 정부·금융기관 협력 네트워크
+ */
+export const processContent: Record<
+  Locale,
+  {
+    kicker: string;
+    title: string;
+    lead: string;
+    stepLabel: string;
+    steps: Array<{ title: string; caption: string; owners: BusinessSlug[] }>;
+    ownerNames: Record<"ip" | "biz", string>;
+    expertsLabel: string;
+    experts: string[];
+    networkLabel: string;
+    network: Array<{ label: string; items: string }>;
+    detailLinks: Array<{ slug: "ip" | "biz"; label: string }>;
+  }
+> = {
+  ko: {
+    kicker: "HOW WE WORK",
+    title: "기술이 사업이 되기까지, 한 그룹 안에서",
+    lead: "비즈니스 모델 수립부터 확산·성장까지 단계마다 필요한 전문가가 이어서 맡습니다. 특허를 근거로 사업화 자금과 절세 혜택까지 연결하는 것이 미래연의 방식입니다.",
+    stepLabel: "단계",
+    steps: [
+      { title: "비즈니스 모델 수립", caption: "사업 기회 발굴 · 시장 분석", owners: ["biz"] },
+      { title: "기술 로드맵 구축", caption: "기술사업화 전략 · 선행기술조사", owners: ["biz", "ip"] },
+      { title: "지식재산권 확보", caption: "출원 · 권리화 · 분쟁 점검", owners: ["ip"] },
+      { title: "제품 개발", caption: "R&D · 시제품 · 정부 과제 연계", owners: ["biz"] },
+      { title: "시장 진입", caption: "인증 · 규제 대응 · 수요 기업 발굴", owners: ["biz"] },
+      { title: "확산 및 성장", caption: "투자 유치 · IP 금융 · 글로벌 확장", owners: ["biz"] },
+    ],
+    ownerNames: { ip: "특허법률사무소", biz: "솔투미래연" },
+    expertsLabel: "전문가 네트워크",
+    experts: [
+      "대기업 현장 경험의 변리사",
+      "특허청 심사관 출신 전문가",
+      "기술가치평가 변리사",
+      "동종 업계 15년 이상 경력",
+      "정부 융자·출연자금 전문가",
+      "은행·시설자금 전문가",
+      "사업화 모델·시장 전문가",
+    ],
+    networkLabel: "정부 · 금융기관 협력 네트워크",
+    network: [
+      { label: "강소특구", items: "청주 · 천안/아산 · 인천 · 창원 · 군산 · 광주 · 부산 · 춘천" },
+      { label: "기술보증기금 기술혁신센터", items: "경기 · 서울동부 · 서울서부 · 인천 · 대덕" },
+      { label: "금융기관", items: "우리은행 · IBK기업은행 · 하나은행 · KB국민은행" },
+    ],
+    detailLinks: [
+      { slug: "ip", label: "특허법률사무소 업무 자세히" },
+      { slug: "biz", label: "솔투미래연 사업화·IP 금융 자세히" },
+    ],
+  },
+  en: {
+    kicker: "HOW WE WORK",
+    title: "From technology to business, within one group",
+    lead: "From the business model to scale-up, the right experts take over at every stage — connecting patents to commercialization funding and tax benefits.",
+    stepLabel: "Stage",
+    steps: [
+      { title: "Business model", caption: "Opportunity discovery · market analysis", owners: ["biz"] },
+      { title: "Technology roadmap", caption: "Commercialization strategy · prior art search", owners: ["biz", "ip"] },
+      { title: "IP protection", caption: "Filing · prosecution · dispute check", owners: ["ip"] },
+      { title: "Product development", caption: "R&D · prototypes · government projects", owners: ["biz"] },
+      { title: "Market entry", caption: "Certification · regulation · buyer discovery", owners: ["biz"] },
+      { title: "Scale & growth", caption: "Investment · IP finance · global expansion", owners: ["biz"] },
+    ],
+    ownerNames: { ip: "Patent & Law", biz: "Sol2 Mireyun" },
+    expertsLabel: "Expert Network",
+    experts: [
+      "Patent attorneys with industry field experience",
+      "Former KIPO patent examiners",
+      "Technology valuation attorneys",
+      "15+ years in the field",
+      "Public loan & R&D funding specialists",
+      "Bank & facility finance specialists",
+      "Business model & market specialists",
+    ],
+    networkLabel: "Public & Financial Network",
+    network: [
+      { label: "Innopolis Special Zones", items: "Cheongju · Cheonan/Asan · Incheon · Changwon · Gunsan · Gwangju · Busan · Chuncheon" },
+      { label: "KOTEC Technology Innovation Centers", items: "Gyeonggi · Seoul East · Seoul West · Incheon · Daedeok" },
+      { label: "Banks", items: "Woori · IBK · Hana · KB Kookmin" },
+    ],
+    detailLinks: [
+      { slug: "ip", label: "Patent & Law services" },
+      { slug: "biz", label: "Commercialization & IP finance" },
     ],
   },
 };

@@ -226,3 +226,84 @@ export const businesses: BusinessItem[] = [
 export function getBusiness(slug: BusinessSlug): BusinessItem {
   return businesses.find((b) => b.slug === slug) ?? businesses[0];
 }
+
+/**
+ * 메인 "세 법인" 섹션 고도화용 (2026-12-12)
+ * - 기존 Philosophy 섹션의 선순환 다이어그램(GROUP ECOSYSTEM)이 이 섹션과 중복되어 제거하면서,
+ *   그 문구(기술을 권리로 → 권리를 자금과 사업으로 → 성장을 다시 사회로)를 이쪽으로 옮김
+ * - services: 산하 상세 페이지(/v7/ip · /v7/biz)의 섹션 앵커로 바로 가는 주요 업무 링크
+ */
+export type EntityHighlight = {
+  cycleTitle: Record<Locale, string>;
+  headline: Record<Locale, string>;
+  body: Record<Locale, string>;
+  services: Record<Locale, Array<{ label: string; anchor?: string }>>;
+};
+
+export const entityHighlights: Record<BusinessSlug, EntityHighlight> = {
+  ip: {
+    cycleTitle: { ko: "기술을 권리로", en: "Ideas into Rights" },
+    headline: {
+      ko: "단단한 권리화가 모든 성장의 출발점입니다.",
+      en: "Precision IP protection is where durable growth begins.",
+    },
+    body: {
+      ko: "연구 성과와 아이디어가 시장에서 보호받고 협상력을 갖출 수 있도록, 선행기술조사부터 등록 이후 관리까지 국내외 권리화 전략을 설계합니다.",
+      en: "From prior art search to post-grant management, we design domestic and international IP strategies that keep innovations protected and defensible.",
+    },
+    services: {
+      ko: [
+        { label: "선행기술조사", anchor: "research" },
+        { label: "출원 · 명세서", anchor: "filing" },
+        { label: "기술 등급별 특허 관리", anchor: "grades" },
+        { label: "대학 · 연구기관 전담 서비스", anchor: "university" },
+      ],
+      en: [
+        { label: "Prior art search", anchor: "research" },
+        { label: "Filing & specification", anchor: "filing" },
+        { label: "Grade-based portfolio management", anchor: "grades" },
+        { label: "Universities & institutes", anchor: "university" },
+      ],
+    },
+  },
+  biz: {
+    cycleTitle: { ko: "권리를 자금과 사업으로", en: "Rights into Growth" },
+    headline: {
+      ko: "서류에 머무는 특허를 살아 움직이는 자산으로 바꿉니다.",
+      en: "Turning filed patents into active capital and market reach.",
+    },
+    body: {
+      ko: "보유 지식재산을 기술이전, 정부·금융 자금, 연구소기업 설립과 수요 기업 발굴로 연결해 실제 성장 동력으로 만듭니다.",
+      en: "We connect IP assets to technology transfer, public and financial capital, research institute companies, and buyer discovery.",
+    },
+    services: {
+      ko: [
+        { label: "IP 금융 · 자금 5종", anchor: "funding" },
+        { label: "기술이전 자금 로드맵", anchor: "transfer" },
+        { label: "연구소기업 설립", anchor: "research-company" },
+        { label: "기술마케팅 · 수요 기업 발굴", anchor: "marketing" },
+      ],
+      en: [
+        { label: "IP finance: five funding types", anchor: "funding" },
+        { label: "Tech transfer funding roadmap", anchor: "transfer" },
+        { label: "Research institute companies", anchor: "research-company" },
+        { label: "Technology marketing", anchor: "marketing" },
+      ],
+    },
+  },
+  dream: {
+    cycleTitle: { ko: "성장을 다시 사회로", en: "Growth into Impact" },
+    headline: {
+      ko: "전문가가 쌓은 지식과 온기를 다음 세대와 나눕니다.",
+      en: "Sharing knowledge and warmth with the next generation.",
+    },
+    body: {
+      ko: "청소년·청년 창의 교육과 진로 멘토링, 지역사회 나눔을 통해 그룹이 만든 가치가 더 넓은 사회로 돌아가도록 함께 걷습니다.",
+      en: "Through youth creative education, career mentoring, and community care, we return the value our group creates to society.",
+    },
+    services: {
+      ko: [{ label: "청소년 · 청년 창의 교육" }, { label: "진로 멘토링" }, { label: "지역사회 나눔" }],
+      en: [{ label: "Youth creative education" }, { label: "Career mentoring" }, { label: "Community care" }],
+    },
+  },
+};
