@@ -108,6 +108,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - 라우트: `/v6`, `/v6/en` (그룹 메인 집중 구현) + `/v6/ip`, `/v6/biz`, `/v6/dream`, `/v6/en/ip`, `/v6/en/biz`, `/v6/en/dream` (독립 서브도메인 연결 안내 스텁)
 - `src/app/(v7)/`, `src/drafts/v7/`, `public/v7/` — **v7 Sovereign Group**: 글로벌 지주사(Exor·Kering·Richemont·Investor AB·Brookfield·Novo Holdings) × 클라이언트 지정 3대 레퍼런스(기흥·한화·특허법인 BLT) 통합 시안. AI 장식(`+ [03]`·파스텔 SaaS 카드·과한 라운드)을 완전 배제하고, 순백(`#FFFFFF`)·오프화이트(`#F7F6F3`)·딥 차콜(`#101419`) 캔버스 위에 3개 독립 법인(특허법률사무소·주식회사·사단법인) 시그니처 딥톤(`#12543F`/`#0D4A7A`/`#862642`), AE 프리로더·`SplitText`·롤링 텍스트, 100dvh 풀블리드 WebM Hero + 3법인 퀵 엔트리 바, Richemont×Investor AB 0px 직각 1px 3단 법인 그리드 + BLT 원형 화살표(`↗`), 매트 다크 밑줄형 3탭 비전으로 구성
   - 라우트: `/v7`, `/v7/en` + `/v7/{ip,biz,dream}`, `/v7/en/{ip,biz,dream}`
+  - 2026-12-12부터 `/v7/ip`·`/v7/biz`(KR/EN)는 클라이언트 자료 기반 **실제 상세 페이지**(`BusinessDetailPage.tsx` + `content/details.ts`), `/v7/dream`만 스텁(`BusinessPortalStub.tsx`) 유지. 메인에는 `sections/Process.tsx`(#process "일하는 방식") 추가
 - `src/content/` — 시안 공용 텍스트/실적 데이터(`results.source.json` 등)
 - `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`, `v6`, `v7`)
 - `src/app/api/contact/route.ts` — Resend 기반 공용 문의 API
@@ -116,7 +117,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-12 — V6 심플화·V7 커밋·push 완료. V5·V6 히어로 영상 404는 로컬에서 수정·검증 완료, 커밋·push 전)
+### 현재 상태 (2026-12-12 — 클라이언트 추가 자료(회사 소개서·IP금융 자금 종류)를 V7 메인·산하 페이지에 탑재, 빌드·브라우저 검증 완료, **커밋 전**)
+- 미팅 후 클라이언트가 준 자료를 **V7**에 반영(사용자 지정). 메인 `/v7`에 "일하는 방식"(#process) 섹션 추가, `/v7/ip`·`/v7/biz`를 스텁에서 실제 상세 페이지(KR/EN)로 교체. `/v7/dream`은 받은 자료에 내용이 없어 스텁 유지.
+- 원본 자료: 바탕화면 `미래연 Group 회사 소개서.pptx`(호서대 산학협력단 제안용 소개서), `IP금융컨설팅의 자금 종류  202608.pptx`. 바탕화면의 `통합 사업계획서 확장본.pptx`는 이번에 전달받지 않아 미반영.
 - 아벵 V6(`Architectural Gateway`)를 유지하면서 **중복 제거 · 장식 덜기 · 섹션 다이어트 · 카피 톤 정리**를 적용해 더 심플하게 정제.
 - **현재 V6 구성 (5개 섹션 + 문의 흡수 푸터)**: `Hero(100dvh · 슬로건 + 한 줄 소개 + 단일 CTA)` → `Businesses(Edge-to-Edge 3분할 파노라마 · 3사업이 노출되는 유일한 메인 영역)` → `Philosophy(스크롤 반응형 2줄 문장 + 미션·비전 2열 · 페이지 유일한 웜스톤 밴드)` → `Values(제목+한 줄 1×4 + 대외 지정 스트립)` → `News(3행 리스트)` → `Footer #contact(그룹 일반 문의 + 한 줄 패밀리 사이트)`.
 - 공통 스펙 유지: `max-width: 1720px`, Pretendard 단일 서체, 0px 샤프 아키텍처, 3사업 새 탭(`target="_blank"`) 연결, `/v6/{ip,biz,dream}` 및 영문 스텁.
@@ -149,6 +152,41 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-12 (Claude Code — V7 메인: 철학 섹션 선순환 다이어그램 제거 · 세 법인 섹션 고도화)
+- **배경**: 사용자 피드백 — Philosophy 안의 "GROUP ECOSYSTEM"(SVG 3법인 궤도 + 법인 스포트라이트 카드)이 히어로 아래 세 법인 섹션(Businesses)과 중복됨 → 과감히 빼고 Businesses를 고도화.
+- **작업 내용**:
+  - `KineticStatement.tsx`: 선순환 다이어그램·자동 순환 타이머·스포트라이트 카드 제거. 이제 매니페스토 + 미션·비전만 남음(섹션 높이 1,478px → 684px, 1440 기준).
+  - `Businesses.tsx`: 카드 전체가 하나의 링크였던 구조를 `article`로 바꾸고 다음을 추가.
+    - 상단에 선순환 단계 라벨(기술을 권리로 → 권리를 자금과 사업으로 → 성장을 다시 사회로 ↺), 가짜 서브도메인 표기 대신 법인격 표시
+    - 역할 한 줄(headline) + 설명(body) — 기존 다이어그램 문구를 옮겨 옴
+    - **주요 업무** 링크 4개: `/v7/ip#research` 등 상세 페이지 섹션으로 새 탭 이동(꿈키세는 상세 페이지가 없어 텍스트만)
+    - 데스크톱에서 한 법인 위에 마우스를 올리면 나머지 두 법인이 흐려지는 포커스 효과(`group/grid`)
+  - `content/businesses.ts`: `entityHighlights`(cycleTitle·headline·body·services) 추가. `content/group.ts`: `businessesSectionContent`에 `servicesLabel`·`nextHint`·`loopHint` 추가 및 리드 문구 수정, `philosophyContent`의 `cycleTabs`·`tabsHeading`·`CycleTab` 타입 삭제. `v7.css`: 안 쓰는 궤도 애니메이션(`v7-orbit-dash`·`v7-node-halo`·`v7-tab-timer`) 삭제.
+- **검증**: `tsc` 통과, `eslint` 신규 오류 없음(기존 2건만), `npm run build` 34/34. `:3101`에서 1440×900·375×812 확인 — 가로 넘침·콘솔 오류 없음, 호버 포커스 동작 확인. 메인 전체 높이 약 600px 감소.
+- **다음 에이전트 참고사항**: **커밋·push 안 함**. 아래 "클라이언트 추가 자료 V7 탑재" 작업도 함께 미커밋 상태.
+
+### 2026-12-12 (Claude Code — 클라이언트 추가 자료 V7 탑재: 메인 "일하는 방식" + 특허·솔투 상세 페이지)
+- **자료 분류 기준** (사용자 확인: 대상 시안 V7, 산하 법인에 해당하는 내용은 산하 페이지로):
+  - **메인 `/v7` → 신규 `Process.tsx`(#process, 헤더 메뉴 "일하는 방식")**: 사업화 6단계(비즈니스 모델 → 기술 로드맵 → IP 확보 → 제품 개발 → 시장 진입 → 확산·성장)와 단계별 담당 법인, 전문가 네트워크 7종, 정부·금융 협력 네트워크(강소특구 8곳·기보 기술혁신센터 5곳·은행 4곳), 산하 상세 페이지 새 탭 링크. Philosophy와 Values 사이에 배치.
+  - **`/v7/ip`**: 선행기술조사(102개국·핵심특허·기술-시장 매칭), 출원·명세서(사전작업·체크리스트·12대 국가전략기술), 기술등급별 S/A/B/C 관리, 2026 심사 트렌드 3종, 대학·연구기관 전담 서비스 6종.
+  - **`/v7/biz`**: IP 금융 자금 5종(IP금융 PPT), 기술이전 자금 로드맵 A–D, 연구소기업(요건·절세 등 혜택), 기술마케팅 6종, 산학 과제 연계.
+  - **제외**: 빈 양식 표(일반 개요·연혁·인력 현황 — PPT에 내용 없음), 호서대 실명·전용 협업안·가족기업 사례, "Confidential" 표기 이미지, R&D 사업계획서 멘토링 평가표, 대형 수치 강조. 심사 기간 "14개월→2개월" 같은 수치는 "크게 단축"으로 완화.
+- **생성/수정 파일**:
+  - 신규: `src/drafts/v7/content/details.ts`, `src/drafts/v7/components/BusinessDetailPage.tsx`, `src/drafts/v7/components/sections/Process.tsx`
+  - 수정: `src/drafts/v7/content/group.ts`(`processContent` 추가, 헤더 메뉴 `process` 링크 KR/EN), `src/drafts/v7/components/GroupPage.tsx`, `src/app/(v7)/v7/{ip,biz}/page.tsx`, `src/app/(v7)/v7/en/{ip,biz}/page.tsx`, `AGENTS.md`
+- **검증**: `tsc` 통과, 새 파일 `eslint` 0건, `npm run build` 34/34. 프로덕션 서버(`:3101`)에서 `/v7`·`/v7/ip`·`/v7/biz` 1440×900, `/v7/en`·`/v7/en/ip`·`/v7` 375×812 확인 — 가로 넘침 없음, 신규 페이지 404·콘솔 오류 없음. 모바일 6단계는 2열로 조정.
+- **다음 에이전트 참고사항**:
+  - **커밋·push 안 함**(push 시 GitHub Pages 자동 배포).
+  - 연구소기업 세율·기간, 기관명(산업통상부 등)은 클라이언트 자료 그대로 옮김. 정식 오픈 전 클라이언트 확인 권장.
+  - 상세 페이지 콘텐츠는 `content/details.ts`의 블록(`cards`/`steps`/`grades`/`spotlight`)만 고치면 됨. `/v7/dream`을 실제 페이지로 만들 때도 같은 구조에 `dream`을 추가하면 됨(`DetailSlug` 타입 확장 필요).
+  - 원본 PPT 이미지(선행조사 버블 차트, 기술이전 A–D 도식 등)는 저작권·Confidential 표기 때문에 사이트에 싣지 않았음. 필요하면 클라이언트 동의 후 다시 그려 넣을 것.
+
+### 2026-12-12 (Claude Code — 히어로 영상 Pixabay 라이선스 검토, 코드 변경 없음)
+- `public/v5/hero-bg.webm`(V5·V6·V7 공용)은 사용자가 Pixabay에서 받은 영상. 내용은 일출 무렵 한강 상공에서 여의도 스카이라인·철교를 원경으로 잡은 드론 장면이며, 프레임 1·8·15·21초를 확인한 결과 **식별 가능한 상표·로고·간판·인물은 없음**(건물은 실루엣 원경).
+- Pixabay Content License 요약 기준으로 **웹사이트 히어로 배경 사용은 가능**(무료·출처 표기 불필요·편집 허용, 상업적 웹사이트 사용 포함)하다고 판단.
+- 지킬 것: ① 로고·상호·서비스표 등 브랜드 요소로 쓰지 않기 ② 영상 속 건물을 그룹 사옥처럼 오인하게 하는 문구 넣지 않기 ③ 원본 파일 자체를 다운로드 자료로 따로 제공하지 않기 ④ Pixabay 원본 페이지 URL·업로더·다운로드 날짜·라이선스 화면을 캡처해 보관(업로더가 타인 영상을 올린 경우 대비).
+- 법률 자문이 아닌 라이선스 요약 기준 검토임. 정식 오픈 전 원본 페이지에서 라이선스 표기를 한 번 더 확인할 것.
 
 ### 2026-12-12 (Claude Code — V5·V6 히어로 영상 404 수정)
 - **작업 내용**:
