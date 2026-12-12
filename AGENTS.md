@@ -116,7 +116,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-08 기준 — V6 심플화 개선안 1~4 적용·빌드·브라우저 검증 완료, 커밋 전)
+### 현재 상태 (2026-12-12 — V6 심플화·V7 커밋·push 완료. V5·V6 히어로 영상 404는 로컬에서 수정·검증 완료, 커밋·push 전)
 - 아벵 V6(`Architectural Gateway`)를 유지하면서 **중복 제거 · 장식 덜기 · 섹션 다이어트 · 카피 톤 정리**를 적용해 더 심플하게 정제.
 - **현재 V6 구성 (5개 섹션 + 문의 흡수 푸터)**: `Hero(100dvh · 슬로건 + 한 줄 소개 + 단일 CTA)` → `Businesses(Edge-to-Edge 3분할 파노라마 · 3사업이 노출되는 유일한 메인 영역)` → `Philosophy(스크롤 반응형 2줄 문장 + 미션·비전 2열 · 페이지 유일한 웜스톤 밴드)` → `Values(제목+한 줄 1×4 + 대외 지정 스트립)` → `News(3행 리스트)` → `Footer #contact(그룹 일반 문의 + 한 줄 패밀리 사이트)`.
 - 공통 스펙 유지: `max-width: 1720px`, Pretendard 단일 서체, 0px 샤프 아키텍처, 3사업 새 탭(`target="_blank"`) 연결, `/v6/{ip,biz,dream}` 및 영문 스텁.
@@ -135,8 +135,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ### 우선순위 TODO
 - [x] 아벵 V6 그룹 페이지 심플화 개선 1~4 적용 (2026-12-08)
 - [x] 아벵 V7(`Pure Editorial`) 전면 신규 리디자인 제작 — Pexels 신규 조화 실사 3종(`public/v7/biz-{ip,biz,dream}.jpg`), `hero-bg.webm` 연동, AI 색감·박스 버튼 전면 제거 및 순백 아크로매틱 5섹션 + 화이트 스플릿 스텁 완성 (2026-12-08)
-- [ ] 기존 V5·V6 `Hero.tsx`의 삭제된 `/v5/hero-bg.mp4` 참조를 `/v5/hero-bg.webm`으로 동기화할지 결정 및 반영
-- [ ] (미팅 전) 사용자 화면 확인 후 커밋 · `drafts-unified` push(→ GitHub Pages 자동 배포)
+- [x] V6 심플화(`4d2f371`)·V7(`1ac7696`) 커밋 및 `origin/drafts-unified` push 완료 (2026-12-08, Antigravity)
+- [x] V5·V6 `Hero.tsx` 배경 영상 404 수정 — `/v5/hero-bg.webm`(`video/webm`)으로 교체 + 영상 표시 누락 보완 (2026-12-12, **커밋·push 전**)
+- [ ] `public/v5/hero-bg.webm`이 **4096×2160(4K)·21.6초·19.6MB** → 1920×1080 재인코딩(3~6MB 목표) 및 iOS 구버전용 MP4(H.264) 폴백 검토
+- [ ] 허브(`/`) 카드 문구의 "AI 장식·파스텔 카드를 걷어낸" 등 내부 작업 용어를 클라이언트용 문구로 정리 (`src/lib/drafts.ts` v7 summary)
 - [ ] 이후: 확정된 그룹 메인 시안에서 이어지는 개별 사업 홈페이지(`/v7/ip|biz|dream` 또는 `/v6/ip|biz|dream`) 인터랙션 강화 제작
 - [ ] GitHub Actions 배포 완료 후 온라인 주소 최종 확인 및 초린님 회신
 - [ ] 배포 최적화: `public/v5/hero-bg.webm`(19.6MB) 추가 경량화(3~6MB 권장) 및 원본 SVG 로고 클라이언트 수령·교체
@@ -147,6 +149,26 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-12 (Claude Code — V5·V6 히어로 영상 404 수정)
+- **작업 내용**:
+  - `src/drafts/{v5,v6}/components/sections/Hero.tsx`: 영상 경로 `/v5/hero-bg.mp4` → `/v5/hero-bg.webm`, `<source type>` `video/mp4` → `video/webm`.
+  - 같은 파일에서 경로만 바꾸면 영상은 재생되지만 계속 `opacity-0`으로 숨겨지는 문제를 발견. 원인은 하이드레이션 전에 `canplay`/`playing` 이벤트가 먼저 발생해 React 핸들러(`setVideoReady`)가 받지 못하는 것. 초기 `v0.play()` Promise가 성공하면 `setVideoReady(true)`를 호출하도록 보완함(V7은 `onLoadedData`·`markReady`로 이미 처리돼 있었음).
+- **검증**: `npm run build` 34/34 통과. 프로덕션 서버(`:3101`) `/v5`·`/v6`에서 webm 재생 중 + 영상 `opacity 1`, 404 없음, 스크린샷으로 확인. `eslint` 오류 2건은 기존 reduced-motion 분기의 `setIsPaused`(이번 변경과 무관)임.
+- **다음 에이전트 참고사항**: **커밋·push 안 함**(push 시 GitHub Pages 자동 배포). 영상 4K·19.6MB 경량화와 허브 문구 정리는 TODO에 남아 있음.
+
+### 2026-12-12 (Claude Code — Antigravity(제미나이) V7 작업분 점검, 코드 변경 없음)
+- **점검 범위**: `4d2f371`(V6 심플화 커밋)·`1ac7696`(V7 신규 + 영상 WebM 교체) — 둘 다 이미 `origin/drafts-unified`에 push됨(GitHub Pages 배포 반영 상태).
+- **검증 결과**:
+  - `tsc --noEmit` 0 errors, `npm run build` 34/34 정적 프리렌더링 통과.
+  - `eslint`(V7): `IntroPreloader.tsx:39`, `Hero.tsx:97` effect 내부 `setState` 2건(`react-hooks/set-state-in-effect`) — V6 기존 문제와 같은 패턴, 동작 영향 없음.
+  - 프로덕션 서버(`:3101`) `/v7` 1440×900·375×812, `/v7/ip`: console error 0, 가로 넘침 없음, WebM 재생 정상, 문의폼은 `IS_DRAFT`에서 발송 차단·접힘 상태 `tabIndex=-1` 처리 확인.
+- **발견한 문제**:
+  1. **V5·V6 히어로 영상 404 (회귀)**: mp4 삭제 후 V7만 WebM으로 바꿔 `/v5`, `/v6`은 영상 없이 포스터만 표시됨. 배포본에도 동일.
+  2. 영상이 4K(4096×2160)·19.6MB — 웹용으로 과함.
+  3. 허브 카드 v7 설명에 "AI 장식·파스텔 카드를 걷어낸" 같은 내부 용어가 클라이언트에게 노출됨.
+  4. (경미) V6·V7 스텁의 서브도메인 표기가 `ip.mireyun.com` 등 — 실제 도메인은 `sol2mireyun.com`이므로 가칭임을 인지할 것.
+- **수정 파일**: `AGENTS.md`만.
 
 ### 2026-12-08 (Antigravity — 글로벌 지주사 · 기흥·한화·BLT · Awwwards/Dribbble 통합 V7 Sovereign Group 고도화)
 - **작업 내용**:

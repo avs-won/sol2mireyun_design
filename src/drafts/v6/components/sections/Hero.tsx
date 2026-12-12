@@ -77,9 +77,11 @@ export default function Hero({ locale }: Props) {
       return;
     }
 
+    // 하이드레이션 전에 canplay/playing 이벤트가 이미 지나갔을 수 있으므로
+    // play() 성공 시점에 한 번 더 표시 상태를 맞춘다.
     const p = v0.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {});
+    if (p && typeof p.then === "function") {
+      p.then(() => setVideoReady(true)).catch(() => {});
     }
 
     const makeTimeHandler = (idx: 0 | 1) => () => {
@@ -182,7 +184,7 @@ export default function Hero({ locale }: Props) {
     return () => ctx.revert();
   }, [locale]);
 
-  const videoSrc = asset("/v5/hero-bg.mp4");
+  const videoSrc = asset("/v5/hero-bg.webm");
   const posterSrc = asset("/v5/hero-sol.jpg");
 
   return (
@@ -215,7 +217,7 @@ export default function Hero({ locale }: Props) {
               videoReady && activeTrack === idx ? "opacity-100" : "opacity-0"
             }`}
           >
-            <source src={videoSrc} type="video/mp4" />
+            <source src={videoSrc} type="video/webm" />
           </video>
         ))}
 
