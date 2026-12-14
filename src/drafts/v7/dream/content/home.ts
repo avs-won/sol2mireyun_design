@@ -1,334 +1,208 @@
 /**
- * (사)꿈을 키우는 세상 — 홈 · 하위 페이지 카피
- * - AI 특유의 과장/긴 대시(—) 남발/반복 공식 카피를 걷어내고, 실제 문화예술 공익 사단법인의 담백하고 따뜻한 어조로 작성
+ * (사)꿈을 키우는 세상 — 홈 · 페이지 머리 문구
+ * 문장은 기존 사이트(인사말 · 메인 배너 · 사업 안내)에서 가져와 다듬었다. 수치 강조는 하지 않는다(요구사항 3-3).
  */
 import type { Locale } from "../i18n";
 
 type L<T = string> = Record<Locale, T>;
 
-export type HeroChapter = {
-  id: string;
-  label: L;
-  tag: L;
-  image: string;
-  imageAlt: L;
-  caption: L;
-  hrefAnchor: string;
-};
-
 export const hero = {
-  kicker: {
-    ko: "사단법인 꿈을 키우는 세상 · 2011년 설립",
-    en: "Growing Dreams Association · Est. 2011",
-  } as L,
+  kicker: { ko: "사단법인 꿈을 키우는 세상", en: "Growing Dreams Association" } as L,
+  /** 줄바꿈 기준으로 한 줄씩 등장. {em}…{/em}은 와인 컬러 강조 */
   title: {
-    ko: "꿈을 현실로 만들어 주기 위한\n작은 실천",
-    en: "Small acts that turn\ndreams into reality",
+    ko: "꿈을 현실로 만드는\n{em}작은 실천{/em}.",
+    en: "Small acts that turn\ndreams into {em}reality{/em}.",
   } as L,
   lead: {
-    ko: "연극과 뮤지컬, 음악과 배움의 자리에서 청소년과 청장년, 취약계층과 학부모가 자기만의 목소리를 찾도록 함께 걷습니다.",
-    en: "Through theatre, musicals, music and community arts, we walk beside youth, young adults, underserved neighbours and parents as they find their own voice.",
+    ko: "청소년과 청장년, 취약계층과 학부모의 곁에서 — 연극과 음악, 배움과 나눔으로 한 사람의 꿈이 끝까지 이어지도록 함께 걷습니다.",
+    en: "Beside young people, young adults, vulnerable neighbours and parents — through theatre and music, learning and sharing, we walk alongside each dream until it comes true.",
   } as L,
-  ctaPrimary: { ko: "사업 안내 보기", en: "Explore programs" } as L,
-  ctaSecondary: { ko: "후원 · 함께하기", en: "Support & join" } as L,
-  stageIndexLabel: { ko: "우리가 여는 네 개의 현장", en: "Four fields we open" } as L,
+  ctaPrimary: { ko: "사업 안내 보기", en: "Our programmes" } as L,
+  ctaSecondary: { ko: "함께하기", en: "Get involved" } as L,
+  badge: { ko: "DREAM · TOGETHER · SINCE 2011 · ", en: "DREAM · TOGETHER · SINCE 2011 · " } as L,
+  photoAlt: {
+    ko: "버건디 막 옆에 의자 두 개가 놓인 소극장 무대",
+    en: "A small theatre stage with two chairs beside a burgundy curtain",
+  } as L,
+  scrollHint: { ko: "스크롤", en: "Scroll" } as L,
 };
 
-/** 히어로 우하단 인터랙티브 현장 챕터 — 클릭 시 히어로 배경과 캡션이 부드럽게 전환된다 */
-export const heroChapters: HeroChapter[] = [
-  {
-    id: "stage",
-    label: { ko: "열린 무대", en: "Open Stage" },
-    tag: { ko: "무빙 씨어터 · 극단 푸른하늘", en: "Moving Theater · Blue Sky" },
-    image: "/v7/dream/hero-stage.jpg",
-    imageAlt: {
-      ko: "딥 버건디 커튼과 따뜻한 조명이 비추는 소극장 연습 무대",
-      en: "An intimate rehearsal stage lit by warm spotlights beside a deep burgundy velvet curtain",
-    },
-    caption: {
-      ko: "누구나 자기 이야기를 꺼낼 수 있는 작은 무대에서 꿈은 시작됩니다.",
-      en: "Every dream begins on a small stage where one's story is welcomed.",
-    },
-    hrefAnchor: "signature",
-  },
-  {
-    id: "drama",
-    label: { ko: "연극교실", en: "Drama Class" },
-    tag: { ko: "'딴' 학교 · 무늬만 학교", en: "'Ttan' School" },
-    image: "/v7/dream/prog-drama.jpg",
-    imageAlt: {
-      ko: "햇살이 드는 연습실에서 대본을 들고 연습하는 청소년들",
-      en: "Young people seated in a sunlit studio rehearsing with printed scripts",
-    },
-    caption: {
-      ko: "연극과 놀이로 스스로 질문하고, 남 앞에서 떳떳하게 말하는 힘을 키웁니다.",
-      en: "Through theatre and play, youth learn to ask questions and speak with confidence.",
-    },
-    hrefAnchor: "targets",
-  },
-  {
-    id: "musical",
-    label: { ko: "창작 뮤지컬", en: "Original Musical" },
-    tag: { ko: "스포칼 · 찾아가는 공연", en: "Spocal · Touring Shows" },
-    image: "/v7/dream/prog-musical.jpg",
-    imageAlt: {
-      ko: "무대 조명 아래 공연하는 창작 뮤지컬 앙상블",
-      en: "Live musical ensemble performing under warm amber and burgundy stage lights",
-    },
-    caption: {
-      ko: "스포츠의 감동과 라이브 음악의 리듬으로 관객에게 따뜻한 울림을 전합니다.",
-      en: "Weaving the energy of sport and live music to share warmth with every audience.",
-    },
-    hrefAnchor: "signature",
-  },
-  {
-    id: "garden",
-    label: { ko: "배움과 나눔", en: "Learning & Care" },
-    tag: { ko: "꿈꾸는 가드닝 · 지역 예술교육", en: "Gardening · Community Arts" },
-    image: "/v7/dream/prog-garden.jpg",
-    imageAlt: {
-      ko: "어른과 아이의 손이 함께 작은 새싹을 흙에 심는 모습",
-      en: "Hands of a mentor and youth planting a green seedling in a sunlit community garden",
-    },
-    caption: {
-      ko: "한 그루의 새싹을 함께 심듯, 이웃과 세대가 어우러지는 배움의 자리를 만듭니다.",
-      en: "Like planting a young sprout together, we tend spaces where neighbours grow side by side.",
-    },
-    hrefAnchor: "join",
-  },
-];
+/** 히어로 아래 흐르는 프로그램 이름 띠 */
+export const marquee: L<string[]> = {
+  ko: [
+    "‘딴’ 학교 연극교실",
+    "무빙 씨어터",
+    "드림빌더",
+    "창작 뮤지컬 〈스포칼〉",
+    "낮은음자리",
+    "미술로 놀기",
+    "꿈꾸는 가드닝",
+    "청소년 진로직업체험",
+    "맘스 힐링 클럽",
+    "극단 푸른하늘",
+  ],
+  en: [
+    "‘Ttan’ School",
+    "Moving Theater",
+    "Dream Builder",
+    "Musical ‘Spocal’",
+    "Low Clef",
+    "Playing with Art",
+    "Dreaming Gardening",
+    "Youth Career Days",
+    "Moms’ Healing Club",
+    "Blue Sky Theatre",
+  ],
+};
 
-export const manifesto = {
-  kicker: { ko: "법인 소개", en: "Who we are" } as L,
-  title: {
-    ko: "상담과 치유에서 시작해\n배움과 무대, 그리고 일자리까지",
-    en: "From counselling and healing\nto learning, stage and livelihood",
+/** 스크롤에 따라 어절이 밝아지는 소개 문장 */
+export const statement = {
+  kicker: { ko: "우리는", en: "Who we are" } as L,
+  text: {
+    ko: "2011년 3월, 취약계층 청장년과 장애인의 곁에서 시작했습니다. 상담과 치유에서 교육과 훈련, 그리고 일자리까지 — 그들이 원하는 꿈을 현실로 만드는 문화의 길을 함께 만듭니다.",
+    en: "We began in March 2011, beside young adults and people with disabilities from vulnerable communities. From counselling and healing to education, training and real jobs, we build a cultural path that turns the dreams they hold into reality.",
   } as L,
-  body: {
-    ko: "2011년 3월 사단법인 쏘스미래연으로 첫발을 내디딘 뒤, 2014년 지금의 이름 '꿈을 키우는 세상'으로 지정기부금단체 인가를 받았습니다. 연극과 음악, 시각예술과 진로체험을 통해 한 사람의 꿈이 중간에 멈추지 않고 현실로 이어지도록 곁을 지킵니다.",
-    en: "Founded in March 2011 as SOS Mireyun and renamed Growing Dreams Association in 2014 as a donation-eligible non-profit, we stay beside each person through theatre, music, visual arts and career education so that their dream does not stop halfway.",
-  } as L,
-  more: { ko: "인사말과 법인 소개 보기", en: "Read our story & greeting" } as L,
-  facts: {
-    ko: [
-      { label: "설립", value: "2011년 3월 비영리 사단법인 발족" },
-      { label: "공익 지정", value: "2014년 지정기부금단체 · 매년 활용실적 공개" },
-      { label: "교육 인증", value: "서울시교육청 진로체험 '서울학생배움터' 지정" },
-    ],
-    en: [
-      { label: "Founded", value: "March 2011, non-profit incorporated association" },
-      { label: "Transparency", value: "Donation-eligible since 2014 · annual public reports" },
-      { label: "Education", value: "Designated 'Seoul Student Learning Site' for career days" },
-    ],
-  } as L<{ label: string; value: string }[]>,
-  photoCaption: {
-    ko: "함께 심고 함께 키우는 작은 실천, dream Together",
-    en: "Small acts planted and nurtured together — dream Together",
-  } as L,
+  more: { ko: "인사말 읽기", en: "Read our greeting" } as L,
 };
 
 export const sectionHeads = {
   targets: {
-    kicker: { ko: "대상별 사업", en: "Who we serve" } as L,
-    title: {
-      ko: "각자의 자리에서 시작하는 네 가지 동행",
-      en: "Four paths shaped for each person we meet",
-    } as L,
+    kicker: { ko: "누구와 함께하나요", en: "Who we serve" } as L,
+    title: { ko: "네 개의 자리,\n하나의 꿈.", en: "Four circles,\none dream." } as L,
     lead: {
-      ko: "청소년, 취약계층, 기업과 기관, 그리고 학부모까지. 대상에 맞춘 문화예술과 돌봄 프로그램을 운영합니다.",
-      en: "For youth, underserved neighbours, companies and parents: cultural arts and care programs tailored to each group.",
+      ko: "청소년 · 취약계층 · 기업 · 학부모. 원의 한 조각을 눌러 각자에게 맞춘 프로그램을 확인하세요.",
+      en: "Youth, vulnerable communities, companies and parents. Select a part of the circle to see the programmes for each.",
     } as L,
-    more: { ko: "대상별 사업 전체 보기", en: "See all target programs" } as L,
+    hint: { ko: "원을 눌러 보세요", en: "Tap the circle" } as L,
   },
   signature: {
-    kicker: { ko: "대표 프로그램", en: "Signature Stage & Arts" } as L,
-    title: {
-      ko: "무대 위에서 꿈은\n자기만의 목소리가 됩니다",
-      en: "On stage, a dream\nfinds its own voice",
-    } as L,
+    kicker: { ko: "대표 프로그램", en: "Signature programmes" } as L,
+    title: { ko: "무대 위에서\n꿈은 목소리가 됩니다.", en: "On stage,\ndreams find a voice." } as L,
     lead: {
-      ko: "연극교실과 창작 뮤지컬, 찾아가는 공연과 청장년 문화 프로그램으로 현장의 이야기를 무대에 올립니다.",
-      en: "Drama classes, original musicals, touring stages and young-adult music programs bringing real voices to light.",
+      ko: "연극과 뮤지컬, 공연과 배움이 꿈을 말하는 법을 가르칩니다.",
+      en: "Theatre and musicals, performance and learning — ways to give a dream its voice.",
     } as L,
-    more: { ko: "대표 사업 자세히 보기", en: "View all signature programs" } as L,
+    more: { ko: "사업 안내 전체 보기", en: "All programmes" } as L,
   },
   journey: {
-    kicker: { ko: "걸어온 길", en: "Our Journey" } as L,
-    title: {
-      ko: "2011년부터 차곡차곡 쌓아 온 현장의 기록",
-      en: "Field records built step by step since 2011",
-    } as L,
-    more: { ko: "전체 연혁 · 조직 보기", en: "Full history & organization" } as L,
-    communityMore: { ko: "지역 문화예술교육 보기", en: "Community arts programs" } as L,
+    kicker: { ko: "걸어온 길", en: "Our journey" } as L,
+    title: { ko: "작은 실천이\n쌓여 온 시간.", en: "Years built from\nsmall acts." } as L,
+    more: { ko: "연혁 전체 보기", en: "Full history" } as L,
+    dragHint: { ko: "옆으로 넘겨 보세요", en: "Swipe sideways" } as L,
   },
   news: {
-    kicker: { ko: "소식과 투명한 나눔", en: "News & Transparency" } as L,
-    title: {
-      ko: "기록과 공개로 쌓아 가는 신뢰",
-      en: "Trust built through open records",
-    } as L,
-    tabNotice: { ko: "기부금 공시 · 공지", en: "Donation Reports & Notices" } as L,
-    tabActivity: { ko: "주요 활동 · 보도", en: "Activities & Press" } as L,
+    kicker: { ko: "활동 · 소식", en: "News" } as L,
+    title: { ko: "지금, 꿈을 키우는 소식.", en: "What’s growing now." } as L,
   },
   join: {
-    kicker: { ko: "함께하기", en: "Get Involved" } as L,
-    title: {
-      ko: "후원과 참여, 협력으로\n작은 실천에 함께해 주세요",
-      en: "Join our small acts through\ngiving, participation or partnership",
-    } as L,
+    kicker: { ko: "함께하기", en: "Get involved" } as L,
+    title: { ko: "누군가의 꿈에\n당신의 자리를.", en: "Make room for yourself\nin someone’s dream." } as L,
     lead: {
-      ko: "개인의 정기·일시 후원부터 학교와 기관의 프로그램 신청, 기업 사회공헌 협력까지 열려 있습니다.",
-      en: "Open to individual donors, schools, local institutions and corporate social-responsibility partners.",
+      ko: "후원과 참여, 협력 — 어떤 방식이든 한 사람의 꿈을 현실 쪽으로 한 걸음 옮깁니다.",
+      en: "Giving, taking part or partnering — each moves someone’s dream one step closer to real.",
     } as L,
   },
 };
 
-export type JoinWay = { id: "give" | "join" | "partner"; tag: L; title: L; body: L; action: L };
+export type JoinWay = { id: string; title: L; body: L; action: L };
 
 export const joinWays: JoinWay[] = [
   {
     id: "give",
-    tag: { ko: "지정기부금단체", en: "Donation-eligible" },
     title: { ko: "후원하기", en: "Give" },
     body: {
-      ko: "2014년 지정기부금단체 지정 이후 한 해도 빠짐없이 연간 모금액과 활용실적을 투명하게 공개하고 있습니다.",
-      en: "Designated donation-eligible in 2014, we publish annual donation income and expenditure statements every single year.",
+      ko: "2014년 지정기부금단체로 지정되었고, 해마다 기부금 모금액과 활용실적을 공개합니다.",
+      en: "Designated a donation-eligible organisation in 2014, we publish our donation income and spending every year.",
     },
-    action: { ko: "기부금 공개 내역 보기", en: "View annual reports" },
+    action: { ko: "기부금 공개 보기", en: "See donation reports" },
   },
   {
     id: "join",
-    tag: { ko: "개인 · 학교 · 기관", en: "Individuals · Schools" },
-    title: { ko: "프로그램 참여", en: "Take Part" },
+    title: { ko: "프로그램 참여", en: "Take part" },
     body: {
-      ko: "연극교실, 청소년 진로직업체험, 문화예술교육 워크숍, 학부모 힐링 모임에 개인 또는 단체로 참여하실 수 있습니다.",
-      en: "Take part in drama classes, youth career days, community arts workshops or parent healing circles as an individual or group.",
+      ko: "연극교실 · 문화예술교육 · 진로체험 · 힐링 모임에 개인, 학교, 기관 단위로 참여할 수 있습니다.",
+      en: "Join drama classes, arts education, career days or healing circles — as an individual, a school or an organisation.",
     },
-    action: { ko: "사업 안내 살펴보기", en: "Browse programs" },
+    action: { ko: "프로그램 보기", en: "Browse programmes" },
   },
   {
     id: "partner",
-    tag: { ko: "기업 · 지자체", en: "Companies · Civic" },
-    title: { ko: "사회공헌 협력", en: "Partner With Us" },
+    title: { ko: "기업 · 기관 협력", en: "Partner with us" },
     body: {
-      ko: "기업의 사회공헌 프로그램 컨설팅부터 찾아가는 공연 및 지역 문화행사 공동 기획까지 현장에 닿는 협력을 설계합니다.",
-      en: "From CSR program consulting to touring stages and local cultural events, we co-design partnerships that reach the field.",
+      ko: "사회공헌 프로그램 컨설팅과 행사 기획으로 기업의 나눔이 현장에 닿도록 함께 설계합니다.",
+      en: "CSR programme consulting and event planning, so a company’s giving reaches the people it is meant for.",
     },
-    action: { ko: "협력 문의하기", en: "Contact our team" },
+    action: { ko: "문의하기", en: "Contact us" },
   },
 ];
 
 export const channels = {
-  title: { ko: "공식 소통 채널", en: "Official Channels" } as L,
+  title: { ko: "상담 · 문의 채널", en: "Contact channels" } as L,
   items: [
-    {
-      id: "instagram",
-      label: "Instagram",
-      status: { ko: "연계 예정", en: "Coming soon" } as L,
-    },
+    { id: "instagram", label: "Instagram", status: { ko: "개설 예정", en: "Coming soon" } as L },
     {
       id: "kakao",
-      label: { ko: "카카오톡 채널", en: "KakaoTalk Channel" } as L,
-      status: { ko: "연계 예정", en: "Coming soon" } as L,
+      label: { ko: "카카오톡 채널", en: "KakaoTalk" } as L,
+      status: { ko: "개설 예정", en: "Coming soon" } as L,
     },
   ],
 };
 
-export const transparencyCard = {
-  kicker: { ko: "기부금 투명 공시", en: "Financial Transparency" } as L,
-  title: {
-    ko: "2014년부터 2025년까지\n12년 연속 기부금 활용실적 공개",
-    en: "Annual donation & expenditure\nreports published every year (2014–2025)",
-  } as L,
-  accountLabel: { ko: "기부금 후원 계좌", en: "Donation Account" } as L,
-  note: {
-    ko: "지정기부금단체로서 법정 기부금 영수증 발행이 가능합니다.",
-    en: "Official tax-deductible donation receipts are issued as a designated non-profit.",
-  } as L,
-  cta: { ko: "연도별 기부금 공개 보기", en: "See all yearly reports" } as L,
-};
-
+/** 하위 페이지 머리 */
 export const pageHeads = {
   about: {
-    kicker: { ko: "법인 소개", en: "About Us" } as L,
-    title: {
-      ko: "한 사람의 꿈 곁을\n오래 지키는 문화예술 사단법인",
-      en: "A cultural arts non-profit\nstanding beside each dream",
-    } as L,
+    kicker: { ko: "법인 소개", en: "About us" } as L,
+    title: { ko: "한 사람의 꿈 곁을\n지키는 법인.", en: "An association that\nstays beside each dream." } as L,
     lead: {
-      ko: "2011년 사단법인 쏘스미래연으로 출발해 2014년 지금의 이름에 이르기까지, 꿈을 키우는 세상의 철학과 걸어온 길을 소개합니다.",
-      en: "Founded in 2011 as SOS Mireyun and renamed in 2014, discover the mission, history and people behind Growing Dreams Association.",
+      ko: "2011년 (사)쏘스미래연으로 시작해 2014년 지금의 이름이 되기까지 — 꿈을 키우는 세상이 걸어온 길과 일하는 방식을 소개합니다.",
+      en: "Founded as SOS Mireyun in 2011 and renamed in 2014 — this is the path we have walked and how we work.",
     } as L,
   },
   programs: {
-    kicker: { ko: "사업 안내", en: "Programs" } as L,
+    kicker: { ko: "사업 안내", en: "Programmes" } as L,
     title: {
-      ko: "연극, 뮤지컬, 음악과 나눔으로\n꿈을 키우는 현장",
-      en: "Where dreams grow through\ntheatre, musicals, music and care",
+      ko: "연극, 음악, 배움, 나눔.\n꿈을 키우는 네 가지 방법.",
+      en: "Theatre, music, learning, sharing.\nFour ways dreams grow.",
     } as L,
     lead: {
-      ko: "네 개의 대상별 맞춤 프로그램부터 대표 무대 사업, 그리고 지역사회와 함께해 온 문화예술교육 활동을 한눈에 살펴보세요.",
-      en: "Explore our programs by audience, our signature stage works, and the community arts projects carried out across Seoul and beyond.",
+      ko: "대상에 맞춘 프로그램부터 무대를 만드는 대표 사업, 지역과 함께한 문화예술교육까지.",
+      en: "From programmes shaped for each group to our signature stage work and arts education with local communities.",
     } as L,
   },
   news: {
-    kicker: { ko: "활동 · 소식", en: "News & Activities" } as L,
-    title: {
-      ko: "꾸준한 활동 기록과\n투명한 기부금 공개",
-      en: "Consistent field records and\nopen donation reporting",
-    } as L,
+    kicker: { ko: "활동 · 소식", en: "News & activities" } as L,
+    title: { ko: "기록이 모여\n신뢰가 됩니다.", en: "Records add up\nto trust." } as L,
     lead: {
-      ko: "공지사항과 언론 보도, 현장 활동 소식, 그리고 2014년부터 이어 온 연간 기부금 모금·활용실적 공시를 모아 두었습니다.",
-      en: "Notices, press coverage, field activities and our uninterrupted yearly donation reports since 2014.",
+      ko: "공지와 보도, 현장의 활동 기록, 그리고 해마다 공개하는 기부금 명세서를 한곳에 모았습니다.",
+      en: "Notices, press coverage, field activities and our yearly donation reports — all in one place.",
     } as L,
   },
 };
 
 export const programsUi = {
   signatureNote: {
-    ko: "일부 대표 프로그램 현장 컷은 분위기 전달을 위한 연출 이미지이며, 정식 오픈 전 최신 활동 사진으로 교체됩니다.",
-    en: "Selected illustrative photographs will be replaced with recent field photography before official launch.",
+    ko: "대표 프로그램 사진은 정식 오픈 전 최신 현장 사진으로 교체됩니다.",
+    en: "Programme photos will be replaced with recent ones before launch.",
   } as L,
-  communityKicker: { ko: "현장 문화예술교육", en: "Community Arts" } as L,
-  communityTitle: {
-    ko: "학교와 마을, 군부대로 직접 찾아간 기록",
-    en: "Going directly into schools, neighbourhoods and military units",
-  } as L,
+  communityTitle: { ko: "문화예술교육 · 지역 활동", en: "Arts education & community" } as L,
   communityLead: {
-    ko: "강남과 탄천, 중학교 진로체험 현장, 군부대와 보호관찰소까지 배움이 필요한 곳에 예술가들과 함께했습니다.",
-    en: "From Gangnam and the Tancheon stream to middle-school career days and military units, we bring artists to where learning happens.",
+    ko: "강남과 탄천, 학교와 군부대 — 꿈이 자라는 현장으로 직접 찾아갑니다.",
+    en: "Gangnam and the Tancheon, schools and military units — we go where dreams are growing.",
   } as L,
-  ctaBannerTitle: {
-    ko: "우리 학교, 기관, 기업에서도 함께할 수 있을까요?",
-    en: "Would your school, institution or company like to collaborate?",
-  } as L,
-  ctaBannerLead: {
-    ko: "대상과 일정에 맞춘 연극교실, 진로체험, 문화 나눔 공연 기획을 상담해 드립니다.",
-    en: "We tailor drama workshops, career days and touring performances to your participants and schedule.",
-  } as L,
-  targetsCta: {
-    ko: "프로그램 · 협력 문의하기",
-    en: "Inquire about programs",
-  } as L,
+  targetsCta: { ko: "이 대상의 프로그램 문의", en: "Ask about these programmes" } as L,
 };
 
 export const newsUi = {
-  filterLabel: { ko: "분류 필터", en: "Filter by category" } as L,
-  empty: { ko: "해당 분류의 소식이 없습니다.", en: "No entries in this category yet." } as L,
-  transparencyKicker: { ko: "재무 투명성 공시", en: "Annual Disclosure" } as L,
-  transparencyTitle: {
-    ko: "연간 기부금 모금액 및 활용실적 명세서",
-    en: "Annual Donation Income & Expenditure Reports",
-  } as L,
+  filterLabel: { ko: "분류", en: "Category" } as L,
+  empty: { ko: "해당 분류의 소식이 없습니다.", en: "Nothing here yet." } as L,
+  transparencyTitle: { ko: "연간 기부금 모금액 및 활용실적", en: "Annual donation & expenditure reports" } as L,
   transparencyLead: {
-    ko: "지정기부금단체로 지정된 2014년부터 2025년까지 한 해도 빠짐없이 공시해 왔습니다. 정식 오픈 시 연도별 명세서 PDF 원문이 바로 연결됩니다.",
-    en: "Published every single year from 2014 through 2025. Original yearly PDF statements will be linked directly at launch.",
+    ko: "2014년부터 한 해도 빠짐없이 공개해 왔습니다. 명세서 원문은 정식 오픈 시 연도별 PDF로 연결됩니다.",
+    en: "Published every year since 2014. Original statements will be linked as yearly PDFs at launch.",
   } as L,
-  published: { ko: "공시 완료", en: "Published" } as L,
-  latestTag: { ko: "최신 공시", en: "Latest" } as L,
-  pdfPlanned: { ko: "원문 PDF 연결 예정", en: "PDF link at launch" } as L,
+  published: { ko: "공개", en: "Published" } as L,
   updateNote: {
-    ko: "소식 데이터는 단일 파일(content/news.ts)에서 관리되며, 정식 오픈 시 관리자 화면(CMS)과 바로 연동할 수 있습니다.",
-    en: "Entries are managed from a single data module and can be connected directly to a CMS at launch.",
+    ko: "소식은 데이터 파일 한 곳에서 추가 · 수정되며, 정식 오픈 시 관리자 화면(CMS)과 연결할 수 있습니다.",
+    en: "News is managed from a single data source and can be connected to a CMS at launch.",
   } as L,
 };

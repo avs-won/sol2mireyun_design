@@ -99,10 +99,7 @@ export const news: NewsItem[] = [
     id: "learning-site",
     category: "activity",
     date: "2016",
-    title: {
-      ko: "‘서울학생배움터’ 지정",
-      en: "Designated a ‘Seoul Student Learning Site’",
-    },
+    title: { ko: "‘서울학생배움터’ 지정", en: "Designated a ‘Seoul Student Learning Site’" },
     summary: {
       ko: "㈜솔투미래연과 함께하는 현장 직업체험이 서울특별시교육청 진로체험분야 ‘서울학생배움터’로 지정되었습니다.",
       en: "Our on-site job experience with SOL2 MIREYUN was designated a career-experience ‘Seoul Student Learning Site’ by the Seoul Metropolitan Office of Education.",
@@ -112,10 +109,7 @@ export const news: NewsItem[] = [
     id: "career-2016",
     category: "activity",
     date: "2016-11",
-    title: {
-      ko: "청소년 진로직업체험 5개 중학교 진행",
-      en: "Career experience days at five middle schools",
-    },
+    title: { ko: "청소년 진로직업체험 5개 중학교 진행", en: "Career experience days at five middle schools" },
     summary: {
       ko: "단대부속중 · 언북중 · 수서중 · 숙명여중 · 압구정중 학생들과 진로직업체험을 함께했습니다.",
       en: "Career and job experience days with students from five middle schools in Gangnam.",
@@ -125,10 +119,7 @@ export const news: NewsItem[] = [
     id: "musical-fest-2016",
     category: "activity",
     date: "2016-07",
-    title: {
-      ko: "제12회 즐겨라 뮤지컬 페스티벌 공동 주관",
-      en: "Co-organised the 12th ‘Enjoy Musical’ Festival",
-    },
+    title: { ko: "제12회 즐겨라 뮤지컬 페스티벌 공동 주관", en: "Co-organised the 12th ‘Enjoy Musical’ Festival" },
     summary: {
       ko: "용인문화재단이 주최하고 (사)꿈을 키우는 세상과 한국대학뮤지컬협의회가 주관한 페스티벌이 7월 11일부터 17일까지 용인포은아트홀 등에서 열렸습니다.",
       en: "Hosted by the Yongin Cultural Foundation and co-organised with the Korean university musical council, held 11–17 July at Yongin Poeun Art Hall and other venues.",
@@ -138,10 +129,7 @@ export const news: NewsItem[] = [
     id: "tancheon-2016",
     category: "activity",
     date: "2016-03",
-    title: {
-      ko: "지역특성화 ‘탄천 팝팝 디자인’",
-      en: "‘Tancheon Pop-Pop Design’ local arts programme",
-    },
+    title: { ko: "지역특성화 ‘탄천 팝팝 디자인’", en: "‘Tancheon Pop-Pop Design’ local arts programme" },
     summary: {
       ko: "3월부터 10월까지 탄천을 주제로 드로잉 · 실크스크린 · 컬러링북 제작 · 디자인 수업과 리사이클링 아트센터 체험을 진행했습니다.",
       en: "From March to October: drawing, silkscreen, colouring-book and design classes themed on the Tancheon, plus a recycling art-centre visit.",
@@ -164,10 +152,7 @@ export const news: NewsItem[] = [
     id: "rhythm-2015",
     category: "activity",
     date: "2015-10",
-    title: {
-      ko: "강남마을넷 마을아카데미 ‘리듬으로 만나기’",
-      en: "‘Meeting Through Rhythm’ village academy",
-    },
+    title: { ko: "강남마을넷 마을아카데미 ‘리듬으로 만나기’", en: "‘Meeting Through Rhythm’ village academy" },
     summary: {
       ko: "10월 한 달 동안 에그쉐이커 · 마라카스 · 카주 · 젬베 · 카혼으로 이웃과 함께 연주했습니다.",
       en: "Throughout October, neighbours played together on egg shakers, maracas, kazoos, djembes and cajóns.",
@@ -177,10 +162,7 @@ export const news: NewsItem[] = [
     id: "wildflower-2015",
     category: "activity",
     date: "2015",
-    title: {
-      ko: "‘탄천 야생화 그리기’ 전시",
-      en: "‘Tancheon Wildflower Drawing’ exhibition",
-    },
+    title: { ko: "‘탄천 야생화 그리기’ 전시", en: "‘Tancheon Wildflower Drawing’ exhibition" },
     summary: {
       ko: "지역 이웃 모임과 함께 그린 탄천 야생화 그림을 송파와 커뮤니티 허브 네트워크 파티에서 전시했습니다.",
       en: "Wildflower drawings made with a neighbourhood group were exhibited in Songpa and at a community-hub network party.",
@@ -203,10 +185,7 @@ export const news: NewsItem[] = [
     id: "portrait-2014",
     category: "notice",
     date: "2014-10",
-    title: {
-      ko: "연필인물화 · 미술사 강좌 개설",
-      en: "Pencil portrait and art history classes open",
-    },
+    title: { ko: "연필인물화 · 미술사 강좌 개설", en: "Pencil portrait and art history classes open" },
     summary: {
       ko: "누구나 참여할 수 있는 연필인물화 · 미술사 강좌를 사무실에서 상시 운영했습니다.",
       en: "Open-to-all pencil portrait and art history classes, held regularly at our office.",

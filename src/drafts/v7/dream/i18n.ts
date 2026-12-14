@@ -24,20 +24,8 @@ export type LocaleInfo = {
 export const locales: LocaleInfo[] = [
   { code: "ko", label: "한국어", short: "KR", htmlLang: "ko", status: "live" },
   { code: "en", label: "English", short: "EN", htmlLang: "en", status: "live" },
-  {
-    code: "zh",
-    label: "中文",
-    short: "中文",
-    htmlLang: "zh-Hans",
-    status: "planned",
-  },
-  {
-    code: "mn",
-    label: "Монгол",
-    short: "MN",
-    htmlLang: "mn",
-    status: "planned",
-  },
+  { code: "zh", label: "中文", short: "中文", htmlLang: "zh-Hans", status: "planned" },
+  { code: "mn", label: "Монгол", short: "MN", htmlLang: "mn", status: "planned" },
 ];
 
 export type DreamPage = "home" | "about" | "programs" | "news";

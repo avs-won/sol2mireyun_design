@@ -7,20 +7,18 @@ import Header from "./Header";
 import Footer from "./Footer";
 
 /**
- * 꿈키세 사이트 공통 셸 — 헤더 · 푸터 · 정제된 GSAP 모션
- * - [data-dr-line]    : 마스크 안에서 한 줄씩 부드럽게 떠오르는 제목
- * - [data-dr-reveal]  : 스크롤 진입 시 절제된 페이드 업
- * - [data-dr-curtain] : 사진 프레임 커튼 리빌
+ * 꿈키세 사이트 공통 틀 — 헤더 · 푸터 · 공통 모션
+ *  - [data-dr-line]   : 마스크 안에서 한 줄씩 올라오는 제목
+ *  - [data-dr-reveal] : 화면에 들어오면 살짝 떠오르는 요소
+ *  - [data-dr-parallax="0.15"] : 스크롤에 따라 천천히 움직이는 이미지
  */
 export default function DreamShell({
   locale,
   page,
-  transparentHeader = false,
   children,
 }: {
   locale: Locale;
   page: DreamPage;
-  transparentHeader?: boolean;
   children: ReactNode;
 }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -29,6 +27,7 @@ export default function DreamShell({
     document.documentElement.lang = locales.find((l) => l.code === locale)?.htmlLang ?? locale;
   }, [locale]);
 
+  // 상단 스크롤 진행 바
   useEffect(() => {
     const bar = document.querySelector<HTMLElement>(".dr-progress");
     const onScroll = () => {
@@ -43,70 +42,56 @@ export default function DreamShell({
   useEffect(() => {
     if (prefersReduced() || !rootRef.current) return;
     const ctx = gsap.context(() => {
-      // 첫 화면 제목: 즉시 또렷하게 등장 (리드 문장이 흐리게 남는 지연 버그 방지)
+      // 첫 화면 제목: 바로 재생
       const heroLines = gsap.utils.toArray<HTMLElement>("[data-dr-hero] [data-dr-line]");
-      if (heroLines.length) {
-        gsap.fromTo(
-          heroLines,
-          { yPercent: 100 },
-          { yPercent: 0, duration: 0.9, stagger: 0.08, ease: "expo.out", delay: 0.05 },
-        );
-      }
-
+      gsap.fromTo(
+        heroLines,
+        { yPercent: 110 },
+        { yPercent: 0, duration: 1.1, stagger: 0.09, ease: "expo.out", delay: 0.15 },
+      );
       gsap.fromTo(
         "[data-dr-hero-fade]",
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, stagger: 0.06, ease: "power3.out", delay: 0.14 },
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "power3.out", delay: 0.45 },
       );
 
+      // 나머지 제목 줄: 화면에 들어올 때
       gsap.utils.toArray<HTMLElement>("[data-dr-line]").forEach((el) => {
         if (el.closest("[data-dr-hero]")) return;
         gsap.fromTo(
           el,
-          { yPercent: 105 },
-          {
-            yPercent: 0,
-            duration: 0.9,
-            ease: "expo.out",
-            scrollTrigger: { trigger: el, start: "top 92%", once: true },
-          },
+          { yPercent: 110 },
+          { yPercent: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } },
         );
       });
 
       ScrollTrigger.batch("[data-dr-reveal]", {
-        start: "top 92%",
+        start: "top 90%",
         once: true,
         onEnter: (els) =>
           gsap.fromTo(
             els,
-            { y: 18, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.7,
-              stagger: 0.06,
-              ease: "power3.out",
-              overwrite: true,
-            },
+            { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.85, stagger: 0.07, ease: "power3.out", overwrite: true },
           ),
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-dr-curtain]").forEach((el) => {
+      gsap.utils.toArray<HTMLElement>("[data-dr-parallax]").forEach((el) => {
+        const amount = Number(el.dataset.drParallax || 0.12);
         gsap.fromTo(
           el,
-          { clipPath: "inset(8% 0% 0% 0%)", opacity: 0.35 },
+          { yPercent: -amount * 50 },
           {
-            clipPath: "inset(0% 0% 0% 0%)",
-            opacity: 1,
-            duration: 1.05,
-            ease: "expo.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            yPercent: amount * 50,
+            ease: "none",
+            scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true },
           },
         );
       });
     }, rootRef);
 
-    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 320);
+    const refresh = () => ScrollTrigger.refresh();
+    const timer = window.setTimeout(refresh, 400);
     return () => {
       window.clearTimeout(timer);
       ctx.revert();
@@ -114,11 +99,11 @@ export default function DreamShell({
   }, [locale, page]);
 
   return (
-    <div ref={rootRef} id="top" className="flex min-h-[100dvh] flex-col bg-paper text-ink">
+    <div ref={rootRef} id="top" className="flex min-h-[100dvh] flex-col">
       <a href="#main" className="dr-skip">
         {ui[locale].skip}
       </a>
-      <Header locale={locale} page={page} transparentOverHero={transparentHeader} />
+      <Header locale={locale} page={page} />
       <main id="main" className="flex-1">
         {children}
       </main>

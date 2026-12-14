@@ -2,7 +2,7 @@ import { IS_DRAFT } from "@/lib/env";
 import { contact } from "@/content/site";
 import { dreamHref, groupHref, ui, type Locale } from "../i18n";
 import { dreamContact, locationCopy, nav, org } from "../content/org";
-import { Arrow, SproutMark } from "./ui";
+import { Arrow, DreamMark, Emph } from "./ui";
 
 export function addressFor(locale: Locale): string {
   if (locale === "ko") return contact.address;
@@ -11,59 +11,44 @@ export function addressFor(locale: Locale): string {
 
 export default function Footer({ locale }: { locale: Locale }) {
   const t = ui[locale];
-  const mainNavGroups = nav[locale].filter((item) => item.sub && item.sub.length > 0);
   const family = [
-    {
-      label: locale === "ko" ? "미래연 그룹" : "SOL2 MIREYUN Group",
-      href: groupHref(locale),
-    },
-    {
-      label: locale === "ko" ? "국제특허법률사무소 미래연" : "Mireyun Patent & Law",
-      href: groupHref(locale, "ip"),
-    },
-    {
-      label: locale === "ko" ? "㈜솔투미래연" : "SOL2 MIREYUN Co., Ltd.",
-      href: groupHref(locale, "biz"),
-    },
+    { label: locale === "ko" ? "미래연 그룹" : "SOL2 MIREYUN Group", href: groupHref(locale) },
+    { label: locale === "ko" ? "국제특허법률사무소 미래연" : "Mireyun IP & Law", href: groupHref(locale, "ip") },
+    { label: locale === "ko" ? "㈜솔투미래연" : "SOL2 MIREYUN Co., Ltd.", href: groupHref(locale, "biz") },
   ];
 
   return (
-    <footer className={`bg-stage text-white ${IS_DRAFT ? "pb-28" : "pb-12"}`}>
-      <div className="dr-container pt-16 sm:pt-20">
-        {/* 상단 미션 스트립 */}
-        <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-12 lg:flex-row lg:items-end">
-          <div>
-            <p className="text-[12.5px] font-medium tracking-[0.04em] text-rose">{org.brandSub}</p>
-            <p className="dr-serif mt-2.5 text-[clamp(24px,3vw,36px)] font-medium leading-[1.35] tracking-[-0.025em] text-white">
-              {org.tagline[locale]}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a href={dreamHref(locale, "home", "join")} className="dr-btn dr-btn-paper">
-              {locale === "ko" ? "후원 · 참여 안내" : "Support & join"} <Arrow />
-            </a>
-            <a href={dreamHref(locale, "news", "transparency")} className="dr-btn dr-btn-on-dark">
-              {locale === "ko" ? "기부금 투명 공개" : "Annual reports"}
-            </a>
-          </div>
-        </div>
+    <footer className={`relative overflow-hidden bg-plum text-white ${IS_DRAFT ? "pb-28" : "pb-10"}`}>
+      {/* 배경의 큰 아치 실루엣 */}
+      <div
+        aria-hidden="true"
+        className="dr-arch pointer-events-none absolute -right-[12vw] top-16 h-[120%] w-[48vw] min-w-[360px] bg-gradient-to-b from-wine/50 to-transparent"
+      />
+      <div className="dr-container relative pt-20 sm:pt-24">
+        <p className="max-w-[16ch] text-[clamp(32px,4.4vw,64px)] font-extrabold leading-[1.12] tracking-[-0.05em]">
+          <Emph
+            text={
+              locale === "ko"
+                ? "꿈을 현실로 만드는\n{em}작은 실천{/em}."
+                : "Small acts that turn\ndreams into {em}reality{/em}."
+            }
+          />
+        </p>
 
-        {/* 본문 3단 그리드 */}
-        <div className="grid gap-12 py-12 lg:grid-cols-12">
-          {/* 법인 정보 및 꿈키세 고유 연락처 */}
-          <div className="lg:col-span-4">
-            <div className="flex items-center gap-2.5">
-              <SproutMark size={24} onDark />
-              <p className="text-[16.5px] font-bold tracking-[-0.025em]">{org.name[locale]}</p>
+        <div className="mt-16 grid gap-12 border-t border-white/14 pt-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <DreamMark inverted size={38} />
+              <p className="text-[18px] font-extrabold tracking-[-0.04em]">{org.name[locale]}</p>
             </div>
-            <dl className="mt-5 space-y-1.5 text-[13.5px] leading-[1.7] text-white/65">
-              <div>
+            <dl className="mt-6 space-y-1.5 text-[14px] leading-[1.7] text-white/68">
+              <div className="flex gap-3">
                 <dt className="sr-only">{locationCopy.labels.address[locale]}</dt>
                 <dd>{addressFor(locale)}</dd>
               </div>
-              <div className="flex flex-wrap gap-x-4">
-                <div className="flex gap-1.5">
-                  <dt className="text-white/45">{locationCopy.labels.phone[locale]}</dt>
+              <div className="flex flex-wrap gap-x-5">
+                <div className="flex gap-2">
+                  <dt>{locationCopy.labels.phone[locale]}</dt>
                   <dd>
                     {dreamContact.masked ? (
                       dreamContact.phone
@@ -74,13 +59,13 @@ export default function Footer({ locale }: { locale: Locale }) {
                     )}
                   </dd>
                 </div>
-                <div className="flex gap-1.5">
-                  <dt className="text-white/45">{locationCopy.labels.fax[locale]}</dt>
+                <div className="flex gap-2">
+                  <dt>{locationCopy.labels.fax[locale]}</dt>
                   <dd>{dreamContact.fax}</dd>
                 </div>
               </div>
-              <div className="flex gap-1.5">
-                <dt className="text-white/45">{locationCopy.labels.email[locale]}</dt>
+              <div className="flex gap-2">
+                <dt>{locale === "ko" ? "이메일" : "Email"}</dt>
                 <dd>
                   {dreamContact.masked ? (
                     dreamContact.email
@@ -91,7 +76,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                   )}
                 </dd>
               </div>
-              <div className="pt-1 text-white/50">
+              <div>
                 <dt className="sr-only">{locale === "ko" ? "법인 정보" : "Registration"}</dt>
                 <dd>
                   {org.representative[locale]} · {org.registration[locale]}
@@ -100,24 +85,20 @@ export default function Footer({ locale }: { locale: Locale }) {
             </dl>
           </div>
 
-          {/* 3열 균형 사이트맵 (빈 칼럼 없음) */}
-          <nav aria-label={locale === "ko" ? "사이트맵" : "Sitemap"} className="lg:col-span-5">
-            <ul className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-              {mainNavGroups.map((item) => (
+          <nav aria-label={locale === "ko" ? "사이트맵" : "Sitemap"} className="lg:col-span-4">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-7">
+              {nav[locale].map((item) => (
                 <li key={item.label}>
-                  <a
-                    href={dreamHref(locale, item.page, item.hash)}
-                    className="text-[14px] font-semibold text-white hover:text-rose"
-                  >
+                  <a href={dreamHref(locale, item.page, item.hash)} className="text-[15px] font-bold hover:text-rose">
                     {item.label}
                   </a>
                   {item.sub && (
-                    <ul className="mt-3 space-y-2">
+                    <ul className="mt-2.5 space-y-1.5">
                       {item.sub.map((s) => (
                         <li key={s.hash}>
                           <a
                             href={dreamHref(locale, item.page, s.hash)}
-                            className="text-[13.5px] text-white/58 transition-colors hover:text-white"
+                            className="text-[13.5px] text-white/58 hover:text-white"
                           >
                             {s.label}
                           </a>
@@ -130,20 +111,19 @@ export default function Footer({ locale }: { locale: Locale }) {
             </ul>
           </nav>
 
-          {/* 미래연 그룹 패밀리 사이트 */}
           <div className="lg:col-span-3">
-            <p className="text-[12.5px] font-semibold tracking-[0.02em] text-rose">{t.familySites}</p>
-            <ul className="mt-3 divide-y divide-white/10 border-y border-white/10">
+            <p className="text-[13px] font-bold text-rose">{t.familySites}</p>
+            <ul className="mt-4 space-y-1">
               {family.map((f) => (
                 <li key={f.href}>
                   <a
                     href={f.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 py-3 text-[13.5px] font-medium text-white/80 transition-colors hover:text-white"
+                    className="group flex items-center justify-between gap-4 border-b border-white/12 py-3 text-[14.5px] font-semibold"
                   >
-                    <span>{f.label}</span>
-                    <span className="text-white/45 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-rose">
+                    {f.label}
+                    <span className="text-white/50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-rose">
                       <Arrow dir="up-right" />
                     </span>
                   </a>
@@ -153,13 +133,12 @@ export default function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        {/* 저작권 하단 바 */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[12.5px] text-white/45">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 text-[12.5px] text-white/45">
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {org.name[locale]}.{" "}
             {locale === "ko" ? "미래연 그룹 공익법인" : "A public-interest member of SOL2 MIREYUN Group"}
           </p>
-          <a href="#top" className="dr-text-link text-[13px] text-white/65 hover:text-white">
+          <a href="#top" className="dr-link text-white/70">
             {t.backToTop} <Arrow dir="up-right" />
           </a>
         </div>

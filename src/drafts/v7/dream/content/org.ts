@@ -1,27 +1,26 @@
 /**
- * (사)꿈을 키우는 세상 — 법인 소개 및 고유 연락처 · 후원 계좌 콘텐츠
- * 출처: 기존 홈페이지 dreamtogether.kr (인사말 · 연혁 · 조직구성 · 찾아오시는길 · 기부금 계좌, 2026-12-14 수집)
+ * (사)꿈을 키우는 세상 — 법인 소개 콘텐츠
+ * 출처: 기존 홈페이지 dreamtogether.kr (인사말 · 연혁 · 조직구성 · 찾아오시는길, 2026-12-14 수집)
+ * - 기존 사이트는 본문이 대부분 이미지였으므로 텍스트로 다시 옮겨 적었다.
+ * - 임원 · 자문위원 개인 명단은 2018년 이전 자료라 최신 여부를 알 수 없어 싣지 않았다(정식 오픈 전 확인).
  */
+import { contact } from "@/content/site";
 import type { DreamPage, Locale } from "../i18n";
 
 type L<T = string> = Record<Locale, T>;
 
-const isMasked = process.env.NEXT_PUBLIC_MASK_CONTACT === "1";
-
 /**
- * 꿈키세 고유 연락처 및 기부금 계좌 (dreamtogether.kr 기준)
- * - 공개 시안 빌드(NEXT_PUBLIC_MASK_CONTACT=1)에서는 개인정보·계좌번호를 자동 마스킹한다.
+ * 꿈키세 고유 연락처 — dreamtogether.kr 하단 표기(전화 · 팩스 · 이메일) 기준.
+ * 주소는 그룹 공용 `contact.address`(같은 건물)를 쓰고, 공개 시안 빌드(NEXT_PUBLIC_MASK_CONTACT=1)에서는
+ * 그룹 연락처와 같은 규칙으로 가린다. 후원 계좌번호는 원본 출처를 확인하지 못해 싣지 않았다(정식 오픈 전 확인).
  */
-export const dreamContact = isMasked
+export const dreamContact = contact.masked
   ? {
       phone: "070-4099-****",
       phoneHref: "#join-contact",
       fax: "02-508-****",
-      email: "dr**********@gmail.com",
+      email: "dream******@gmail.com",
       emailHref: "#join-contact",
-      bank: { ko: "IBK기업은행", en: "IBK (Industrial Bank of Korea)" } as L,
-      account: "337-******-**-***",
-      holder: { ko: "사단법인 꿈을 키우는 세상", en: "Growing Dreams Association" } as L,
       masked: true,
     }
   : {
@@ -30,42 +29,24 @@ export const dreamContact = isMasked
       fax: "02-508-9095",
       email: "dreamtogether0510@gmail.com",
       emailHref: "mailto:dreamtogether0510@gmail.com",
-      bank: { ko: "IBK기업은행", en: "IBK (Industrial Bank of Korea)" } as L,
-      account: "337-073679-04-018",
-      holder: { ko: "사단법인 꿈을 키우는 세상", en: "Growing Dreams Association" } as L,
       masked: false,
     };
 
 export const org = {
-  name: {
-    ko: "사단법인 꿈을 키우는 세상",
-    en: "Growing Dreams Association",
-  } as L,
+  name: { ko: "사단법인 꿈을 키우는 세상", en: "Growing Dreams Association" } as L,
   shortName: { ko: "꿈을 키우는 세상", en: "Growing Dreams" } as L,
-  brandSub: "dream Together",
-  entity: {
-    ko: "비영리 사단법인 · 지정기부금단체",
-    en: "Non-profit Cultural Arts Association",
-  } as L,
+  entity: { ko: "사단법인 · 비영리", en: "Non-profit incorporated association" } as L,
   since: 2011,
-  tagline: {
-    ko: "꿈을 현실로 만들어 주기 위한 작은 실천",
-    en: "Small acts that turn dreams into reality",
-  } as L,
+  /** 기존 사이트 메인 배너 문구 */
+  tagline: { ko: "꿈을 현실로 만들어 주기 위한 작은 실천", en: "Small acts that turn dreams into reality" } as L,
   representative: { ko: "대표 조경화", en: "President: Kyung-Hwa Cho" } as L,
-  registration: {
-    ko: "고유번호 120-82-10036",
-    en: "Registration No. 120-82-10036",
-  } as L,
+  /** 비영리 법인 고유번호 (기존 사이트 하단 공개 정보) */
+  registration: { ko: "고유번호 120-82-10036", en: "Registration No. 120-82-10036" } as L,
 };
 
-export type NavItem = {
-  page: DreamPage;
-  hash?: string;
-  label: string;
-  sub?: { label: string; hash: string }[];
-};
+export type NavItem = { page: DreamPage; hash?: string; label: string; sub?: { label: string; hash: string }[] };
 
+/** 기존 사이트 3개 메뉴(꿈을키우는세상 · 사업안내 · 커뮤니티) → 4개 메뉴로 재편 */
 export const nav: L<NavItem[]> = {
   ko: [
     {
@@ -73,8 +54,8 @@ export const nav: L<NavItem[]> = {
       label: "법인 소개",
       sub: [
         { label: "인사말", hash: "greeting" },
-        { label: "걸어온 길", hash: "history" },
-        { label: "조직 구성", hash: "organization" },
+        { label: "연혁", hash: "history" },
+        { label: "조직", hash: "organization" },
         { label: "오시는 길", hash: "location" },
       ],
     },
@@ -82,17 +63,18 @@ export const nav: L<NavItem[]> = {
       page: "programs",
       label: "사업 안내",
       sub: [
-        { label: "대상별 프로그램", hash: "targets" },
-        { label: "대표 무대 · 교육", hash: "signature" },
-        { label: "지역 문화예술교육", hash: "community" },
+        { label: "누구와 함께하나요", hash: "targets" },
+        { label: "대표 프로그램", hash: "signature" },
+        { label: "문화예술교육 · 지역 활동", hash: "community" },
       ],
     },
     {
       page: "news",
       label: "활동 · 소식",
       sub: [
-        { label: "공지 · 보도 · 활동", hash: "archive" },
-        { label: "기부금 투명 공개", hash: "transparency" },
+        { label: "소식 아카이브", hash: "archive" },
+        { label: "사진 자료", hash: "photos" },
+        { label: "기부금 공개", hash: "transparency" },
       ],
     },
     { page: "home", hash: "join", label: "함께하기" },
@@ -113,8 +95,8 @@ export const nav: L<NavItem[]> = {
       label: "Programs",
       sub: [
         { label: "Who we serve", hash: "targets" },
-        { label: "Signature stage & arts", hash: "signature" },
-        { label: "Community arts", hash: "community" },
+        { label: "Signature programs", hash: "signature" },
+        { label: "Arts education & community", hash: "community" },
       ],
     },
     {
@@ -122,236 +104,194 @@ export const nav: L<NavItem[]> = {
       label: "News",
       sub: [
         { label: "Archive", hash: "archive" },
-        { label: "Donation transparency", hash: "transparency" },
+        { label: "Photos", hash: "photos" },
+        { label: "Donation reports", hash: "transparency" },
       ],
     },
     { page: "home", hash: "join", label: "Get involved" },
   ],
 };
 
-/** 인사말 — dreamtogether.kr "Message From CEO" 원문 취지를 자연스러운 문장으로 정리 */
+/** 인사말 — 기존 사이트 "Message From CEO" 이미지 문구를 옮기고 문장만 다듬음 */
 export const greeting = {
-  kicker: { ko: "대표 인사말", en: "Message from the President" } as L,
+  kicker: { ko: "인사말", en: "Greeting" } as L,
   title: {
-    ko: "하고 싶은 일, 원하는 꿈을\n현실로 만들어 가는 문화의 길",
-    en: "Building a cultural path\nwhere held dreams become real",
-  } as L,
-  quote: {
-    ko: "한 사람의 생각과 목소리가 무대 위에서 존중받을 때, 막연하던 꿈은 비로소 삶의 방향이 됩니다.",
-    en: "When one person's thoughts and voice are respected on stage, a distant dream becomes a direction for life.",
+    ko: "하고 싶은 일, 원하는 꿈을\n현실로 만들 수 있도록.",
+    en: "So that what people long to do\ncan become real.",
   } as L,
   body: {
     ko: [
-      "사단법인 꿈을 키우는 세상은 2011년 3월, 취약계층 청장년과 장애인의 곁에서 시작한 비영리 문화예술 사단법인입니다.",
-      "현장에서 그들의 생각과 행동, 목소리를 무빙 씨어터(Moving Theater)와 '딴' 학교 연극교실로 담아내며, 하고 싶은 일과 원하는 꿈을 현실로 만들기 위한 작은 실천을 이어 왔습니다.",
-      "상담과 치유에서 시작해 교육과 훈련, 그리고 기획사 연계를 통한 일자리로 이어지는 문화의 길을 함께 만드는 것. 그것이 저희가 걸어온 이유이며 앞으로도 지켜 갈 약속입니다.",
+      "사단법인 꿈을 키우는 세상은 2011년 3월, 취약계층 청장년과 장애인의 곁에서 시작한 비영리 사단법인입니다.",
+      "현장에서 그들의 생각과 행동, 목소리를 무빙 씨어터(Moving Theater)와 ‘딴’ 학교 운영으로 담아내고, 그들이 하고 싶은 일과 원하는 꿈을 현실로 만들기 위한 작은 실천을 이어 왔습니다.",
+      "상담과 치유에서 교육과 훈련, 기획사 연계를 통한 일자리까지 — 한 사람의 꿈이 끝까지 이어지는 문화의 길을 만드는 것이 저희의 일입니다.",
     ],
     en: [
-      "Growing Dreams Association is a non-profit cultural arts association founded in March 2011 to stand beside young adults and people with disabilities from underserved communities.",
-      "Through Moving Theater and the 'Ttan' School drama classes, we have brought their thoughts, movement and voices onto the stage, continuing small practical steps so that what they long to do can become reality.",
-      "Building an unbroken cultural path from counselling and healing to education, training and real employment with entertainment partners: that is why we began and the promise we continue to keep.",
+      "Growing Dreams Association is a non-profit founded in March 2011 to stand beside young adults and people with disabilities from vulnerable communities.",
+      "Through the Moving Theater and the ‘Ttan’ School, we bring their thoughts, actions and voices to the stage, and keep taking small, practical steps so that what they want to do — and the dreams they hold — can become real.",
+      "From counselling and healing to education, training and jobs created with entertainment partners, our work is to build a cultural path on which one person’s dream can be carried all the way through.",
     ],
   } as L<string[]>,
   signName: { ko: "조경화", en: "Kyung-Hwa Cho" } as L,
-  signRole: {
-    ko: "사단법인 꿈을 키우는 세상 대표",
-    en: "President, Growing Dreams Association",
-  } as L,
-  profileTitle: { ko: "대표 약력", en: "Biography" } as L,
+  signRole: { ko: "사단법인 꿈을 키우는 세상 대표", en: "President, Growing Dreams Association" } as L,
+  /** 대표 이력 (기존 사이트 인사말 이미지 · 그룹 공용 ceo.ts와 일치하는 항목만) */
   profile: {
     ko: [
       "국제특허법률사무소 미래연 대표 변리사",
       "㈜솔투미래연 대표",
-      "방송 · 공연 · 음악 분야 기획사 저작권 및 지식재산권 담당 변리사",
+      "방송 · 공연 · 음악 분야 기획사의 저작권 · 지식재산권 담당 변리사",
       "엔터테인먼트 법학회 위원, 음악 · 디스플레이 산업 협회 자문 변리사",
     ],
     en: [
       "Managing patent attorney, Mireyun International Patent & Law Firm",
       "CEO, SOL2 MIREYUN Co., Ltd.",
       "Copyright and IP counsel to broadcasting, performance and music companies",
-      "Committee member, Entertainment Law Society; advisory attorney to music and display industry associations",
+      "Member of an entertainment law society; advisory attorney to music and display industry associations",
     ],
   } as L<string[]>,
 };
 
-export type HistoryYear = { year: string; headline: L; items: L<string[]> };
+export type HistoryYear = { year: string; items: L<string[]> };
 
-/** 연혁 — dreamtogether.kr 연혁(2011~2016~) 원문 기반 */
+/** 연혁 — 기존 사이트 연혁 이미지(2011 ~ 2016~)를 그대로 텍스트화 */
 export const history: HistoryYear[] = [
   {
-    year: "2016~",
-    headline: {
-      ko: "군부대 · 지역사회 문화예술교육과 진로체험 확장",
-      en: "Expanding community arts education and youth career programs",
-    },
+    year: "2016",
     items: {
       ko: [
-        "한국문화예술교육진흥원 예술문화교육지원사업 단체 선정 (군부대 '보사노바 버스킹 밴드' · '마음으로 전하는 글', 보호관찰소 '보사노바 버스킹 밴드')",
-        "서울문화재단 꿈다락토요문화학교 청소년마을예술단 '꿈꾸는 가드닝' 운영",
-        "서울문화재단 지역특성화 '탄천 팝팝 디자인' 진행",
+        "한국문화예술교육진흥원 예술문화교육지원사업 단체 선정 — 군부대 ‘보사노바 버스킹 밴드’ · ‘마음으로 전하는 글’, 보호관찰소 ‘보사노바 버스킹 밴드’",
+        "서울문화재단 꿈다락토요문화학교 청소년마을예술단 ‘꿈꾸는 가드닝’",
+        "서울문화재단 지역특성화 ‘탄천 팝팝 디자인’",
         "제12회 즐겨라 뮤지컬 페스티벌 공동 주관 (한국대학뮤지컬교수협의회)",
-        "서울시교육청 '서울학생배움터' 지정 및 청소년 진로직업체험 5개 중학교 운영",
-        "가족 힐링 프로그램 'HOPING DAY' 및 음악 · 뮤지컬 COP '낮은음자리' 운영",
+        "청소년 진로직업체험 총 5회 운영",
+        "가족 힐링 프로그램 ‘HOPING DAY’ 운영",
+        "음악 · 뮤지컬 문화예술 프로그램 COP ‘낮은음자리’ 운영",
       ],
       en: [
-        "Selected by the Korea Arts & Culture Education Service for military units ('Bossa Nova Busking Band', 'Words from the Heart') and probation office programs",
-        "Operated 'Dreaming Gardening' youth village art troupe (Seoul Foundation for Arts and Culture)",
-        "Delivered 'Tancheon Pop-Pop Design' local community arts program",
-        "Co-organised the 12th 'Enjoy Musical' Festival with the Korean university musical professors' council",
-        "Designated a Seoul Student Learning Site and hosted youth career experience programs across five middle schools",
-        "Operated 'HOPING DAY' family healing program and 'Low Clef' music & musical COP",
+        "Selected by the Korea Arts & Culture Education Service — ‘Bossa Nova Busking Band’ and ‘Words from the Heart’ for military units, and a busking band for a probation office",
+        "‘Dreaming Gardening’ youth village art troupe — Seoul Foundation for Arts and Culture, Saturday Culture School",
+        "‘Tancheon Pop-Pop Design’ local arts programme — Seoul Foundation for Arts and Culture",
+        "Co-organised the 12th ‘Enjoy Musical’ Festival with the Korean university musical professors’ council",
+        "Five youth career & job experience programmes",
+        "‘HOPING DAY’ family healing programme",
+        "‘Low Clef’ music & musical community of practice (COP)",
       ],
     },
   },
   {
     year: "2015",
-    headline: {
-      ko: "교육 뮤지컬 극단 창단 및 군부대 지원사업 선정",
-      en: "Founding of Blue Sky Theatre and military arts education",
-    },
     items: {
-      ko: [
-        "교육 뮤지컬 극단 '푸른하늘' 창단",
-        "한국문화예술교육진흥원 군부대 문화예술교육지원사업 단체 선정",
-        "강남마을넷 마을아카데미 '리듬으로 만나기' 및 '탄천 야생화 그리기' 전시 진행",
-      ],
+      ko: ["교육 뮤지컬 극단 ‘푸른하늘’ 창단", "한국문화예술교육진흥원 군부대 문화예술교육지원사업 단체 선정"],
       en: [
-        "Founded 'Blue Sky', an educational musical theatre company",
-        "Selected for the military arts-education support program by the Korea Arts & Culture Education Service",
-        "Hosted 'Meeting Through Rhythm' village academy and 'Tancheon Wildflower Drawing' exhibition",
+        "Founded ‘Blue Sky’, an educational musical theatre company",
+        "Selected for the military arts-education programme of the Korea Arts & Culture Education Service",
       ],
     },
   },
   {
     year: "2014",
-    headline: {
-      ko: "(사)꿈을 키우는 세상 개명 및 지정기부금단체 지정",
-      en: "Renamed Growing Dreams Association and designated donation-eligible",
-    },
     items: {
       ko: [
-        "법인명 변경: 사단법인 꿈을 키우는 세상",
-        "기획재정부 지정기부금단체 지정 (이후 매년 모금액 · 활용실적 투명 공개)",
-        "BY PLAYING THÉÂTRE 창단 및 연필인물화 · 미술사 강좌 개설",
-        "문화예술교육 COP 운영: 음악 · 뮤지컬 '낮은음자리', 시각예술 '미술로 놀기'",
+        "법인명 변경 — (사)꿈을 키우는 세상",
+        "지정기부금단체 지정",
+        "BY PLAYING THÉÂTRE 창단",
+        "연필인물화 그리기 강좌 개설",
+        "문화예술교육 COP 운영 — 음악 · 뮤지컬 ‘낮은음자리’, 시각예술 ‘미술로 놀기’",
         "강남구 탄천축제한마당 참여",
       ],
       en: [
         "Renamed Growing Dreams Association",
-        "Designated as a donation-eligible non-profit organisation (annual public reporting every year since)",
-        "Founded BY PLAYING THÉÂTRE and launched open pencil portrait and art history classes",
-        "Operated arts-education COPs: 'Low Clef' (music & musical) and 'Playing with Art' (visual arts)",
-        "Participated in the Gangnam Tancheon Festival",
+        "Designated as a donation-eligible organisation",
+        "Founded BY PLAYING THÉÂTRE",
+        "Opened pencil portrait drawing classes",
+        "Arts-education COPs: ‘Low Clef’ (music & musical) and ‘Playing with Art’ (visual arts)",
+        "Took part in the Gangnam Tancheon Festival",
       ],
     },
   },
   {
     year: "2013",
-    headline: {
-      ko: "학부모 힐링 모임과 청소년 역사캠프 기획",
-      en: "Mothers' healing circles and youth hands-on history camps",
-    },
     items: {
       ko: [
-        "강남구 엄마들 모임 'K-MOM'S HEALING PROJECT' 결성 및 '케이맘스톡' 카페 개설",
+        "강남구 엄마들 모임 ‘K-MOM’S HEALING PROJECT’ 결성",
+        "‘케이맘스톡’ 카페 개설",
         "전국 사랑의 삼계탕 나눔잔치 및 힐링콘서트 행사 후원",
-        "청소년 체험형 역사캠프 '나주역사캠핑탐험대' 계약 체결 및 기획안 저작권 등록",
+        "청소년 체험형 역사캠프 ‘나주역사캠핑탐험대’ 계약 체결 및 기획안 저작권 등록",
         "어머니 독서토론 모임 개최",
       ],
       en: [
-        "Formed 'K-MOM'S HEALING PROJECT' in Gangnam and opened the 'K-Mom's Talk' community",
-        "Sponsored the nationwide Samgyetang Sharing Feast and Healing Concert",
-        "Signed and registered copyright for 'Naju History Camping Expedition', a hands-on youth history camp",
-        "Hosted mothers' reading and discussion circles",
+        "Formed ‘K-MOM’S HEALING PROJECT’, a mothers’ circle in Gangnam",
+        "Opened the ‘K-Mom’s Talk’ café",
+        "Sponsored a nationwide samgyetang sharing feast and healing concert",
+        "Signed and copyrighted ‘Naju History Camping Expedition’, a hands-on youth history camp",
+        "Hosted a mothers’ book discussion group",
       ],
     },
   },
   {
     year: "2012",
-    headline: {
-      ko: "'딴' 학교 연극교실 상시 운영 및 지자체 협력",
-      en: "Year-round 'Ttan' School drama classes and municipal MOU",
-    },
     items: {
       ko: [
-        "공연 '비틀깨비' (숲) 무대 진행",
-        "'딴' 학교 연극교실 연중 운영 (1~12월)",
-        "나주시청과 나주영상테마파크 및 역사캠프 활성화를 위한 MOU 체결",
-        "'HOW TO COOK' 및 청소년 심리치료연극 · 상담 '온유' 기획",
+        "비틀깨비 공연 (숲)",
+        "‘딴’ 학교 운영 (1~12월)",
+        "나주시청과 나주영상테마파크 활성화 및 역사캠프 사업 활성화를 위한 MOU 체결",
+        "‘HOW TO COOK’ 기획, 청소년 심리치료연극 및 상담 온유 기획",
       ],
       en: [
-        "Staged 'Beetle Goblin' performances (Sup)",
-        "Operated the 'Ttan' School drama classes throughout the year",
-        "Signed MOU with Naju City to revitalise Naju Film Theme Park and youth history camps",
-        "Planned 'HOW TO COOK' and 'Onyu', a youth drama-therapy and counselling program",
+        "‘Beetle Goblin’ performances (Sup)",
+        "Ran the ‘Ttan’ School all year",
+        "MOU with Naju City to revitalise the Naju Film Theme Park and history camps",
+        "Planned ‘HOW TO COOK’ and a youth drama-therapy and counselling programme",
       ],
     },
   },
   {
     year: "2011",
-    headline: {
-      ko: "법인 설립과 예비 사회적기업 인증",
-      en: "Foundation and Seoul pre-social enterprise certification",
-    },
     items: {
       ko: [
-        "사단법인 쏘스미래연 설립 (3월)",
-        "한국장애경제인협회 업무협약 체결",
-        "(사)한식문화교류협회 업무협약 및 '비틀깨비' · '빨간모자야 노래를 부르렴' 공연",
-        "서울특별시 예비 사회적기업 인증 (10월)",
+        "(사)쏘스미래연 설립 (3월)",
+        "한국장애경제인협회 업무협약",
+        "(사)한식문화교류협회 업무협약, 비틀깨비 · 빨간모자야 노래를 부르렴 공연 (숲)",
+        "예비 서울형 사회적기업 인증 (10월)",
       ],
       en: [
-        "Founded as SOS Mireyun Incorporated Association (March)",
-        "Signed partnership with the Korea Disabled Entrepreneurs Association",
-        "Partnered with the Korean Food Culture Exchange Association and staged youth performances",
-        "Certified as a Seoul Metropolitan Government pre-social enterprise (October)",
+        "Founded as SOS Mireyun (March)",
+        "Partnership with the Korea Disabled Entrepreneurs Association",
+        "Partnership with the Korean Food Culture Exchange Association; ‘Beetle Goblin’ and ‘Sing, Little Red Riding Hood’ performances",
+        "Certified as a pre-social enterprise by the Seoul Metropolitan Government (October)",
       ],
     },
   },
 ];
 
-export type OrgUnit = { title: L; subtitle: L; groups: { title: L; items: L<string[]> }[] };
+export type OrgUnit = { title: L; groups: { title: L; items: L<string[]> }[] };
 
-/** 조직 — dreamtogether.kr 조직도(기획/경영 · 예술마을 · 공연/문화예술교육) 기반 */
-export const organization: {
-  root: L;
-  units: OrgUnit[];
-  board: { title: L; desc: L };
-  advisors: { title: L; desc: L };
-} = {
-  root: { ko: "사단법인 꿈을 키우는 세상", en: "Growing Dreams Association" },
+/** 조직 — 기존 조직도(기획/경영 · 예술마을 · 공연/문화예술교육)를 HTML로 다시 그림 */
+export const organization: { root: L; units: OrgUnit[]; board: L; advisors: L } = {
+  root: { ko: "꿈을 키우는 세상", en: "Growing Dreams" },
   units: [
     {
       title: { ko: "기획 · 경영", en: "Planning & Management" },
-      subtitle: { ko: "사회공헌 기획과 후원 행정", en: "Social programs & stewardship" },
       groups: [
         {
           title: { ko: "사회공헌팀", en: "Social Contribution" },
-          items: {
-            ko: ["무빙 씨어터(찾아가는 무대) 운영", "지역사회 및 기관 네트워크 연계"],
-            en: ["Moving Theater touring stage", "Local community & partner network"],
-          },
+          items: { ko: ["무빙 씨어터 운영", "지역사회 네트워크"], en: ["Moving Theater", "Community network"] },
         },
         {
           title: { ko: "후원 · 행정", en: "Support & Admin" },
-          items: {
-            ko: ["지역사회 기여 및 기부금 관리", "대외 홍보 및 공시 운영"],
-            en: ["Community contribution & donation stewardship", "Public communications & reporting"],
-          },
+          items: { ko: ["지역사회 기여", "홍보"], en: ["Community contribution", "Communications"] },
         },
       ],
     },
     {
       title: { ko: "예술마을", en: "Arts Village" },
-      subtitle: { ko: "예술가와 참여자가 만나는 거점", en: "Creative hub for artists & youth" },
       groups: [
         {
-          title: { ko: "복합문화공간 운영", en: "Cultural Space Operations" },
+          title: { ko: "복합문화공간 운영", en: "Cultural space" },
           items: {
-            ko: ["온라인: 단원 모집 및 참여자 네트워크", "오프라인: 문화예술 자문단 교류, 오디션 정보 공유, 커뮤니티 공간"],
+            ko: ["온라인 — 단원 모집 · 네트워크", "오프라인 — 연예인 자문단 · 오디션 정보 공유 · 커뮤니티 공간"],
             en: [
-              "Online: member recruitment & network",
-              "Offline: artist advisory exchange, audition info & community gathering space",
+              "Online — member recruitment & network",
+              "Offline — artist advisory group, audition info, community space",
             ],
           },
         },
@@ -359,22 +299,18 @@ export const organization: {
     },
     {
       title: { ko: "공연 · 문화예술교육", en: "Performance & Arts Education" },
-      subtitle: { ko: "극단 운영과 현장 예술교육", en: "Theatre company & field workshops" },
       groups: [
         {
           title: { ko: "극단 푸른하늘", en: "Blue Sky Theatre" },
-          items: {
-            ko: ["교육 뮤지컬 제작 및 찾아가는 공연"],
-            en: ["Educational musical production & performances"],
-          },
+          items: { ko: ["교육 뮤지컬 제작 및 공연"], en: ["Educational musicals"] },
         },
         {
-          title: { ko: "문화예술교육", en: "Arts Education" },
+          title: { ko: "문화예술교육", en: "Arts education" },
           items: {
-            ko: ["시각예술: 미술로 놀기 COP", "음악 · 뮤지컬: 낮은음자리 COP", "군부대 및 지역사회 문화예술교육 지원"],
+            ko: ["시각예술 — 미술로 놀기 COP", "음악 — 낮은음자리 COP", "군부대 · 지역사회 문화예술교육 지원"],
             en: [
-              "Visual arts: 'Playing with Art' COP",
-              "Music & musical: 'Low Clef' COP",
+              "Visual arts — ‘Playing with Art’ COP",
+              "Music — ‘Low Clef’ COP",
               "Arts education for military units & local communities",
             ],
           },
@@ -382,38 +318,22 @@ export const organization: {
       ],
     },
   ],
-  board: {
-    title: { ko: "사단법인 임원진", en: "Board of Directors" },
-    desc: {
-      ko: "공익법인의 투명한 의사결정과 사업 운영을 감독합니다.",
-      en: "Oversees transparent governance and public-interest operations.",
-    },
-  },
-  advisors: {
-    title: { ko: "자문위원단", en: "Advisory Committee" },
-    desc: {
-      ko: "대학 공연예술 전공 교수진과 현장 문화예술 전문가들이 함께합니다.",
-      en: "University performing-arts faculty and practising cultural professionals.",
-    },
-  },
+  board: { ko: "사단법인 임원진", en: "Board of directors" },
+  advisors: { ko: "자문위원 — 대학 교수 · 문화예술 현장 전문가", en: "Advisors — professors and arts professionals" },
 };
 
+/** 오시는 길 — 주소 · 전화는 그룹 공용 contact(마스킹 규칙 적용)를 쓴다. 기존 사이트 기준 같은 건물 */
 export const locationCopy = {
   kicker: { ko: "오시는 길", en: "Location" } as L,
   title: {
-    ko: "서울 강남 대치동,\n미래연 그룹과 같은 공간에 있습니다",
-    en: "In Daechi-dong, Gangnam,\nsharing our roof with SOL2 MIREYUN Group",
-  } as L,
-  lead: {
-    ko: "프로그램 참여, 학교 및 기관 연계, 후원 문의는 전화나 이메일로 편하게 연락해 주세요.",
-    en: "Reach out by phone or email for program participation, school or institutional partnerships, and donations.",
+    ko: "강남 대치동,\n그룹과 같은 공간에 있습니다.",
+    en: "In Daechi-dong, Gangnam —\nunder one roof with the group.",
   } as L,
   labels: {
     address: { ko: "주소", en: "Address" } as L,
-    phone: { ko: "대표 전화", en: "Phone" } as L,
+    phone: { ko: "전화", en: "Phone" } as L,
     fax: { ko: "팩스", en: "Fax" } as L,
-    email: { ko: "이메일", en: "Email" } as L,
-    map: { ko: "네이버 지도에서 보기", en: "View on Map" } as L,
+    map: { ko: "지도에서 보기", en: "Open map" } as L,
   },
   addressEn: "3F Hanlim Bldg., 22 Teheran-ro 88-gil, Gangnam-gu, Seoul",
 };
