@@ -230,6 +230,7 @@ export const valuesContent: Record<
       accent: string;
     }>;
     credentialsLabel: string;
+    credentialsDesc: string;
     credentials: Array<{
       org: string;
       role: string;
@@ -259,7 +260,8 @@ export const valuesContent: Record<
         accent: "#862642",
       },
     ],
-    credentialsLabel: "정부 · 금융기관 지정",
+    credentialsLabel: "정부 · 금융기관 공식 지정",
+    credentialsDesc: "기술거래와 IP 사업화를 맡을 수 있도록 공식 지정을 받았습니다.",
     credentials: [
       { org: "산업통상부", role: "지정 기술거래기관" },
       { org: "중기부 · 기술보증기금", role: "민간기술거래기관" },
@@ -291,6 +293,7 @@ export const valuesContent: Record<
       },
     ],
     credentialsLabel: "Official Designations",
+    credentialsDesc: "Officially designated to handle technology transfer and IP commercialization.",
     credentials: [
       { org: "MOTIE", role: "Designated Tech Transfer Agency" },
       { org: "MSS & KOTEC", role: "Private Tech Transfer Agency" },
@@ -315,9 +318,11 @@ export const processContent: Record<
     steps: Array<{ title: string; caption: string; owners: BusinessSlug[] }>;
     ownerNames: Record<"ip" | "biz", string>;
     expertsLabel: string;
+    expertsDesc: string;
     experts: string[];
     networkLabel: string;
-    network: Array<{ label: string; items: string }>;
+    networkDesc: string;
+    network: Array<{ label: string; role: string; items: string }>;
     detailLinks: Array<{ slug: "ip" | "biz"; label: string }>;
   }
 > = {
@@ -336,6 +341,7 @@ export const processContent: Record<
     ],
     ownerNames: { ip: "특허법률사무소", biz: "솔투미래연" },
     expertsLabel: "전문가 네트워크",
+    expertsDesc: "위 6단계를 실제로 맡는 사람들입니다. 단계가 바뀔 때마다 그 분야 전문가가 이어서 담당합니다.",
     experts: [
       "대기업 현장 경험의 변리사",
       "특허청 심사관 출신 전문가",
@@ -346,10 +352,23 @@ export const processContent: Record<
       "사업화 모델·시장 전문가",
     ],
     networkLabel: "정부 · 금융기관 협력 네트워크",
+    networkDesc: "고객이 지원 사업과 사업화 자금을 받을 수 있도록 미래연이 함께 일하는 기관입니다.",
     network: [
-      { label: "강소특구", items: "청주 · 천안/아산 · 인천 · 창원 · 군산 · 광주 · 부산 · 춘천" },
-      { label: "기술보증기금 기술혁신센터", items: "경기 · 서울동부 · 서울서부 · 인천 · 대덕" },
-      { label: "금융기관", items: "우리은행 · IBK기업은행 · 하나은행 · KB국민은행" },
+      {
+        label: "강소특구",
+        role: "연구소기업 설립 · 특구 지원 사업 연계",
+        items: "청주 · 천안/아산 · 인천 · 창원 · 군산 · 광주 · 부산 · 춘천",
+      },
+      {
+        label: "기술보증기금 기술혁신센터",
+        role: "기술평가 · 기술보증 연계",
+        items: "경기 · 서울동부 · 서울서부 · 인천 · 대덕",
+      },
+      {
+        label: "금융기관",
+        role: "IP 금융 · 시설자금 연계",
+        items: "우리은행 · IBK기업은행 · 하나은행 · KB국민은행",
+      },
     ],
     detailLinks: [
       { slug: "ip", label: "특허법률사무소 업무 자세히" },
@@ -371,6 +390,7 @@ export const processContent: Record<
     ],
     ownerNames: { ip: "Patent & Law", biz: "Sol2 Mireyun" },
     expertsLabel: "Expert Network",
+    expertsDesc: "The people who carry out the six stages above — a specialist in each field takes over as the stage changes.",
     experts: [
       "Patent attorneys with industry field experience",
       "Former KIPO patent examiners",
@@ -381,10 +401,23 @@ export const processContent: Record<
       "Business model & market specialists",
     ],
     networkLabel: "Public & Financial Network",
+    networkDesc: "Institutions we work with so clients can access support programs and commercialization funding.",
     network: [
-      { label: "Innopolis Special Zones", items: "Cheongju · Cheonan/Asan · Incheon · Changwon · Gunsan · Gwangju · Busan · Chuncheon" },
-      { label: "KOTEC Technology Innovation Centers", items: "Gyeonggi · Seoul East · Seoul West · Incheon · Daedeok" },
-      { label: "Banks", items: "Woori · IBK · Hana · KB Kookmin" },
+      {
+        label: "Innopolis Special Zones",
+        role: "Research institute companies · zone support programs",
+        items: "Cheongju · Cheonan/Asan · Incheon · Changwon · Gunsan · Gwangju · Busan · Chuncheon",
+      },
+      {
+        label: "KOTEC Technology Innovation Centers",
+        role: "Technology appraisal · technology guarantees",
+        items: "Gyeonggi · Seoul East · Seoul West · Incheon · Daedeok",
+      },
+      {
+        label: "Banks",
+        role: "IP finance · facility loans",
+        items: "Woori · IBK · Hana · KB Kookmin",
+      },
     ],
     detailLinks: [
       { slug: "ip", label: "Patent & Law services" },

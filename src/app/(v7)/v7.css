@@ -260,7 +260,53 @@ a:focus-visible .v7-circle-arrow {
   overflow: hidden;
 }
 
+/* ---------- 세 법인 사진 패널 (Businesses) ----------
+   데스크톱 + 마우스 환경에서만: 기본은 세 패널 같은 폭·주요 업무 접힘,
+   올리거나 키보드로 들어가면 그 패널이 넓어지며 펼쳐짐. 터치·모바일은 항상 펼친 상태. */
+@media (min-width: 1024px) {
+  .v7-ent {
+    flex: 1 1 0%;
+    transition: flex-grow 700ms var(--ease-ae);
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .v7-ent-reveal {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 600ms var(--ease-ae),
+      opacity 400ms ease;
+  }
+  .v7-ent:hover,
+  .v7-ent:focus-within {
+    flex-grow: 1.7;
+  }
+  .v7-ent:hover .v7-ent-reveal,
+  .v7-ent:focus-within .v7-ent-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 120ms;
+  }
+}
+
+/* ---------- 일하는 방식 흐름도 (Process) ---------- */
+.v7-flow-node {
+  transition:
+    transform 500ms var(--ease-ae),
+    box-shadow 500ms var(--ease-ae);
+}
+.v7-flow-step:hover .v7-flow-node {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -14px rgba(13, 74, 122, 0.55);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .v7-ent,
+  .v7-ent-reveal,
+  .v7-flow-node {
+    transition: none !important;
+  }
   .v7-roll-track,
   .v7-link-line::after,
   .v7-circle-arrow,
