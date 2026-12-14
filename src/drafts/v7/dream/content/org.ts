@@ -326,8 +326,8 @@ export const organization: { root: L; units: OrgUnit[]; board: L; advisors: L } 
 export const locationCopy = {
   kicker: { ko: "오시는 길", en: "Location" } as L,
   title: {
-    ko: "강남 대치동,\n그룹과 같은 공간에 있습니다.",
-    en: "In Daechi-dong, Gangnam —\nunder one roof with the group.",
+    ko: "서울 강남,\n그룹과 같은 공간에 있습니다.",
+    en: "In Gangnam, Seoul —\nunder one roof with the group.",
   } as L,
   labels: {
     address: { ko: "주소", en: "Address" } as L,
