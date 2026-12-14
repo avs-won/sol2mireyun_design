@@ -108,7 +108,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - 라우트: `/v6`, `/v6/en` (그룹 메인 집중 구현) + `/v6/ip`, `/v6/biz`, `/v6/dream`, `/v6/en/ip`, `/v6/en/biz`, `/v6/en/dream` (독립 서브도메인 연결 안내 스텁)
 - `src/app/(v7)/`, `src/drafts/v7/`, `public/v7/` — **v7 Sovereign Group**: 글로벌 지주사(Exor·Kering·Richemont·Investor AB·Brookfield·Novo Holdings) × 클라이언트 지정 3대 레퍼런스(기흥·한화·특허법인 BLT) 통합 시안. AI 장식(`+ [03]`·파스텔 SaaS 카드·과한 라운드)을 완전 배제하고, 순백(`#FFFFFF`)·오프화이트(`#F7F6F3`)·딥 차콜(`#101419`) 캔버스 위에 3개 독립 법인(특허법률사무소·주식회사·사단법인) 시그니처 딥톤(`#12543F`/`#0D4A7A`/`#862642`), AE 프리로더·`SplitText`·롤링 텍스트, 100dvh 풀블리드 WebM Hero + 3법인 퀵 엔트리 바, Richemont×Investor AB 0px 직각 1px 3단 법인 그리드 + BLT 원형 화살표(`↗`), 매트 다크 밑줄형 3탭 비전으로 구성
   - 라우트: `/v7`, `/v7/en` + `/v7/{ip,biz,dream}`, `/v7/en/{ip,biz,dream}`
-  - 2026-12-12부터 `/v7/ip`·`/v7/biz`(KR/EN)는 클라이언트 자료 기반 **실제 상세 페이지**(`BusinessDetailPage.tsx` + `content/details.ts`), `/v7/dream`만 스텁(`BusinessPortalStub.tsx`) 유지. 메인에는 `sections/Process.tsx`(#process "일하는 방식") 추가
+  - 2026-12-12부터 `/v7/ip`·`/v7/biz`(KR/EN)는 클라이언트 자료 기반 **실제 상세 페이지**(`BusinessDetailPage.tsx` + `content/details.ts`). 메인에는 `sections/Process.tsx`(#process "일하는 방식") 추가
+- `src/app/(dream)/`, `src/drafts/v7/dream/` — **(사)꿈을 키우는 세상 독립 사이트** (2026-12-14, V7 산하). 그룹 V7과 **루트 레이아웃·CSS(`dream.css`, `dr-` 접두어)·메뉴가 완전히 분리**된 4페이지 사이트
+  - 라우트: `/v7/dream`(홈) · `/v7/dream/{about,programs,news}` + 영문 `/v7/en/dream/**` (기존 `(v7)/v7/dream` 스텁과 `BusinessPortalStub.tsx`는 삭제)
+  - 콘텐츠: `content/{org,programs,news,home}.ts` (출처 dreamtogether.kr), 언어·경로: `i18n.ts`(`dreamHref()` 한 곳에서 URL 생성, 중국어·몽골어는 `status: "planned"`)
 - `src/content/` — 시안 공용 텍스트/실적 데이터(`results.source.json` 등)
 - `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`, `v6`, `v7`)
 - `src/app/api/contact/route.ts` — Resend 기반 공용 문의 API
@@ -117,8 +120,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-12 — 클라이언트 추가 자료(회사 소개서·IP금융 자금 종류)를 V7 메인·산하 페이지에 탑재, 빌드·브라우저 검증 완료, **커밋 전**)
-- 미팅 후 클라이언트가 준 자료를 **V7**에 반영(사용자 지정). 메인 `/v7`에 "일하는 방식"(#process) 섹션 추가, `/v7/ip`·`/v7/biz`를 스텁에서 실제 상세 페이지(KR/EN)로 교체. `/v7/dream`은 받은 자료에 내용이 없어 스텁 유지.
+### 현재 상태 (2026-12-14 — 그룹 메인 `/v7` 히어로 아래 섹션 시각화 + 꿈키세 독립 사이트 `/v7/dream` 제작, 둘 다 빌드·브라우저 검증 완료, **커밋 전**)
+- 그룹 메인 `/v7`: "스크롤할수록 글자만 나열돼 한눈에 안 들어온다"는 피드백에 따라 세 섹션을 사진·도식 위주로 교체 — 세 법인(풀하이트 사진 패널, 법인색 그라데이션, 올리면 넓어지며 주요 업무 칩), 일하는 방식(진해지는 색 램프의 아이콘 원 6개 흐름도, 전문가·협력 기관은 "제목+설명 / 목록" 구조), WHY MIREYUN(법인색 큰 타일 3개 + 인증 마크 지정 기관 4칸). 꿈키세 세부 디자인은 사용자가 제미나이로 손볼 예정.
+- 클라이언트 요청(사업별 독립 디자인·아이덴티티, 별도 메뉴·콘텐츠, KR/EN 필수 + 중·몽 확장 구조, PC·모바일, 회사 소개·실적·뉴스 지속 업데이트)에 맞춰 꿈키세를 **스텁 → 독립 4페이지 사이트**로 교체. 내용은 기존 사이트 dreamtogether.kr 전체(인사말·연혁·조직·오시는 길·사업 안내·공지·보도·사진자료)를 옮겨 재구성.
+- 아이덴티티: 크림(`#FBF7F3`) 바탕 · 와인(`#862642`)/플럼(`#2D0F19`)/로즈(`#E8A0B2`) · 아치(문)와 원(꿈의 원) 모티프 · Pretendard + Instrument Serif 이탤릭(영문·연도). 그룹 V7의 0px 직각·순백과 의도적으로 구분.
+- 이전 상태(2026-12-12): 클라이언트 추가 자료를 V7 메인(#process)·`/v7/ip`·`/v7/biz`에 탑재 — 커밋 `68fed76`로 반영됨.
 - 원본 자료: 바탕화면 `미래연 Group 회사 소개서.pptx`(호서대 산학협력단 제안용 소개서), `IP금융컨설팅의 자금 종류  202608.pptx`. 바탕화면의 `통합 사업계획서 확장본.pptx`는 이번에 전달받지 않아 미반영.
 - 아벵 V6(`Architectural Gateway`)를 유지하면서 **중복 제거 · 장식 덜기 · 섹션 다이어트 · 카피 톤 정리**를 적용해 더 심플하게 정제.
 - **현재 V6 구성 (5개 섹션 + 문의 흡수 푸터)**: `Hero(100dvh · 슬로건 + 한 줄 소개 + 단일 CTA)` → `Businesses(Edge-to-Edge 3분할 파노라마 · 3사업이 노출되는 유일한 메인 영역)` → `Philosophy(스크롤 반응형 2줄 문장 + 미션·비전 2열 · 페이지 유일한 웜스톤 밴드)` → `Values(제목+한 줄 1×4 + 대외 지정 스트립)` → `News(3행 리스트)` → `Footer #contact(그룹 일반 문의 + 한 줄 패밀리 사이트)`.
@@ -142,7 +148,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - [x] V5·V6 `Hero.tsx` 배경 영상 404 수정 — `/v5/hero-bg.webm`(`video/webm`)으로 교체 + 영상 표시 누락 보완 (2026-12-12, **커밋·push 전**)
 - [ ] `public/v5/hero-bg.webm`이 **4096×2160(4K)·21.6초·19.6MB** → 1920×1080 재인코딩(3~6MB 목표) 및 iOS 구버전용 MP4(H.264) 폴백 검토
 - [ ] 허브(`/`) 카드 문구의 "AI 장식·파스텔 카드를 걷어낸" 등 내부 작업 용어를 클라이언트용 문구로 정리 (`src/lib/drafts.ts` v7 summary)
-- [ ] 이후: 확정된 그룹 메인 시안에서 이어지는 개별 사업 홈페이지(`/v7/ip|biz|dream` 또는 `/v6/ip|biz|dream`) 인터랙션 강화 제작
+- [x] (사)꿈을 키우는 세상 독립 사이트 `/v7/dream`(KR/EN 4페이지) 제작 (2026-12-14, **커밋·push 전**)
+- [ ] 꿈키세: 클라이언트 확인 필요 — ① 최신 활동 사진(기존 사이트 사진은 820px 이하·2013~2017년·학생 얼굴 포함이라 미사용) ② 임원·자문위원 최신 명단 ③ 2018년 이후 활동·연혁(기존 사이트는 2017년에서 멈춤) ④ 기부금 명세서 PDF 원문 ⑤ 영문 법인명(현재 "Growing Dreams Association" 가칭) ⑥ 인스타그램·카카오 채널 주소
+- [ ] 같은 독립 사이트 구조(전용 route group + `i18n.ts` + `content/*.ts`)를 `/v7/ip`·`/v7/biz`에도 적용할지 결정 (현재 두 곳은 그룹 V7 스타일의 단일 상세 페이지)
+- [ ] 이후: 확정된 그룹 메인 시안에서 이어지는 개별 사업 홈페이지(`/v7/ip|biz` 또는 `/v6/ip|biz|dream`) 인터랙션 강화 제작
 - [ ] GitHub Actions 배포 완료 후 온라인 주소 최종 확인 및 초린님 회신
 - [ ] 배포 최적화: `public/v5/hero-bg.webm`(19.6MB) 추가 경량화(3~6MB 권장) 및 원본 SVG 로고 클라이언트 수령·교체
 - [ ] 초린님과 실무 합의 후 3개 독립 사업 홈페이지(특허: BLT·리앤목 / 솔투: 미쓰이·yet2 / 꿈키세: Virgin Unite·아산나눔재단) 분업 제작 및 서브도메인(`ip.` / `biz.` / `dream.`) 연결 구조 확정
@@ -152,6 +161,44 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-14 (Claude Code — V7 그룹 메인 히어로 아래 섹션 "한눈에 파악" 시각화)
+- **요청**: 히어로는 좋지만 스크롤할수록 글자만 나열돼 눈에 안 들어옴 → 보자마자 한눈에 파악되게. (꿈키세 세부 디자인은 사용자가 제미나이로 직접 손봄)
+- **진단**: 히어로 아래 5개 섹션이 모두 흰 바탕의 "제목+설명+목록". 사진은 법인 섹션에만 있고 그마저 작고 아래 글이 더 길었음.
+- **변경**:
+  - `sections/Businesses.tsx`: 3열 카드(작은 사진+긴 글) → **풀하이트 사진 패널 3개**(1440 기준 높이 `clamp(540px,72vh,700px)`). 사진 위에 선순환 단계·법인격·이름·역할 한 줄만 노출, 패널 아래쪽은 법인 고유색 그라데이션. 마우스 환경 데스크톱에서는 올리거나 키보드 포커스 시 해당 패널이 넓어지며(`flex-grow 1→1.7`) 주요 업무 칩이 펼쳐짐. 터치·모바일은 항상 펼친 상태. 설명 문단(`entityHighlights.body`)은 메인에서 숨김(데이터는 유지). 이름 링크가 패널 전체를 덮는 stretched link, 업무 칩은 `z-10`으로 위에 둠.
+  - `sections/Process.tsx`: 글 6칸 → **아이콘 원 6개를 선으로 잇는 흐름도**(데스크톱 가로, 모바일 세로 타임라인, 스크롤 스크럽으로 선이 그어짐). 원 테두리·아이콘 색 = 담당 법인, 두 법인이 함께 맡는 단계는 바깥 링을 하나 더 그림. 담당 법인은 색 칩 + 상단 범례. 전문가 네트워크는 다크 패널의 사람 아이콘 칩, 협력 네트워크는 지역·기관 칩(`items`를 " · "로 분리).
+  - `sections/Values.tsx`: 3단계 아이콘을 64px 원 배경으로 키우고 키워드 22px, 지정 기관에 인증 마크 아이콘 추가.
+  - `content/group.ts`: `processContent.legendLabel` 추가. `src/app/(v7)/v7.css`: `.v7-ent`/`.v7-ent-reveal`(패널 확장·펼침, `(hover:hover)`에서만 접힘), `.v7-flow-node`, reduced-motion 처리.
+- **검증**: `tsc` 통과, 수정 파일 `eslint` 0건, `npm run build` 통과. `:3101` 1440×900(KR/EN)·375×812에서 가로 넘침·콘솔 오류 없음, 호버 확장·칩 펼침·흐름도 선 그리기 확인.
+- **2차 피드백 반영(같은 날)**:
+  1. 전문가 네트워크 다크 패널이 어색함(폭 제각각 칩·빈 공간) → 다크 패널 제거. "전문가 네트워크"와 "정부·금융기관 협력 네트워크"를 **왼쪽 제목+한 줄 설명 / 오른쪽 목록** 두 줄 구조로 통일(전문가는 아이콘 2열 목록).
+  2. 6단계 원 색이 비슷해 구분 안 됨 → 1→6단계로 갈수록 진해지는 **민트→딥블루 램프**(`FLOW_RAMP`)로 원을 채우고 진행선도 같은 그라데이션. 담당 법인은 원 색이 아니라 각 단계의 색 칩으로만 표시(범례·`legendLabel` 삭제).
+  3. 협력 기관 3칸이 무엇인지 모르겠다 → 각 기관에 아이콘과 역할 한 줄(`network[].role`: 연구소기업 설립·특구 지원 사업 연계 / 기술평가·기술보증 연계 / IP 금융·시설자금 연계)과 블록 설명(`networkDesc`), 전문가 블록 설명(`expertsDesc`) 추가.
+  4. WHY MIREYUN 전면 재디자인 → 세 강점을 **법인 고유색으로 칠한 큰 타일**(흰 원 아이콘·배경 워터마크 아이콘·타일 사이 원형 화살표), 지정 기관은 **채운 인증 마크 + 20px 기관명**의 4칸 타일과 큰 소제목·설명(`credentialsDesc`).
+  - 주의: 타일 사이 화살표가 다음 타일에 가려지지 않도록 GSAP 등장 애니메이션에 `clearProps` 적용. 빌드 출력을 `| head`로 자르면 빌드가 중간에 끊겨 `.next/prerender-manifest.json`이 없어져 서버가 500을 냄 → 로그 파일로 받을 것.
+- **다음 에이전트 참고사항**: **커밋·push 안 함**. 철학(다크 매니페스토)·소식·푸터는 그대로 둠. 노드의 GSAP 등장 애니메이션은 `clearProps`로 transform을 지워 호버 효과와 충돌하지 않게 함.
+
+### 2026-12-14 (Claude Code — (사)꿈을 키우는 세상 독립 사이트 `/v7/dream` 신규 제작)
+- **요청**: 클라이언트 요청 사항(사업별 독립 디자인·아이덴티티, 그룹에서 새 탭으로 열림, 별도 메뉴·콘텐츠, KR/EN 필수·중국어·몽골어 확장 구조, PC·모바일, 회사 소개·실적·뉴스 지속 업데이트)을 반영해 꿈키세 세부 페이지 디자인. 내용은 dreamtogether.kr 전체 소스 기반.
+- **원본 수집**: dreamtogether.kr은 그누보드, **HTTPS 미지원(HTTP만)**. 인사말·연혁·조직도·사업 안내 본문이 전부 이미지라 직접 보고 텍스트로 옮김. 공지 26건(2014~2025 기부금 명세서 12개 연도 포함)·보도 2건·사진자료 39건 확인. 자유게시판(광고 스팸)·날짜 불명 공연 사진·정치 행사 게시물은 제외.
+- **구조** (그룹 V7과 루트 레이아웃 분리 → 진짜 독립 사이트):
+  - `src/app/(dream)/layout.tsx`·`dream.css` — 전용 루트 레이아웃(사이트 제목·메타·폰트), `dr-` 접두어 CSS, `@source`는 `drafts/v7/dream`만. Instrument Serif(로컬 28KB)만 추가. Noto Serif KR은 5.8MB라 미사용.
+  - 라우트 8개: `src/app/(dream)/v7/dream/{,about,programs,news}/page.tsx` + `v7/en/dream/…`. EN 하위 페이지는 `title.absolute`로 영문 제목.
+  - `src/drafts/v7/dream/i18n.ts` — `locales`(ko·en `live`, zh·mn `planned`), `dreamHref()`(경로 규칙 단일화, 서브도메인 이전 시 이 함수만 수정), `groupHref()`, UI 문구.
+  - `content/org.ts`(법인 정보·메뉴·인사말·연혁 2011~2016·조직·오시는 길), `content/programs.ts`(4대 대상·대표 프로그램 4·지역 활동 6), `content/news.ts`(소식 14건 + 기부금 공개 연도, **배열 맨 위에 추가하면 홈·소식 페이지 자동 반영**), `content/home.ts`(페이지 문구).
+  - 컴포넌트: `DreamShell`(헤더·푸터·공통 GSAP 모션·진행 바), `Header`(스크롤 방향 숨김, 드롭다운 하위 메뉴, 언어 선택 드롭다운, 모바일 원형 확장 메뉴), `Footer`, `PageHero`(하위 페이지 머리 + 스크롤스파이 플로팅 목차), `DreamCircle`(기존 사이트 원형 도식 → 4분할 인터랙티브 원, 자동 순환), `ui.tsx`.
+  - 페이지: `pages/{HomePage,AboutPage,ProgramsPage,NewsPage}.tsx`.
+- **인터랙션**: 히어로 줄 마스크 등장·아치 사진 커튼 리빌·마우스 따라오는 로즈 빛·회전 배지, 프로그램 이름 마퀴, 스크롤에 따라 어절이 밝아지는 소개 문장, 꿈의 원, 겹쳐 쌓이는 대표 프로그램 카드(sticky), 데스크톱 가로 고정 스크롤 연혁, 연혁 세로선 스크럽, 소식 필터·아코디언·`#id` 딥링크, 아치형 기부금 공개 타일.
+- **그룹 쪽 수정**: `src/drafts/v7/content/businesses.ts` 꿈키세 `entityHighlights` — 설명 문구를 실제 사업(연극·음악 문화예술교육·진로체험)에 맞추고 주요 업무 3개에 앵커(`targets`·`signature`·`join`) 연결. 삭제: `src/app/(v7)/v7/dream/page.tsx`, `src/app/(v7)/v7/en/dream/page.tsx`, `src/drafts/v7/components/BusinessPortalStub.tsx`(더 이상 참조 없음).
+- **콘텐츠 판단**: 연락처는 그룹 공용 `contact`(마스킹 규칙 적용, 기존 꿈키세 사이트의 02-558-9027·대치동 한림빌딩 3층과 동일) 사용. 개인정보 관리책임자 이메일, 임원·자문위원 실명, 대표 사진, 활동 사진(저해상도·학생 얼굴), 대표 이력 중 개별 기획사 상호는 싣지 않음. 프로그램명 "송옥숙의 '딴 학교'"는 "'딴' 학교 연극교실"로 표기. 수치 강조 없음.
+- **검증**: `tsc` 통과(`.next/types` 잔여 오류만, 빌드 후 해소), 새 파일 `eslint` 0건, `npm run build` 40/40. 프로덕션 서버(`:3101`) 1440×900·375×812에서 KR/EN 8페이지 모두 가로 넘침 0·콘솔 오류 0, 꿈의 원·연혁 가로 스크롤·필터·딥링크·모바일 메뉴·언어 드롭다운 동작 확인. Pages 빌드(`MSYS_NO_PATHCONV=1 node scripts/build-pages.mjs --base /sol2mireyun_design …`)에서 연락처 마스킹·noindex·basePath 확인 후 일반 빌드로 되돌림.
+- **다음 에이전트 참고사항**:
+  - **커밋·push 안 함**(push 시 GitHub Pages 자동 배포).
+  - Git Bash에서 `build-pages.mjs --base /…`를 그대로 쓰면 경로가 Windows 경로로 바뀌어 실패함 → `MSYS_NO_PATHCONV=1` 필요.
+  - 높이가 바뀌는 UI(필터·탭) 아래에 ScrollTrigger가 있으면 `ScrollTrigger.refresh()` 필요(NewsPage에 적용). 꿈의 원 패널은 네 패널을 한 칸에 겹쳐 높이를 고정해 아래 고정 스크롤(연혁)이 흔들리지 않게 함.
+  - `.dr-kicker` 등 커스텀 클래스는 레이어 밖 CSS라 유틸리티보다 우선 → 색을 바꿀 땐 `text-rose!`처럼 뒤에 `!`.
+  - 중국어·몽골어 추가: `i18n.ts`의 `Locale`에 코드 추가 → TS 오류가 나는 모든 `Record<Locale,…>` 번역 채우기 → `src/app/(dream)/v7/<code>/dream/**` 라우트 4개 복제.
 
 ### 2026-12-12 (Claude Code — V7 메인: 철학 섹션 선순환 다이어그램 제거 · 세 법인 섹션 고도화)
 - **배경**: 사용자 피드백 — Philosophy 안의 "GROUP ECOSYSTEM"(SVG 3법인 궤도 + 법인 스포트라이트 카드)이 히어로 아래 세 법인 섹션(Businesses)과 중복됨 → 과감히 빼고 Businesses를 고도화.
