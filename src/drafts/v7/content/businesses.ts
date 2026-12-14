@@ -298,12 +298,21 @@ export const entityHighlights: Record<BusinessSlug, EntityHighlight> = {
       en: "Sharing knowledge and warmth with the next generation.",
     },
     body: {
-      ko: "청소년·청년 창의 교육과 진로 멘토링, 지역사회 나눔을 통해 그룹이 만든 가치가 더 넓은 사회로 돌아가도록 함께 걷습니다.",
-      en: "Through youth creative education, career mentoring, and community care, we return the value our group creates to society.",
+      ko: "연극 · 음악 문화예술교육과 진로체험, 지역사회 나눔을 통해 그룹이 만든 가치가 더 넓은 사회로 돌아가도록 함께 걷습니다.",
+      en: "Through theatre and music education, career experience and community care, we return the value our group creates to society.",
     },
+    // 2026-12-14: 꿈키세 독립 사이트(/v7/dream) 신설 — 홈의 섹션 앵커로 연결
     services: {
-      ko: [{ label: "청소년 · 청년 창의 교육" }, { label: "진로 멘토링" }, { label: "지역사회 나눔" }],
-      en: [{ label: "Youth creative education" }, { label: "Career mentoring" }, { label: "Community care" }],
+      ko: [
+        { label: "청소년 · 취약계층 · 학부모 프로그램", anchor: "targets" },
+        { label: "연극교실 · 창작 뮤지컬", anchor: "signature" },
+        { label: "후원 · 참여 · 기업 협력", anchor: "join" },
+      ],
+      en: [
+        { label: "Programmes for youth, communities & parents", anchor: "targets" },
+        { label: "Drama class & original musical", anchor: "signature" },
+        { label: "Give, take part or partner", anchor: "join" },
+      ],
     },
   },
 };

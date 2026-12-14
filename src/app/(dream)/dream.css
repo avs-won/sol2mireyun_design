@@ -1,0 +1,364 @@
+@import "tailwindcss" source(none);
+/* (사)꿈을 키우는 세상 독립 사이트 전용 격리 — 그룹 V7과 스타일 · 폰트 · 모션 완전 분리 */
+@source "./";
+@source "../../drafts/v7/dream";
+
+/* =========================================================
+   GROWING DREAMS — 사단법인 꿈을 키우는 세상
+   콘셉트: Curtain, Paper & Sprout (무대의 막 · 종이 · 새싹)
+   - 문화예술 공익 사단법인 고유의 에디토리얼 프로그램북(Playbill) 정체성
+   - 캔버스: 따뜻한 종이(#FAF8F4) · 순백(#FFFFFF) · 린넨(#F2EDE6) · 극장 암전(#171214)
+   - 브랜드 컬러: 무대 벨벳 버건디(#862642) + 기존 dreamtogether.kr 새싹 유산을 잇는 절제된 세이지(#496649)
+   - 타이포그래피: Pretendard(UI·본문) + Noto Serif KR / EB Garamond 정자체(에디토리얼 제목·인용)
+   ========================================================= */
+
+@theme {
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
+  --font-editorial:
+    var(--font-dream-garamond), var(--font-dream-serif-kr), "Noto Serif KR", Georgia, "Batang", serif;
+
+  --color-paper: #faf8f4;
+  --color-surface: #ffffff;
+  --color-linen: #f2ede6;
+  --color-linen-deep: #e8e0d6;
+
+  --color-stage: #171214;
+  --color-stage-soft: #221b1e;
+
+  --color-burgundy: #862642;
+  --color-burgundy-deep: #62192f;
+  --color-burgundy-tint: #f6ecef;
+  --color-rose: #d991a3;
+
+  --color-sprout: #496649;
+  --color-sprout-tint: #edf2ec;
+
+  --color-ink: #1c191a;
+  --color-ink-soft: #4e4749;
+  --color-ink-mute: #736b6e;
+  --color-line: #e4ddd4;
+  --color-line-strong: #ccc2b6;
+
+  --ease-curtain: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --gutter: clamp(20px, 4.4vw, 68px);
+  --header-h: 72px;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 56px);
+    background: #faf8f4;
+  }
+
+  body {
+    background: #faf8f4;
+    color: #1c191a;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.72;
+    letter-spacing: -0.018em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #862642;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #862642;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a,
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+}
+
+/* ---------- 레이아웃 ---------- */
+.dr-container {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.dr-skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 300;
+  padding: 10px 18px;
+  border-radius: 2px;
+  background: #862642;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: top 200ms ease;
+}
+.dr-skip:focus {
+  top: 16px;
+}
+
+/* ---------- 스크롤 진행 바 ---------- */
+.dr-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 220;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  background: #862642;
+  pointer-events: none;
+}
+
+/* ---------- 타이포그래피 ---------- */
+.dr-serif {
+  font-family: var(--font-editorial);
+  font-style: normal;
+}
+
+.dr-hero-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(34px, 5vw, 66px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.032em;
+}
+
+.dr-page-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.26;
+  letter-spacing: -0.03em;
+}
+
+.dr-section-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(25px, 2.8vw, 38px);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.028em;
+}
+
+.dr-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.dr-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.dr-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+/* ---------- 버튼 · 에디토리얼 링크 ---------- */
+.dr-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding-inline: 24px;
+  border-radius: 2px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 320ms var(--ease-soft),
+    border-color 320ms var(--ease-soft),
+    background-color 320ms var(--ease-soft);
+}
+
+.dr-btn-primary {
+  background: #862642;
+  color: #ffffff;
+  border: 1px solid #862642;
+}
+.dr-btn-primary:hover,
+.dr-btn-primary:focus-visible {
+  background: #62192f;
+  border-color: #62192f;
+}
+
+.dr-btn-outline {
+  background: transparent;
+  color: #1c191a;
+  border: 1px solid #ccc2b6;
+}
+.dr-btn-outline:hover,
+.dr-btn-outline:focus-visible {
+  border-color: #862642;
+  color: #862642;
+}
+
+.dr-btn-on-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(6px);
+}
+.dr-btn-on-dark:hover,
+.dr-btn-on-dark:focus-visible {
+  background: #ffffff;
+  color: #171214;
+  border-color: #ffffff;
+}
+
+.dr-btn-paper {
+  background: #ffffff;
+  color: #171214;
+  border: 1px solid #ffffff;
+}
+.dr-btn-paper:hover,
+.dr-btn-paper:focus-visible {
+  background: #f2ede6;
+  border-color: #f2ede6;
+}
+
+.dr-arrow {
+  display: inline-block;
+  transition: transform 320ms var(--ease-soft);
+}
+.dr-btn:hover .dr-arrow,
+.dr-text-link:hover .dr-arrow,
+.group:hover .dr-arrow {
+  transform: translateX(4px);
+}
+
+.dr-text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding-bottom: 3px;
+}
+.dr-text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 380ms var(--ease-curtain);
+}
+.dr-text-link:hover::after,
+.dr-text-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- 헤더 ---------- */
+.dr-header {
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+
+/* ---------- 사진 프레임 & 호버 ---------- */
+.dr-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #e8e0d6;
+}
+.dr-photo-zoom {
+  transition: transform 900ms var(--ease-curtain);
+}
+.group:hover .dr-photo-zoom {
+  transform: scale(1.035);
+}
+
+/* ---------- 탭 전환 및 자동 순환 프로그레스 바 ---------- */
+.dr-fade-in {
+  animation: dr-fade-in 480ms var(--ease-soft) both;
+}
+@keyframes dr-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dr-timer-bar {
+  transform-origin: left center;
+  animation: dr-timer-grow 5.6s linear forwards;
+}
+@keyframes dr-timer-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- 가로 스크롤 보조 ---------- */
+.dr-hscroll {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.dr-hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-fade-in,
+  .dr-timer-bar {
+    animation: none !important;
+  }
+  .dr-btn,
+  .dr-arrow,
+  .dr-text-link::after,
+  .dr-header,
+  .dr-photo-zoom {
+    transition: none !important;
+  }
+}
