@@ -176,7 +176,7 @@ export default function Businesses({ locale }: Props) {
                           <li key={svc.label}>
                             {svc.anchor ? (
                               <a
-                                href={`${pageHref}#${svc.anchor}`}
+                                href={`${pageHref}${svc.path ?? ""}#${svc.anchor}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 border border-white/35 bg-black/15 px-3 py-1.5 text-[13.5px] font-semibold backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-ink"

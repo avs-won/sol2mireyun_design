@@ -231,13 +231,14 @@ export function getBusiness(slug: BusinessSlug): BusinessItem {
  * 메인 "세 법인" 섹션 고도화용 (2026-12-12)
  * - 기존 Philosophy 섹션의 선순환 다이어그램(GROUP ECOSYSTEM)이 이 섹션과 중복되어 제거하면서,
  *   그 문구(기술을 권리로 → 권리를 자금과 사업으로 → 성장을 다시 사회로)를 이쪽으로 옮김
- * - services: 산하 상세 페이지(/v7/ip · /v7/biz)의 섹션 앵커로 바로 가는 주요 업무 링크
+ * - services: 산하 사이트의 섹션 앵커로 바로 가는 주요 업무 링크 (2026-12-15: /v7/ip는 독립 사이트 → /v7/ip/practice#…)
  */
 export type EntityHighlight = {
   cycleTitle: Record<Locale, string>;
   headline: Record<Locale, string>;
   body: Record<Locale, string>;
-  services: Record<Locale, Array<{ label: string; anchor?: string }>>;
+  /** path: 독립 사이트의 하위 페이지 (예: "/practice") — 없으면 사이트 홈의 앵커 */
+  services: Record<Locale, Array<{ label: string; anchor?: string; path?: string }>>;
 };
 
 export const entityHighlights: Record<BusinessSlug, EntityHighlight> = {
@@ -253,16 +254,16 @@ export const entityHighlights: Record<BusinessSlug, EntityHighlight> = {
     },
     services: {
       ko: [
-        { label: "선행기술조사", anchor: "research" },
-        { label: "출원 · 명세서", anchor: "filing" },
-        { label: "기술 등급별 특허 관리", anchor: "grades" },
-        { label: "대학 · 연구기관 전담 서비스", anchor: "university" },
+        { label: "선행기술조사", anchor: "research", path: "/practice" },
+        { label: "출원 · 명세서", anchor: "filing", path: "/practice" },
+        { label: "기술 등급별 특허 관리", anchor: "grades", path: "/practice" },
+        { label: "대학 · 연구기관 전담 서비스", anchor: "university", path: "/practice" },
       ],
       en: [
-        { label: "Prior art search", anchor: "research" },
-        { label: "Filing & specification", anchor: "filing" },
-        { label: "Grade-based portfolio management", anchor: "grades" },
-        { label: "Universities & institutes", anchor: "university" },
+        { label: "Prior art search", anchor: "research", path: "/practice" },
+        { label: "Filing & specification", anchor: "filing", path: "/practice" },
+        { label: "Grade-based portfolio management", anchor: "grades", path: "/practice" },
+        { label: "Universities & institutes", anchor: "university", path: "/practice" },
       ],
     },
   },
