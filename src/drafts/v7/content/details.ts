@@ -1,7 +1,7 @@
 import type { Locale } from "./businesses";
 
 /**
- * 산하 법인 상세 페이지 콘텐츠 (v7 — /v7/ip · /v7/biz)
+ * 산하 법인 상세 페이지 콘텐츠 (v7 — /v7/biz 상세 페이지, ip 블록은 독립 사이트 drafts/v7/ip/content/practice.ts가 재사용)
  *
  * 출처: 클라이언트 제공 자료 (2026-12 미팅 후 수령)
  * - 「미래연 Group 회사 소개서.pptx」 — 업무·서비스, 선행기술조사, 기술등급별 관리, 심사 트렌드,

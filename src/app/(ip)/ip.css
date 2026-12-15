@@ -1,0 +1,468 @@
+@import "tailwindcss" source(none);
+/* 국제특허법률사무소 미래연 독립 사이트 전용 격리 — 그룹 V7 · 꿈키세와 스타일 · 폰트 · 모션이 섞이지 않는다 */
+@source "./";
+@source "../../drafts/v7/ip";
+
+/* =========================================================
+   MIREYUN PATENT & LAW — "Bright Idea Lab"
+   - 그룹 메인(/v7: 꽉 찬 헤더 · 사진 히어로 · 직각 1px 타일 · 하단 원형 화살표 바)과 겹치지 않게
+     떠 있는 알약형 메뉴 · 둥근 딥그린 무대 · 아이디어 빛(커서를 따라오는 민트 광원) · 둥근 카드 · 가로로 넘기는 업무 카드
+     · 오른쪽 빠른 메뉴 · 큰 워드마크 푸터 (참고: 특허법인 BLT의 둥근 형태 · 떠 있는 빠른 메뉴, Awwwards 로펌 수상작의 대형 워드마크)
+   - 기존 연두 → 딥그린(#12543F)으로 발전 (요구사항 3-2), 다크 면은 나이트 그린
+   - 순백 · 미스트 면 + 1px 선 + 넉넉한 여백. 모눈 · 도면 번호 · FIG 캡션 같은 '특허 도면' 장식은 쓰지 않는다
+     (v2 시안과 겹치고 정신없다는 피드백, 2026-12-15)
+   - 서체: Pretendard 단일 (고정폭 · 세리프 서체 금지 — 숫자는 tabular-nums)
+   - 대비: ink-mute #5d6e67 / white 5.4:1, mint #7fd6b3 / night 9.6:1 (WCAG AA)
+   ========================================================= */
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --color-paper: #ffffff;
+  --color-mist: #f3f6f4;
+  --color-mist-deep: #e4ece8;
+  --color-forest: #12543f;
+  --color-forest-deep: #0b3a2b;
+  --color-night: #071c15;
+  --color-night-soft: #0e2a20;
+  --color-mint: #7fd6b3;
+  --color-mint-soft: #d9f1e7;
+  --color-brass: #b8945a;
+
+  --color-ink: #0f1f19;
+  --color-ink-soft: #3f5149;
+  --color-ink-mute: #5d6e67;
+  --color-line: #dde6e1;
+  --color-line-strong: #bccbc4;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+:root {
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --header-h: 92px;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 64px);
+    background: #ffffff;
+  }
+
+  body {
+    background: #ffffff;
+    color: #0f1f19;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #12543f;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #12543f;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* 시안 전환 바(공용)도 이 사이트에서는 Pretendard로 */
+.dsw-item {
+  font-family: var(--font-sans);
+}
+
+/* ---------- 레이아웃 ---------- */
+.ip-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.ip-skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 300;
+  padding: 10px 18px;
+  background: #12543f;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: top 200ms ease;
+}
+.ip-skip:focus {
+  top: 16px;
+}
+
+/* ---------- 타이포그래피 ---------- */
+.ip-display {
+  font-size: clamp(40px, 5.3vw, 84px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+.ip-h1 {
+  font-size: clamp(34px, 4.6vw, 66px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.05em;
+}
+.ip-h2 {
+  font-size: clamp(28px, 3.3vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+/* 섹션 머리 표식 — 점이 든 알약 배지 */
+.ip-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 11px;
+  border-radius: 999px;
+  background: #d9f1e7;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #12543f;
+}
+.ip-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgba(18, 84, 63, 0.15);
+}
+.ip-kicker-dark {
+  background: rgba(127, 214, 179, 0.12);
+  color: #7fd6b3;
+}
+.ip-kicker-dark::before {
+  box-shadow: 0 0 0 3px rgba(127, 214, 179, 0.2);
+}
+
+.ip-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+/* ---------- 버튼 · 링크 ---------- */
+.ip-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 360ms var(--ease-soft), border-color 360ms var(--ease-soft);
+}
+.ip-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-out-expo);
+}
+.ip-btn:hover::after,
+.ip-btn:focus-visible::after {
+  transform: scaleX(1);
+}
+.ip-btn-forest {
+  background: #12543f;
+  color: #ffffff;
+}
+.ip-btn-forest::after {
+  background: #071c15;
+}
+.ip-btn-ghost {
+  border: 1px solid #bccbc4;
+  color: #0f1f19;
+}
+.ip-btn-ghost::after {
+  background: #e4ece8;
+}
+.ip-btn-light {
+  background: #ffffff;
+  color: #0f1f19;
+}
+.ip-btn-light::after {
+  background: #7fd6b3;
+}
+.ip-btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+.ip-btn-outline-light::after {
+  background: rgba(127, 214, 179, 0.18);
+}
+.ip-arrow {
+  display: inline-block;
+  transition: transform 360ms var(--ease-soft);
+}
+.ip-btn:hover .ip-arrow,
+a:hover > .ip-arrow,
+.group:hover .ip-arrow {
+  transform: translateX(4px);
+}
+
+.ip-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-weight: 700;
+}
+.ip-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0.2);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-soft);
+}
+.ip-link:hover::after,
+.ip-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- 스크롤 진행 바 ---------- */
+.ip-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, #7fd6b3, #12543f);
+  pointer-events: none;
+}
+
+/* ---------- 헤더 ---------- */
+.ip-header {
+  transition: transform 460ms var(--ease-soft), background-color 300ms ease, box-shadow 300ms ease;
+}
+.ip-header[data-hidden="true"] {
+  transform: translateY(calc(-100% - 24px));
+}
+
+/* 하위 페이지 목차 바: 헤더가 보이면 그 아래, 숨으면 맨 위 */
+.ip-subnav {
+  top: var(--header-h);
+  transition: top 460ms var(--ease-soft);
+}
+html[data-ip-header="hidden"] .ip-subnav {
+  top: 0;
+}
+.ip-tab {
+  border-radius: 999px;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.ip-tab:hover {
+  background: #e4ece8;
+}
+.ip-tab[aria-current="true"] {
+  background: #12543f;
+  color: #ffffff;
+}
+
+/* ---------- 사진 자리 표시 (실제 사진 수령 전) ----------
+   빗금 + 점선 테두리로 '여기에 사진이 들어간다'를 분명히 보여 준다.
+   찾기: data-photo-slot 속성 / 목록은 AGENTS.md "사진 자리" 표 */
+.ip-photo-slot {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #f3f6f4;
+  background-image: repeating-linear-gradient(-45deg, rgba(18, 84, 63, 0.07) 0 1px, transparent 1px 12px);
+  outline: 1.5px dashed #9fb5ab;
+  outline-offset: -1.5px;
+}
+.ip-photo-slot-dark {
+  background-color: rgba(255, 255, 255, 0.04);
+  background-image: repeating-linear-gradient(-45deg, rgba(127, 214, 179, 0.1) 0 1px, transparent 1px 12px);
+  outline-color: rgba(127, 214, 179, 0.45);
+}
+
+/* ---------- 히어로 무대 · 아이디어 빛 ---------- */
+.ip-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #12543f 0%, #0b3a2b 48%, #071c15 100%);
+}
+/* 커서를 따라다니는 민트 광원 (--mx, --my는 JS가 넣음) */
+.ip-orb {
+  position: absolute;
+  left: var(--mx, 50%);
+  top: var(--my, 42%);
+  z-index: -1;
+  width: min(760px, 90vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(127, 214, 179, 0.42) 0%, rgba(127, 214, 179, 0.12) 38%, transparent 68%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+/* 천천히 숨 쉬는 동심원 (아이디어가 퍼져 나가는 느낌) */
+.ip-ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: -1;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 214, 179, 0.16);
+  animation: ip-breathe 7s ease-in-out infinite;
+}
+@keyframes ip-breathe {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 0.9;
+  }
+  50% {
+    scale: 1.04;
+    opacity: 0.45;
+  }
+}
+/* 바뀌는 단어 (권리 → 자산 → 사업) */
+.ip-swap {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+}
+.ip-swap > span {
+  grid-area: 1 / 1;
+}
+
+/* 큰 워드마크 (푸터) */
+.ip-wordmark {
+  font-size: clamp(72px, 17vw, 300px);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+
+/* ---------- 도면 그리기(아이콘 선) ---------- */
+.ip-draw {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ip-hscroll {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.ip-hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+.ip-fade-in {
+  animation: ip-fade-in 560ms var(--ease-soft) both;
+}
+@keyframes ip-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 특허맵 도식 애니메이션 */
+@keyframes ip-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes ip-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ip-dash {
+  from {
+    stroke-dashoffset: 400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ip-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+svg rect,
+svg circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* 체크 버튼 (사전진단 · 필터) */
+.ip-chip[aria-pressed="true"],
+.ip-chip[aria-checked="true"] {
+  background: #12543f;
+  border-color: #12543f;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ip-ring,
+  .ip-fade-in,
+  svg * {
+    animation: none !important;
+  }
+  .ip-btn::after,
+  .ip-link::after,
+  .ip-header {
+    transition: none !important;
+  }
+}

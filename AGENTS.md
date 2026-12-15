@@ -112,6 +112,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - `src/app/(dream)/`, `src/drafts/v7/dream/` — **(사)꿈을 키우는 세상 독립 사이트** (2026-12-14, V7 산하). 그룹 V7과 **루트 레이아웃·CSS(`dream.css`, `dr-` 접두어)·메뉴가 완전히 분리**된 4페이지 사이트
   - 라우트: `/v7/dream`(홈) · `/v7/dream/{about,programs,news}` + 영문 `/v7/en/dream/**` (기존 `(v7)/v7/dream` 스텁과 `BusinessPortalStub.tsx`는 삭제)
   - 콘텐츠: `content/{org,programs,news,home}.ts` (출처 dreamtogether.kr), 언어·경로: `i18n.ts`(`dreamHref()` 한 곳에서 URL 생성, 중국어·몽골어는 `status: "planned"`)
+- `src/app/(ip)/`, `src/drafts/v7/ip/` — **국제특허법률사무소 미래연 독립 사이트** (2026-12-15, V7 산하). 콘셉트 **"Bright Idea Lab"** — 그룹 메인과 다른 독자 디자인: 떠 있는 알약형 메뉴, 둥근 딥그린 무대(`.ip-stage`) + 커서를 따라오는 민트 광원(`.ip-orb`), 둥근 카드·알약 버튼·점 배지, 가로로 흐르는 업무 카드, 오른쪽 빠른 메뉴, 큰 워드마크 푸터 (딥그린 `#12543f`·민트, **Pretendard 단일 — 고정폭 서체·모눈·도면 번호·FIG 캡션 금지**). 전용 루트 레이아웃·CSS(`ip.css`, `ip-` 접두어)
+  - 라우트: `/v7/ip`(홈) · `/v7/ip/{about,practice,results,contact}` + 영문 `/v7/en/ip/**` (기존 `(v7)/v7/ip` 단일 상세 페이지는 삭제, `/v7/biz`는 아직 `BusinessDetailPage`)
+  - 콘텐츠: `content/{firm,practice,results,home}.ts` — `practice.ts`는 `drafts/v7/content/details.ts`의 ip 블록을 재사용, `results.ts`는 72건 실적(KR/EN·분야 태그), 언어·경로: `i18n.ts`(`ipHref()`, 중국어·일본어 `planned`)
+  - 사진 자리: `components/ui.tsx`의 `PhotoSlot`(빗금 + "사진 필요" 표시, `data-photo-slot`)
 - `src/content/` — 시안 공용 텍스트/실적 데이터(`results.source.json` 등)
 - `src/lib/drafts.ts` — 시안 메타데이터 및 하단 전환 버튼 순서(`v2`, `v3`, `v4`, `v5`, `v6`, `v7`)
 - `src/app/api/contact/route.ts` — Resend 기반 공용 문의 API
@@ -120,7 +124,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 6. 현재 상태 및 다음 할 일 (Next Actions)
 
-### 현재 상태 (2026-12-14 — 그룹 메인 `/v7` 시각화 + 꿈키세 독립 사이트 `/v7/dream` 전면 재디자인 완료, 빌드·브라우저 검증 완료, **커밋 전**)
+### 현재 상태 (2026-12-15 — 국제특허법률사무소 미래연 독립 사이트 `/v7/ip` KR/EN 5페이지 제작, 빌드·브라우저·Pages 점검 완료, **커밋·push 완료**)
+- `/v7/ip` = 홈 · 사무소 소개 · 업무 분야 · 수행 실적 · 특허 상담 (KR/EN 10페이지). 실제 사진 없이 히어로 무대(`HeroStage.tsx` — 가운데 큰 제목, 커서 광원, 숨 쉬는 동심원, 빛 점이 흐르는 아이디어 → 특허권 → 사업화 트랙), 가로 고정 스크롤 업무 카드(`PracticeRail.tsx`), 빠른 메뉴(`QuickDock.tsx`), 픽토그램, 스크럽 문장, 등급 카드(S/A/B/C), 특허맵 렌즈 4종, 출원 5단계 흐름선, 5문항 **특허 사전진단**(결과를 상담 신청서에 첨부), 실적 72건 분류·분야 필터로 구성.
+- 사진이 들어갈 자리는 빗금 박스 + "사진 필요" 표시(`PhotoSlot`): 대표 변리사 프로필(홈·소개), 구성원 4명(소개 #team), 사무소 외관·상담실(소개 #location), 대표 사례 3건(실적 #cases).
+- `통합 사업계획서 확장본.pptx`(그룹 최종 PPT) 반영: 특허 출원 흐름(기술 개요 접수 → 선행조사·특허성 검토 → 변리사 수행 → 포트폴리오·로드맵), 특허 자가진단, 유의 문구("특허 대리 업무는 변리사 수행", "진단은 사전 검토용", "미공개 기술 보안", "자금 선정 보장 안 함"). PPT 대부분(솔투 플랫폼·컨설턴트 교육·B2B·KPI)은 이후 `/v7/biz` 사이트 몫.
+- 그룹 메인 `/v7` 세 법인 패널의 특허 주요 업무 칩은 `/v7/ip/practice#…`로 연결(`businesses.ts` services에 `path` 추가).
+
+### 이전 상태 (2026-12-14 — 그룹 메인 `/v7` 시각화 + 꿈키세 독립 사이트 `/v7/dream` 전면 재디자인 완료, 빌드·브라우저 검증 완료, **커밋 전**)
 - 그룹 메인 `/v7`: "스크롤할수록 글자만 나열돼 한눈에 안 들어온다"는 피드백에 따라 세 섹션을 사진·도식 위주로 교체 — 세 법인(풀하이트 사진 패널, 법인색 그라데이션, 올리면 넓어지며 주요 업무 칩), 일하는 방식(진해지는 색 램프의 아이콘 원 6개 흐름도, 전문가·협력 기관은 "제목+설명 / 목록" 구조), WHY MIREYUN(법인색 큰 타일 3개 + 인증 마크 지정 기관 4칸).
 - **(사)꿈을 키우는 세상 `/v7/dream` = Claude 처음 버전 + 제미나이(Antigravity) 재디자인 혼합본** (2026-12-14 오후): 사용자 판단 "처음 버전이 더 좋다, 제미나이 버전과 적절히 혼합" → 처음 버전의 구조·색(크림·와인·로즈)·아치/꿈의 원·인터랙션(어절 스크럽, 꿈의 원, 겹쳐 쌓이는 카드, 가로 고정 연혁, 소식 필터·딥링크)을 되살리고, 제미나이의 사진 5종·새싹 로고 아이디어·꿈키세 고유 연락처를 가져옴. 제미나이가 지적한 처음 버전의 약점(장식용 큰 이탤릭 숫자, 빈 아치, 한글 이탤릭, 회전 배지 문구 겹침, 비석 같은 기부금 타일, 숲길 사진 재탕)은 고침. **사진 5종은 Google AI 생성 이미지(C2PA 메타데이터)라 자리 표시용 — 정식 오픈 전 실제 활동 사진으로 교체 필수.** 같은 날 후속: 홈 히어로를 기존 사이트처럼 "세 가지 사업(문화예술교육·공연기획·사회공헌) + 공지·사진 자료·후원 바로가기"가 첫 화면에 다 보이는 구성으로 바꾸고, 기존 사이트 사진자료 게시판의 실제 사진 10장을 `public/v7/dream/archive/`에 넣어 홈·소식(#photos) 갤러리로 공개.
 - 이전 상태(2026-12-12): 클라이언트 추가 자료를 V7 메인(#process)·`/v7/ip`·`/v7/biz`에 탑재 — 커밋 `68fed76`로 반영됨.
@@ -149,7 +159,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - [ ] 허브(`/`) 카드 문구의 "AI 장식·파스텔 카드를 걷어낸" 등 내부 작업 용어를 클라이언트용 문구로 정리 (`src/lib/drafts.ts` v7 summary)
 - [x] (사)꿈을 키우는 세상 독립 사이트 `/v7/dream`(KR/EN 4페이지) 제작 → 제미나이 재디자인 → 처음 버전 기반 혼합본 + 히어로 재구성·기존 사진자료 탑재 (2026-12-14, 커밋·push 완료 — 첫 배포는 연락처 점검에 걸려 실패, 수정본 커밋·push 완료)
 - [ ] 꿈키세: 클라이언트 확인 필요 — ① 최신 활동 사진 — 현재 `public/v7/dream/*.jpg` 5장은 **AI 생성 자리 표시 이미지**(대표 프로그램·하위 페이지 머리에 남아 있음), `public/v7/dream/archive/*.jpg` 10장은 기존 사이트 사진자료 원본(2013~2016, 가로 820px 이하) → 게시 동의 확인과 최신 고해상도 사진 교체 필요 ⑦ 후원 계좌번호(제미나이가 넣은 IBK 계좌는 출처 미확인이라 뺌) ② 임원·자문위원 최신 명단 ③ 2018년 이후 활동·연혁(기존 사이트는 2017년에서 멈춤) ④ 기부금 명세서 PDF 원문 ⑤ 영문 법인명(현재 "Growing Dreams Association" 가칭) ⑥ 인스타그램·카카오 채널 주소
-- [ ] 같은 독립 사이트 구조(전용 route group + `i18n.ts` + `content/*.ts`)를 `/v7/ip`·`/v7/biz`에도 적용할지 결정 (현재 두 곳은 그룹 V7 스타일의 단일 상세 페이지)
+- [x] 특허법률사무소 독립 사이트 `/v7/ip` KR/EN 5페이지 제작 (2026-12-15, 독자 디자인 "Bright Idea Lab"으로 재구성, 커밋·push 완료)
+- [ ] 특허: 클라이언트 미팅에서 확인할 것 — ① 소속 변리사·직원 구성(이름·직함·전문 분야, 사진 게시 동의) ② 사무소·법인 설립연도와 연혁 ③ 72건 실적이 어느 법인(특허사무소/솔투/그룹 공동) 것인지 ④ 공개 가능한 대표 사례 3건(고객 동의·사진) ⑤ 영문 법인명(현재 "Mireyun International Patent & Law Firm" 가칭) ⑥ 로고 원본(SVG/AI — 현재 임시 SVG 마크 `IpMark`) ⑦ 대표 변리사·사무소 사진 ⑧ 개인정보 처리방침 원문 ⑨ 카카오톡 채널·WhatsApp·LINE 주소
+- [ ] `/v7/biz`(솔투미래연)도 같은 독립 사이트 구조로 제작 — `통합 사업계획서 확장본.pptx`의 플랫폼·컨설턴트·기업인증·AI 진단 내용 활용
+- [ ] (기존 버그, 미수정) 그룹 V7 `sections/GroupContact.tsx`가 `/api/contact`에 `{name, contact, topic, message}`를 보내지만 API는 `{name, email, phone, message, topics}`를 기대 → 정식 오픈 전 맞출 것 (특허 사이트 `ContactForm.tsx`는 API 계약대로 보냄)
 - [ ] 이후: 확정된 그룹 메인 시안에서 이어지는 개별 사업 홈페이지(`/v7/ip|biz` 또는 `/v6/ip|biz|dream`) 인터랙션 강화 제작
 - [ ] GitHub Actions 배포 완료 후 온라인 주소 최종 확인 및 초린님 회신
 - [ ] 배포 최적화: `public/v5/hero-bg.webm`(19.6MB) 추가 경량화(3~6MB 권장) 및 원본 SVG 로고 클라이언트 수령·교체
@@ -160,6 +173,46 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 7. 작업 인수인계 로그 (Handoff Log)
 
 > 새 작업이 끝날 때마다 맨 위에 최신 항목을 추가하세요.
+
+### 2026-12-15 (Claude Code — 특허 사이트 독자 디자인 "Bright Idea Lab"으로 재구성)
+- **피드백**: 정돈본(흰 바탕·직각 칸·히어로 아래 원형 화살표 바로가기 3칸)이 그룹 메인 `/v7`과 너무 똑같음 → 특허 사이트만의 독창 디자인, 어워즈·다른 사이트에서 영감.
+- **조사**: 그룹 메인 `/v7`(꽉 찬 헤더·사진 히어로·왼쪽 큰 제목·하단 원형 화살표 바·직각 흰 타일)을 피할 목록으로 정리. 참고: 특허법인 BLT(blt.kr — 둥근 원형 요소, 오른쪽에 떠 있는 세로 빠른 메뉴, 친근한 스타트업 파트너 톤), Awwwards 로펌 수상작 Ario Law Firm(어두운 바탕 하단 대형 워드마크), Kilburn & Strode(기사 나열형 — 참고만).
+- **변경**:
+  - `ip.css`: 알약 버튼(`.ip-btn` radius 999), 점이 든 알약 배지(`.ip-kicker`), 알약형 목차 탭(`.ip-tab`), 둥근 사진 자리, 무대 배경 `.ip-stage`(딥그린 방사형 그라데이션), 커서 광원 `.ip-orb`(`--mx`/`--my`), 숨 쉬는 동심원 `.ip-ring`, 워드마크 `.ip-wordmark`, `--header-h: 92px`.
+  - `Header.tsx`: 꽉 찬 바 → 화면 위에 떠 있는 둥근 알약 메뉴(메뉴 항목 알약 hover, 드롭다운·언어 선택 둥글게).
+  - 홈: `HeroStage.tsx`(둥근 무대 · 가운데 정렬 · 커서 광원 · 동심원 · 단계 트랙 반복 애니메이션)로 히어로 교체, 히어로 아래 바로가기 3칸 삭제 → `QuickDock.tsx`(데스크톱 오른쪽 세로 알약: 사전진단·상담 신청·전화(마스킹 시 숨김)·맨 위로, 모든 페이지). 업무 분야 → `PracticeRail.tsx`(데스크톱 화면 고정 가로 스크롤 + 진행 바, 모바일 손가락 가로 넘김, 둥근 큰 카드 hover 시 딥그린 반전). 한 문장 가운데 정렬. 하단 상담 띠 삭제(푸터와 중복). 출원 절차는 둥근 어두운 무대.
+  - 하위 페이지 머리 `PageHero`: 홈과 같은 둥근 딥그린 무대 + 알약형 끈적한 목차.
+  - 공통: 1px 직각 칸 그리드(`gap-px bg-line`) → 간격 있는 둥근 카드, 미스트·어두운 섹션은 화면 가장자리에서 띄운 둥근 무대(`sm:mx-4 sm:rounded-[40px]`), 칩·태그 알약형.
+  - `Footer.tsx`: 둥근 무대 + 하단 대형 워드마크 "MIREYUN IP"(민트 그라데이션 글자).
+  - 삭제: `HeroVisual.tsx`.
+- **검증**: `tsc`·`eslint` 0건, `npm run build` 통과. `:3101` 1440×900·375×812 KR/EN 10페이지 가로 넘침 0, 콘솔 오류 0, 가로 고정 스크롤·빠른 메뉴·하위 페이지 무대 확인.
+- **후속(같은 날)**: 사용자 요청으로 홈 히어로를 "처음엔 화면을 꽉 채우고, 스크롤을 시작하면 가장자리가 들어오며 둥근 무대로 줄어드는" 연출로 변경(`HeroStage.tsx` — GSAP scrub으로 `clip-path: inset(0 round 0)` → `inset(16px round 40px)`, 모바일 10px/28px, 360px 스크롤 구간, 동작 줄이기 환경은 처음부터 둥근 무대). clip-path만 바꿔 레이아웃 이동 없음.
+- **배포**: Pages 마스킹 빌드 점검("연락처 마스킹 점검 통과") 후 일반 빌드로 되돌리고, 오늘 특허 사이트 작업 전체를 한 커밋으로 `origin/drafts-unified`에 push(사용자 요청) → GitHub Actions가 Pages에 자동 배포.
+- **다음 에이전트 참고사항**: 그룹 메인 문법(직각 1px 타일·하단 원형 화살표 바·꽉 찬 헤더)을 이 사이트에 다시 들이지 말 것. 홈 `content/home.ts`의 `quick`·`ctaTitle`·`ctaBody`는 현재 화면에서 쓰지 않음(데이터만 남김).
+
+### 2026-12-15 (Claude Code — 특허 사이트 정돈: 고정폭 서체 · 도면 장식 제거)
+- **피드백**: v2(명세서)·v3 시안과 너무 비슷하고 정신없음 → 더 정돈되게. **IBM Plex Mono 같은 고정폭 서체는 쓰지 말라고 했던 것**(V6 때 Pretendard 단일로 정리한 원칙).
+- **원인**: v2의 문법(모눈 배경, `FIG.`·`SHEET` 표제란, 도면 부호 110~140·지시선, `[0001]` 번호, 고정폭 라벨, 특허맵 렌즈 FIG 캡션)을 그대로 가져왔음.
+- **변경**:
+  - 서체: `(ip)/layout.tsx`에서 Plex 로컬 폰트 제거, `ip.css`의 `--font-mono`·`.ip-mono` 삭제 → 모든 라벨 Pretendard(`tabular-nums`). 공용 시안 전환 바(`.dsw-item`)도 이 사이트에선 Pretendard.
+  - 장식 삭제: `.ip-grid`/`.ip-grid-dark`(모눈), `.ip-scan`(스캔선), `.ip-blink`(깜빡 커서), `.ip-marquee`(흐르는 띠 2줄), `.ip-tile`(모서리 표식), 섹션 머리 `ip-kicker`의 '부호 상자' → 짧은 선. 하위 페이지 머리 `PageHero`의 SHEET/FIG 표제란과 `fig` prop 삭제(배경 미스트). 장식용 번호(`01`·`[0001]`·`STEP 01`·실적 목록 번호·등급 영문 태그) 삭제.
+  - 홈 히어로: `PatentFigure.tsx`(특허 도면 SVG) 삭제 → `HeroVisual.tsx`(딥그린 패널 안에 한 모서리에서 자라는 사각형 3개, 첫 진입 때 한 번만 자람, 이후 정지). 문구는 `content/home.ts`의 `heroStages`·`heroVisualLabel`.
+  - 홈 기술 분야: 흐르는 띠 2줄 → "12대 국가전략기술 / 함께한 기술 분야" 정적 칩 두 줄(`strategicLabel`·`fieldsLabel`).
+  - 특허맵 렌즈 패널: 모눈 → 미스트 면, "FIG. n —" 캡션 → 렌즈 이름.
+- **검증**: `tsc`·`eslint` 0건, `npm run build` 통과. `:3101` 1440×900 KR/EN 10페이지에서 고정폭 서체 0(시안 전환 바 제외 → 이후 수정), 모눈 0, FIG/SHEET 문구 0, 가로 넘침 0. 375×812 히어로 확인.
+- **다음 에이전트 참고사항**: 이 사이트에 고정폭·세리프 서체, 모눈, 도면 번호를 다시 넣지 말 것. (이후 재디자인과 함께 커밋·push됨)
+
+### 2026-12-15 (Claude Code — 국제특허법률사무소 미래연 독립 사이트 `/v7/ip` 신규 제작)
+- **요청**: 산하 두 사이트 중 특허법률부터 꿈키세처럼 윤곽 잡힌 사이트로. 실제 사진은 보류하고 사진이 필요한 곳엔 "필요" 표시, 나머지는 아이콘·타이포·픽토그램·AE급 모션. `통합 사업계획서 확장본.pptx`(그룹 최종 PPT)에서 필요한 부분 반영.
+- **구조** (꿈키세와 같은 독립 사이트 방식):
+  - `src/app/(ip)/layout.tsx`·`ip.css` — 전용 루트 레이아웃(IBM Plex Mono 로컬 폰트 `--font-plex`, 제목 템플릿, 시안 noindex), `ip-` 접두어 CSS(제도 격자 `.ip-grid`, 버튼, 서브 메뉴, `.ip-photo-slot`, 마퀴, 칩, 타일 모서리 표식 등).
+  - 라우트 10개: `src/app/(ip)/v7/ip/{,about,practice,results,contact}/page.tsx` + `v7/en/ip/…`. 삭제: `src/app/(v7)/v7/ip/page.tsx`, `src/app/(v7)/v7/en/ip/page.tsx`(`BusinessDetailPage`는 biz에서 계속 사용, `details.ts`의 ip 데이터도 유지·재사용).
+  - `src/drafts/v7/ip/i18n.ts`(`ipHref()`·`groupHref()`·UI 문구), `content/firm.ts`(법인·메뉴·대표 변리사(`ceo.ts` 재사용)·팀 구성 틀·인증·유의 문구·오시는 길), `content/practice.ts`(업무 블록·특허맵 렌즈·분쟁 대응·출원 5단계), `content/results.ts`(실적 72건 KR/EN + 분류 3·분야 11, 원본 오타 "치원격"·"PCV" 수정, 사례 슬롯 3), `content/home.ts`(홈 문구·페이지 머리·사전진단 5문항·상담 폼 문구).
+  - 컴포넌트 `components/`: `IpShell`(공통 GSAP — 줄 마스크, 등장, SVG 선 그리기, 패럴랙스, 어절 스크럽, 앵커 진입 시 화면 안 요소 즉시 표시), `Header`, `Footer`, `PageHero`(도면 표제란 + 스크롤스파이 서브 메뉴), `PatentFigure`(층별로 그려지는 특허 도면 SVG, 마우스 패럴랙스), `Diagnosis`(사전진단 → sessionStorage로 상담 폼에 첨부), `FilingFlow`(스크럽 진행선), `GradeBoard`(S/A/B/C 확장 카드), `MapLens`(특허맵 4종 도식 탭), `ResultsBrowser`(분류·분야 필터, aria-live), `ContactForm`(`/api/contact` 계약대로, `IS_DRAFT`에서는 발송 안 함), `ui.tsx`(`PhotoSlot`·`Picto` 24종·임시 로고 `IpMark`).
+- **그룹 쪽 수정**: `drafts/v7/content/businesses.ts` 특허 주요 업무 4개에 `path: "/practice"` 추가, `sections/Businesses.tsx`에서 `${pageHref}${svc.path ?? ""}#${anchor}`로 연결.
+- **콘텐츠 판단**: 지어낸 사실(설립연도·직원 이름·영업시간·파기 기한 등)은 넣지 않고, 구성원·사례·연혁은 "준비 중" 틀 + 사진 필요 표시로 둠. 수치 강조 없음. 고정 문구에 동 이름·건물명·번지 없음(영문 주소는 꿈키세와 같은 "3F Hanlim Bldg., 22 Teheran-ro 88-gil").
+- **검증**: `tsc`(소스 오류 0, 삭제 라우트의 `.next/types` 잔여만), `eslint` 0건, `npm run build` 통과. `:3101` 1440×900·375×812에서 KR/EN 10페이지 가로 넘침 0·콘솔 오류 0, 도면 그리기·사전진단 → 상담 폼 첨부·등급 카드·특허맵 탭·실적 필터·모바일 메뉴 확인. 히어로 제목이 3줄로 깨져 글 영역 7칸·`ip-display` 크기 조정, `#앵커`로 들어오면 내용이 숨은 채 남던 문제는 `IpShell`에 안전망 추가. `deploy-draft.mjs`(스크래치 출력) "연락처 마스킹 점검 통과"·noindex·basePath 확인 후 일반 빌드로 되돌림.
+- **다음 에이전트 참고사항**: (이후 재디자인과 함께 커밋·push됨) 클라이언트 확인 항목은 `## 6` TODO. 사진을 받으면 `PhotoSlot`을 `next/image`(또는 `asset()` 경로 img)로 바꾸면 됨. 실적을 추가할 땐 `content/results.ts` 배열에 넣으면 목록·필터에 자동 반영.
 
 ### 2026-12-14 (Claude Code — GitHub Pages 배포 실패 수정)
 - **증상**: `dda8e35` push 후 "시안 공유 사이트 배포" 워크플로가 `전체 시안 빌드 · 연락처 점검 · 교체` 단계에서 실패(exit 1).
