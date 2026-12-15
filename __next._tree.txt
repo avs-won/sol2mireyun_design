@@ -4,4 +4,4 @@
 :HL["/sol2mireyun_design/_next/static/media/InstrumentSerif_Regular-s.p.3f5365kg0pfz1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"(hub)","h":112,"c":"$Q2"}]]
-0:{"b":"wnSCo56z8kJVUQ8bwMGpV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"MrBTy52L-KClKu3T3JAbc","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
