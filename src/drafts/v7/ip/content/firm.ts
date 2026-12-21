@@ -7,7 +7,8 @@
  *
  * 확인 필요(클라이언트 미팅 질문 목록 — AGENTS.md 참고)
  *  - 영문 법인명: 현재 "Mireyun International Patent & Law Firm"은 그룹 V7에서 쓰던 가칭
- *  - 소속 변리사 · 직원 구성, 사무소 설립연도 · 연혁, 로고 원본
+ *  - 사무소 설립연도 · 연혁, 로고 원본
+ *  (소속 변리사 · 구성원 목록은 클라이언트 요청으로 싣지 않는다 — 2026-12-21)
  */
 import { ceo as ceoKo } from "@/content/ceo";
 import type { Locale } from "../i18n";

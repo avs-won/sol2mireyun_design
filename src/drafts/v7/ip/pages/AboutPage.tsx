@@ -182,27 +182,6 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
-
-          {/* 구성원 자리 — 클라이언트에게 소속 변리사 · 직원 구성을 받으면 채움 */}
-          <p data-ip-reveal className="mt-16 text-[14px] font-bold text-ink">
-            {locale === "ko" ? "구성원 소개" : "Our people"}
-            <span className="ml-2 text-[13px] font-medium text-ink-mute">
-              {locale === "ko" ? "— 소속 변리사 · 직원 정보를 받는 대로 채워집니다" : "— to be filled once member details are confirmed"}
-            </span>
-          </p>
-          <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[1, 2, 3, 4].map((n) => (
-              <li key={n} data-ip-reveal>
-                <PhotoSlot
-                  locale={locale}
-                  ratio="3:4"
-                  label={locale === "ko" ? `구성원 ${n} 프로필` : `Member ${n} portrait`}
-                  desc={locale === "ko" ? "이름 · 직책 · 전문 분야와 함께" : "With name, title and field"}
-                  className="aspect-[3/4] w-full"
-                />
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
