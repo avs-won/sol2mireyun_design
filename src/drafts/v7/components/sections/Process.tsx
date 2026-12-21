@@ -91,10 +91,10 @@ function ExpertIcon() {
 }
 
 /**
- * 섹션 — 일하는 방식 (v7, 클라이언트 회사 소개서 기반)
+ * 사업 체계 (클라이언트 회사 소개서 기반)
  * ① 사업화 6단계 흐름도 — 아이콘 원 6개를 선으로 잇고 담당 법인을 색으로 구분
  *    (2026-12-14 "한눈에 파악" 피드백: 글 6칸 → 아이콘 흐름도, 모바일은 세로 타임라인)
- * ② 전문가 네트워크 · 정부·금융기관 협력 네트워크 — 목록 대신 칩
+ * ② 참여 인력 · 협력기관
  * ③ 산하 법인 상세 페이지(새 탭) 바로가기
  */
 export default function Process({ locale }: Props) {
@@ -157,13 +157,7 @@ export default function Process({ locale }: Props) {
       <div className="v7-container">
         <div className="grid gap-4 pb-10 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-6">
-            <p className="text-[12px] font-bold tracking-[0.14em] text-ink-mute">{t.kicker}</p>
-            <h2 className="v7-heading mt-2.5 text-ink">
-              {t.title}
-              <span className="text-biz" aria-hidden="true">
-                .
-              </span>
-            </h2>
+            <h2 className="v7-heading text-ink">{t.title}</h2>
           </div>
           <div className="lg:col-span-6">
             <p className="max-w-[62ch] text-[16px] leading-[1.75] text-ink-soft">{t.lead}</p>
@@ -227,7 +221,7 @@ export default function Process({ locale }: Props) {
 
         {/* ② 함께하는 사람과 기관 — 왼쪽: 무엇인지 한 줄 설명 / 오른쪽: 실제 목록 */}
         <div data-v7-network className="mt-16 border-t border-ink">
-          {/* 전문가 네트워크 */}
+          {/* 참여 인력 */}
           <div className="grid gap-6 border-b border-line py-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">
               <h3 className="text-[22px] font-bold tracking-[-0.03em] text-ink">{t.expertsLabel}</h3>
@@ -245,7 +239,7 @@ export default function Process({ locale }: Props) {
             </ul>
           </div>
 
-          {/* 정부 · 금융기관 협력 네트워크 */}
+          {/* 협력기관 */}
           <div className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">
               <h3 className="text-[22px] font-bold tracking-[-0.03em] text-ink">{t.networkLabel}</h3>

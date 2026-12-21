@@ -25,7 +25,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       </svg>
 
       <div className="bz-container relative pt-16 sm:pt-20">
-        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div className="grid gap-x-10 gap-y-12 xl:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
           <div>
             <a href={bizHref(locale, "home")} aria-label={company.name[locale]} className="inline-flex items-center gap-3">
               <SolMark height={38} inverted />
@@ -46,7 +46,7 @@ export default function Footer({ locale }: { locale: Locale }) {
           </div>
 
           <nav aria-label={ui.sitemap[locale]}>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 xl:grid-cols-6">
               {nav.map((item) => (
                 <li key={item.page}>
                   <a href={bizHref(locale, item.page)} className="text-[16px] font-bold hover:text-teal">

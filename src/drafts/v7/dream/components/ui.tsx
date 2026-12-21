@@ -33,14 +33,13 @@ export function Lines({ text, accentSerif }: { text: string; accentSerif?: boole
   );
 }
 
+/** 섹션 머리 — 제목은 메뉴·사업 이름 그대로, 오른쪽에 설명이나 버튼 */
 export function SectionHead({
-  kicker,
   title,
   lead,
   aside,
   tone = "light",
 }: {
-  kicker: string;
   title: string;
   lead?: string;
   aside?: ReactNode;
@@ -48,25 +47,21 @@ export function SectionHead({
 }) {
   const dark = tone === "dark";
   return (
-    <div className="grid gap-6 pb-10 sm:pb-14 lg:grid-cols-12 lg:items-end lg:gap-10">
-      <div className="lg:col-span-7">
-        <p data-dr-reveal className={`dr-kicker ${dark ? "text-rose!" : ""}`}>
-          {kicker}
-        </p>
-        <h2 className={`dr-h2 mt-4 ${dark ? "text-white" : "text-ink"}`}>
+    <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pb-10 sm:pb-12">
+      <div className="max-w-full">
+        <h2 className={`dr-h2 ${dark ? "text-white" : "text-ink"}`}>
           <Lines text={title} />
         </h2>
+        {lead && (
+          <p
+            data-dr-reveal
+            className={`mt-4 max-w-[60ch] text-[17px] leading-[1.75] ${dark ? "text-white/72" : "text-ink-soft"}`}
+          >
+            {lead}
+          </p>
+        )}
       </div>
-      {(lead || aside) && (
-        <div data-dr-reveal className="lg:col-span-5">
-          {lead && (
-            <p className={`max-w-[46ch] text-[16.5px] leading-[1.8] ${dark ? "text-white/72" : "text-ink-soft"}`}>
-              {lead}
-            </p>
-          )}
-          {aside}
-        </div>
-      )}
+      {aside && <div data-dr-reveal>{aside}</div>}
     </div>
   );
 }

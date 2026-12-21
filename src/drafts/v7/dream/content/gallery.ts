@@ -43,7 +43,7 @@ export const gallery: GalleryItem[] = [
     date: "2015-10",
     title: { ko: "리듬으로 만나기", en: "Meeting through Rhythm" },
     caption: {
-      ko: "젬베와 카혼으로 한 달 동안 함께 리듬을 맞춘 음악 모임.",
+      ko: "젬베와 카혼으로 한 달 동안 함께 연주한 음악 모임입니다.",
       en: "A month of playing djembe and cajón together.",
     },
   },
@@ -54,7 +54,7 @@ export const gallery: GalleryItem[] = [
     date: "2015-10",
     title: { ko: "강남마을넷 마을아카데미", en: "Gangnam Village Academy" },
     caption: {
-      ko: "마을 이웃들과 에그쉐이커 · 마라카스로 ‘리듬으로 만나기’를 진행했습니다.",
+      ko: "마을 이웃들과 에그쉐이커와 마라카스로 ‘리듬으로 만나기’를 진행했습니다.",
       en: "‘Meeting through Rhythm’ with neighbours, using egg shakers and maracas.",
     },
   },
@@ -85,7 +85,7 @@ export const gallery: GalleryItem[] = [
     image: "/v7/dream/archive/upcycle-silkscreen.jpg",
     pillar: "education",
     date: "",
-    title: { ko: "미술로 놀기 · 실크스크린 워크숍", en: "Playing with Art · Silkscreen" },
+    title: { ko: "미술로 놀기 실크스크린 워크숍", en: "Playing with Art: silkscreen workshop" },
     caption: {
       ko: "예술가들과 업사이클링 연구모임 ‘업사이클라이프’를 꾸려 거리 워크숍을 열었습니다.",
       en: "An upcycling workshop run with local artists in the street.",
@@ -98,7 +98,7 @@ export const gallery: GalleryItem[] = [
     date: "2014-11",
     title: { ko: "연필 인물화 강좌", en: "Pencil Portrait Class" },
     caption: {
-      ko: "사무실에서 상시로 열었던 연필 인물화 강좌의 작품들.",
+      ko: "사무실에서 상시로 연 연필 인물화 강좌의 작품입니다.",
       en: "Work from our ongoing pencil portrait class.",
     },
   },
@@ -109,7 +109,7 @@ export const gallery: GalleryItem[] = [
     date: "",
     title: { ko: "음악으로 치유하는 뮤지컬 〈음치〉", en: "Healing Musical ‘Eumchi’" },
     caption: {
-      ko: "협력 극단 바이플레잉과 함께 무대에 올린 치유 뮤지컬.",
+      ko: "협력 극단 바이플레잉과 함께 무대에 올린 치유 뮤지컬입니다.",
       en: "A healing musical staged with partner company By Playing.",
     },
   },
@@ -129,22 +129,21 @@ export const gallery: GalleryItem[] = [
     image: "/v7/dream/archive/seniors-volunteer.jpg",
     pillar: "sharing",
     date: "",
-    title: { ko: "어르신 삼계탕 봉사 · 힐링콘서트", en: "Meals & Healing Concert for Seniors" },
+    title: { ko: "어르신 삼계탕 봉사·힐링콘서트", en: "Meals & Healing Concert for Seniors" },
     caption: {
-      ko: "법인이 후원한 부평의 어르신 삼계탕 나눔과 작은 음악회.",
+      ko: "법인이 후원한 부평의 어르신 삼계탕 나눔과 작은 음악회입니다.",
       en: "A shared meal and small concert for seniors in Bupyeong, supported by us.",
     },
   },
 ];
 
 export const galleryHeads = {
-  kicker: { ko: "사진 자료", en: "Photo archive" } as L,
-  title: { ko: "현장의 기록.", en: "From the field." } as L,
+  title: { ko: "활동사진", en: "Photos" } as L,
   lead: {
-    ko: "교실과 무대, 마을과 봉사 현장에서 함께한 순간들입니다. 사진을 누르면 크게 볼 수 있습니다.",
-    en: "Moments from classrooms, stages, neighbourhoods and volunteer days. Select a photo to enlarge it.",
+    ko: "문화예술교육과 공연, 나눔 활동 사진입니다.",
+    en: "Photos from classes, performances and volunteer days.",
   } as L,
-  more: { ko: "사진 자료 전체 보기", en: "See all photos" } as L,
+  more: { ko: "전체 보기", en: "View all" } as L,
   close: { ko: "닫기", en: "Close" } as L,
   prev: { ko: "이전 사진", en: "Previous photo" } as L,
   next: { ko: "다음 사진", en: "Next photo" } as L,
@@ -157,14 +156,14 @@ export const pillars: {
   line: L;
   image: string;
   imageAlt: L;
-  href: { page: "programs" | "news" | "home"; hash: string };
+  href: { page: "programs"; hash: string };
 }[] = [
   {
     id: "education",
     label: { ko: "문화예술교육", en: "Arts education" },
     line: {
-      ko: "연극 · 음악 · 미술로 청소년과 이웃의 꿈을 키웁니다.",
-      en: "Theatre, music and art that grow young people’s dreams.",
+      ko: "연극·음악·미술 교육과 진로직업체험을 운영합니다.",
+      en: "Theatre, music and art classes and career experience.",
     },
     image: "/v7/dream/archive/rhythm-class-2015.jpg",
     imageAlt: { ko: "둥글게 앉아 젬베와 카혼을 연주하는 사람들", en: "People in a circle playing djembe and cajón" },
@@ -174,8 +173,8 @@ export const pillars: {
     id: "stage",
     label: { ko: "공연기획", en: "Productions" },
     line: {
-      ko: "창작 뮤지컬과 음악회로 무대에 설 기회를 만듭니다.",
-      en: "Original musicals and concerts that put people on stage.",
+      ko: "창작 뮤지컬과 음악회를 기획하고 제작합니다.",
+      en: "We produce original musicals and concerts.",
     },
     image: "/v7/dream/archive/healing-musical.jpg",
     imageAlt: { ko: "뮤지컬 공연을 마치고 무대 위에 모인 출연진", en: "Musical cast gathered on stage after a show" },
@@ -183,13 +182,13 @@ export const pillars: {
   },
   {
     id: "sharing",
-    label: { ko: "사회공헌", en: "Giving back" },
+    label: { ko: "사회공헌", en: "Community work" },
     line: {
-      ko: "어르신 · 취약계층 이웃과 나눔과 봉사를 이어갑니다.",
-      en: "Sharing and volunteering with seniors and neighbours in need.",
+      ko: "어르신과 취약계층을 위한 나눔과 봉사 활동을 합니다.",
+      en: "Volunteering for seniors and vulnerable neighbours.",
     },
     image: "/v7/dream/archive/seniors-volunteer.jpg",
     imageAlt: { ko: "천막 아래 모인 어르신들과 봉사자들", en: "Seniors and volunteers gathered under a tent" },
-    href: { page: "news", hash: "photos" },
+    href: { page: "programs", hash: "targets" },
   },
 ];

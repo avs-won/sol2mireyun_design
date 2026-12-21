@@ -16,7 +16,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.url),
-  title: { default: `${title} | IP 금융 · 기술사업화 · 기업성장`, template: `%s | ${title}` },
+  title: { default: `${title} | IP금융·기술거래·기업인증`, template: `%s | ${title}` },
   description,
   applicationName: title,
   keywords: ["솔투미래연", "IP 금융", "기술사업화", "기술이전", "연구소기업", "벤처기업 확인", "정책자금", "미래연 그룹"],

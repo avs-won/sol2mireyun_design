@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ResultsPage from "@/drafts/v7/ip/pages/ResultsPage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Track Record | Mireyun Patent & Law" },
-  description: "IP consulting, tech design and patent map projects by category and field.",
+  title: { absolute: "Track record | Mireyun Patent & Law" },
+  description: "IP consulting, technology design and patent map projects.",
 };
 
 export default function IpResultsEnPage() {

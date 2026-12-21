@@ -11,13 +11,11 @@ type Tile = { title: string; body: string; href: string; icon: PictoName };
  * 모바일·태블릿과 동작 줄이기 환경에서는 손가락으로 넘기는 가로 목록.
  */
 export default function PracticeRail({
-  kicker,
   title,
   lead,
   tiles,
   extra,
 }: {
-  kicker: string;
   title: string;
   lead: string;
   tiles: Tile[];
@@ -60,10 +58,7 @@ export default function PracticeRail({
       <div className="ip-container">
         <div className="flex flex-wrap items-end justify-between gap-6 pb-10 sm:pb-12">
           <div>
-            <p data-ip-reveal className="ip-kicker">
-              {kicker}
-            </p>
-            <h2 className="ip-h2 mt-4 text-ink">
+            <h2 className="ip-h2 text-ink">
               <Lines text={title} />
             </h2>
           </div>

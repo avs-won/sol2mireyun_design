@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import GroupPage from "@/drafts/v7/components/GroupPage";
 
-const title = "Mireyun Group — SOL2 MIREYUN GROUP";
+const title = "Mireyun Group | SOL2 MIREYUN GROUP";
 const description =
-  "So you shine like the Sun, always beside you like a Shadow. Official gateway of Mireyun Group uniting IP protection, commercialization, IP finance, and social impact.";
+  "Mireyun Group: Mireyun International Patent & Law Firm, Sol2 Mireyun Co., Ltd. and Growing Dreams Association.";
 
 export const metadata: Metadata = {
   title,

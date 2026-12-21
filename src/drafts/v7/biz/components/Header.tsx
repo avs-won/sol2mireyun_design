@@ -71,9 +71,12 @@ function LangSwitch({ locale, page, dark }: Props & { dark: boolean }) {
   );
 }
 
+/** 메뉴 칸 폭 — 여섯 메뉴가 1280px에서도 한 줄에 들어가는 폭 */
+const COL: Record<Locale, string> = { ko: "w-[130px] min-[1360px]:w-[140px] 2xl:w-[162px]", en: "w-[126px] min-[1400px]:w-[144px]" };
+
 /**
- * 헤더 — 화면 폭 전체를 쓰는 흰 바. 메뉴에 올리면 다섯 메뉴의 하위 항목이 한 판에 모두 펼쳐지고,
- * 오른쪽 끝은 바 높이를 꽉 채운 '기업 사전진단' 칸이다.
+ * 헤더 — 화면 폭 전체를 쓰는 흰 바. 메뉴에 올리면 여섯 메뉴의 하위 항목이 한 판에 모두 펼쳐지고,
+ * 오른쪽 끝은 바 높이를 꽉 채운 '상담 신청' 칸이다.
  */
 export default function Header({ locale, page }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -145,11 +148,11 @@ export default function Header({ locale, page }: Props) {
               {nav.map((item) => {
                 const active = item.page === page;
                 return (
-                  <li key={item.page} className="group/nav relative w-[146px] 2xl:w-[164px]">
+                  <li key={item.page} className={`group/nav relative ${COL[locale]}`}>
                     <a
                       href={bizHref(locale, item.page)}
                       aria-current={active ? "page" : undefined}
-                      className={`flex h-full items-center whitespace-nowrap font-bold transition-colors ${locale === "ko" ? "text-[16.5px]" : "text-[15.5px]"} ${
+                      className={`flex h-full items-center whitespace-nowrap font-bold transition-colors ${locale === "ko" ? "text-[16.5px]" : "text-[15px]"} ${
                         active ? "text-teal-deep" : "text-ink hover:text-teal-deep"
                       }`}
                     >
@@ -162,7 +165,7 @@ export default function Header({ locale, page }: Props) {
                     >
                       {item.sub.map((s) => (
                         <li key={s.hash}>
-                          <a href={bizHref(locale, item.page, s.hash)} className="block py-1.5 pr-3 text-[14.5px] leading-[1.45] text-ink-soft hover:text-teal-deep">
+                          <a href={bizHref(locale, item.page, s.hash)} className={`block whitespace-nowrap py-1.5 leading-[1.45] text-ink-soft hover:text-teal-deep ${locale === "ko" ? "text-[14.5px]" : "text-[13.5px]"}`}>
                             {s.label[locale]}
                           </a>
                         </li>
@@ -183,10 +186,10 @@ export default function Header({ locale, page }: Props) {
           <div className="flex items-center">
             <LangSwitch locale={locale} page={page} dark={menuOpen} />
             <a
-              href={bizHref(locale, "contact", "diagnosis")}
-              className="ml-5 hidden h-full items-center gap-2 bg-ink px-7 text-[16px] font-bold text-white transition-colors hover:bg-step-4 xl:inline-flex"
+              href={bizHref(locale, "contact", "form")}
+              className="ml-4 hidden h-full items-center gap-2 bg-ink px-7 text-[16px] font-bold text-white transition-colors hover:bg-step-4 xl:inline-flex"
             >
-              {ui.diagnosis[locale]}
+              {ui.consult[locale]}
             </a>
             <button
               type="button"
@@ -233,8 +236,8 @@ export default function Header({ locale, page }: Props) {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href={bizHref(locale, "contact", "diagnosis")} onClick={closeMenu} className="bz-btn bz-btn-teal">
-              {ui.diagnosis[locale]}
+            <a href={bizHref(locale, "contact", "form")} onClick={closeMenu} className="bz-btn bz-btn-teal">
+              {ui.consult[locale]}
             </a>
             <a href={groupHref(locale)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-3 text-[15px] font-bold text-white/80">
               {ui.group[locale]} <Icon name="out" size={16} />

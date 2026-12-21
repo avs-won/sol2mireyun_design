@@ -12,7 +12,7 @@ import { site } from "@/content/site";
  */
 const title = "국제특허법률사무소 미래연";
 const description =
-  "기술이 권리가 되고, 권리가 사업이 되도록. 선행기술조사 · 출원 · 심사 대응 · 등급별 특허 관리부터 기술이전 연계까지 함께하는 특허법률사무소입니다.";
+  "특허·실용신안·상표·디자인의 국내외 출원과 심사 대응, 심판·분쟁, 선행기술조사를 수행하는 특허사무소입니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.url),

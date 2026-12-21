@@ -254,21 +254,6 @@
   }
 }
 
-/* ---------- 프로그램 이름 띠 (마퀴) ---------- */
-.dr-marquee {
-  display: flex;
-  width: max-content;
-  animation: dr-marquee 46s linear infinite;
-}
-.dr-marquee-wrap:hover .dr-marquee {
-  animation-play-state: paused;
-}
-@keyframes dr-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---------- 스크롤 진행 바 ---------- */
 .dr-progress {
   position: fixed;
@@ -351,7 +336,6 @@ html[data-dr-header="hidden"] .dr-subnav {
 
 @media (prefers-reduced-motion: reduce) {
   .dr-badge,
-  .dr-marquee,
   .dr-fade-in {
     animation: none !important;
   }

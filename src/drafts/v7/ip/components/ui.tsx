@@ -33,14 +33,13 @@ export function Lines({ text, dark }: { text: string; dark?: boolean }) {
   );
 }
 
+/** 섹션 머리 — 제목은 메뉴·업무 이름 그대로. 설명은 제목 바로 아래, 링크는 오른쪽 끝 */
 export function SectionHead({
-  kicker,
   title,
   lead,
   aside,
   tone = "light",
 }: {
-  kicker: string;
   title: string;
   lead?: string;
   aside?: ReactNode;
@@ -48,26 +47,34 @@ export function SectionHead({
 }) {
   const dark = tone === "dark";
   return (
-    <div className="grid gap-6 pb-10 sm:pb-14 lg:grid-cols-12 lg:items-end lg:gap-10">
-      <div className="lg:col-span-7">
-        <p data-ip-reveal className={`ip-kicker ${dark ? "ip-kicker-dark" : ""}`}>
-          {kicker}
-        </p>
-        <h2 className={`ip-h2 mt-4 ${dark ? "text-white" : "text-ink"}`}>
+    <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-9 sm:pb-11">
+      <div>
+        <h2 className={`ip-h2 ${dark ? "text-white" : "text-ink"}`}>
           <Lines text={title} dark={dark} />
         </h2>
+        {lead && (
+          <p data-ip-reveal className={`mt-4 max-w-[62ch] text-[17px] leading-[1.8] ${dark ? "text-white/70" : "text-ink-soft"}`}>
+            {lead}
+          </p>
+        )}
       </div>
-      {(lead || aside) && (
-        <div data-ip-reveal className="lg:col-span-5">
-          {lead && (
-            <p className={`max-w-[46ch] text-[16.5px] leading-[1.8] ${dark ? "text-white/70" : "text-ink-soft"}`}>
-              {lead}
-            </p>
-          )}
-          {aside}
-        </div>
-      )}
+      {aside && <div data-ip-reveal>{aside}</div>}
     </div>
+  );
+}
+
+/** 업무 내용 판 — 둥근 판 하나에 '업무 이름 + 설명'을 두 줄로 나눠 싣는다 */
+export function WorkPanel({ rows, tone = "light" }: { rows: Array<{ head: string; body: string }>; tone?: "light" | "dark" }) {
+  const dark = tone === "dark";
+  return (
+    <ul data-ip-reveal className={`grid gap-x-14 rounded-[28px] px-6 sm:px-10 md:grid-cols-2 ${dark ? "bg-white/[0.05]" : "border border-line bg-paper"}`}>
+      {rows.map((r) => (
+        <li key={r.head} className={`border-t py-6 first:border-t-0 sm:py-7 md:[&:nth-child(2)]:border-t-0 ${dark ? "border-white/14" : "border-line"}`}>
+          <h3 className={`text-[19px] font-extrabold leading-snug tracking-[-0.035em] ${dark ? "text-white" : "text-ink"}`}>{r.head}</h3>
+          <p className={`mt-2 text-[16px] leading-[1.75] ${dark ? "text-white/70" : "text-ink-soft"}`}>{r.body}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -1,63 +1,92 @@
 import type { BusinessSlug, Locale } from "./businesses";
 
-export type NewsScope = "group" | BusinessSlug;
+export type NewsKind = "notice" | "resource";
 
 export type NewsItem = {
   id: string;
-  scope: NewsScope;
-  date: string;
+  kind: NewsKind;
+  scope: BusinessSlug;
+  /** "YYYY.MM.DD" — 날짜가 확인된 공지에만 적는다 */
+  date?: string;
   sourceLabel: Record<Locale, string>;
   title: Record<Locale, string>;
-  /** 아코디언을 펼쳤을 때 보여주는 핵심 요약 2~3문장 */
+  /** 펼쳤을 때 보이는 요약 */
   detail: Record<Locale, string>;
+  /** 계열사 사이트 안의 위치 (예: "/news", "/finance#prepare") */
+  path: string;
+};
+
+export const newsKindLabel: Record<NewsKind, Record<Locale, string>> = {
+  notice: { ko: "공지", en: "Notice" },
+  resource: { ko: "자료", en: "Resource" },
 };
 
 /**
- * 그룹 메인용 주요 소식 3건
- * - 클릭 시 바로 외부로 튕기지 않고 인라인 아코디언 브리프를 먼저 보여준 뒤,
- *   원할 때 해당 사업 홈페이지(새 탭)로 이동하도록 설계했습니다.
+ * 그룹 메인 "소식·자료"
+ * - 공지는 계열사 게시판에 실제로 올라간 글만(출처: dreamtogether.kr 공지사항), 자료는 계열사 사이트에 있는 페이지로 연결한다.
+ * - 새 소식은 맨 위에 추가한다.
  */
 export const newsItems: NewsItem[] = [
   {
-    id: "ip-global-strategy",
-    scope: "ip",
-    date: "2026.11",
-    sourceLabel: { ko: "특허법률사무소 미래연", en: "Mireyun Patent & Law" },
-    title: {
-      ko: "기술평가와 해외 진출을 고려한 특허 포트폴리오 설계",
-      en: "Designing Patent Portfolios for Valuation and Global Expansion",
-    },
-    detail: {
-      ko: "단순 출원을 넘어 투자 심사·기술가치평가·해외 PCT 확장을 함께 겨냥하는 청구항 설계 기준을 정리했습니다. 초기 단계부터 사업화 전략을 반영한 권리화 상담은 특허법률사무소 미래연 공식 홈페이지에서 안내합니다.",
-      en: "We outline claim architecture principles tailored for venture diligence, technology valuation, and international PCT filings. Full advisory details are available on the Mireyun Patent & Law website.",
-    },
-  },
-  {
-    id: "biz-ip-finance",
-    scope: "biz",
-    date: "2026.11",
-    sourceLabel: { ko: "㈜솔투미래연", en: "Sol2 Mireyun" },
-    title: {
-      ko: "보유 지식재산을 TIPS · 정책자금 · 기술이전으로 연결하는 성장 로드맵",
-      en: "Bridging Intellectual Property to TIPS, Policy Funding & Tech Transfer",
-    },
-    detail: {
-      ko: "기업이 보유한 특허와 연구 성과를 기술거래, IP 담보·보증 금융, TIPS 및 정부 R&D 과제로 연결하는 단계별 사업화 로드맵을 소개합니다. 기업 맞춤 자금·사업화 진단은 ㈜솔투미래연 홈페이지에서 확인하실 수 있습니다.",
-      en: "Discover our step-by-step commercialization roadmap turning existing IP into tech transfer deals, IP-backed financing, and TIPS programs on the Sol2 Mireyun website.",
-    },
-  },
-  {
-    id: "dream-nextgen",
+    id: "dream-donation-2025",
+    kind: "notice",
     scope: "dream",
-    date: "2026.10",
+    date: "2026.04.29",
     sourceLabel: { ko: "꿈을 키우는 세상", en: "Growing Dreams" },
     title: {
-      ko: "전문가의 지식과 온기로 다음 세대의 가능성을 키우는 멘토링 동행",
-      en: "Nurturing the Next Generation Through Mentorship and Care",
+      ko: "2025년 연간 기부금 모금액 및 활용실적 명세서 공개",
+      en: "2025 annual donation and expenditure report published",
     },
     detail: {
-      ko: "미래연 그룹 구성원과 협력 전문가가 함께 참여하는 청소년·청년 진로 멘토링 및 창의 교육 프로그램을 확대 운영하고 있습니다. 활동 소식과 참여·후원 안내는 사단법인 꿈을 키우는 세상 홈페이지에서 보실 수 있습니다.",
-      en: "We are expanding youth creative education and career mentoring programs led by Mireyun specialists and community partners. Learn how to join or support on the Growing Dreams website.",
+      ko: "2025년도 기부금 모금액과 활용실적 명세서를 공개했습니다. 연도별 공시 현황은 후원·참여 페이지에서 볼 수 있습니다.",
+      en: "The 2025 statement of donations and how they were used is out. Reports for each year are listed on the support page.",
     },
+    path: "/support#transparency",
+  },
+  {
+    id: "dream-donation-2024",
+    kind: "notice",
+    scope: "dream",
+    date: "2025.05.08",
+    sourceLabel: { ko: "꿈을 키우는 세상", en: "Growing Dreams" },
+    title: {
+      ko: "2024년도 연간 기부금 모금액 및 활용실적 명세서 공개",
+      en: "2024 annual donation and expenditure report published",
+    },
+    detail: {
+      ko: "2024년도 기부금 모금액과 활용실적 명세서를 공개했습니다.",
+      en: "The 2024 statement of donations and how they were used is out.",
+    },
+    path: "/support#transparency",
+  },
+  {
+    id: "biz-prepare",
+    kind: "resource",
+    scope: "biz",
+    sourceLabel: { ko: "솔투미래연", en: "Sol2 Mireyun" },
+    title: {
+      ko: "자금 상담 전 준비 서류 안내",
+      en: "What to prepare before a funding consultation",
+    },
+    detail: {
+      ko: "융자, 정부지원금, IP 담보대출, 투자유치 상담 전에 미리 챙기면 좋은 서류를 정리했습니다.",
+      en: "Documents worth having ready before you ask about loans, grants, IP-backed loans or investment.",
+    },
+    path: "/finance#prepare",
+  },
+  {
+    id: "ip-results",
+    kind: "resource",
+    scope: "ip",
+    sourceLabel: { ko: "특허법률사무소 미래연", en: "Mireyun Patent & Law" },
+    title: {
+      ko: "IP 컨설팅·기술설계·특허맵 수행 실적",
+      en: "Track record in IP consulting, technology design and patent maps",
+    },
+    detail: {
+      ko: "미래연 그룹이 수행한 과제를 업무와 기술 분야별로 찾아볼 수 있습니다.",
+      en: "Browse projects carried out by the Mireyun group by type of work and field of technology.",
+    },
+    path: "/results",
   },
 ];

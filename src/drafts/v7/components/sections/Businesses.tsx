@@ -18,13 +18,9 @@ const photoFocus: Record<BusinessSlug, string> = {
 };
 
 /**
- * 섹션 2 — 미래연 그룹을 이루는 3개 독립 법인 (v7)
- * - 2026-12-12 고도화: Philosophy의 선순환 다이어그램을 제거하고 그 역할을 이 섹션으로 통합
- *   (선순환 단계 라벨 → 다음 단계 화살표, 역할 한 줄, 상세 페이지 섹션으로 가는 "주요 업무" 링크,
- *    데스크톱에서 한 법인에 올리면 나머지가 물러나는 포커스 효과)
- * - 2026-12-14 시각화: "한눈에 파악" 피드백 → 사진을 패널 전체에 깔고 이름·역할 한 줄만 먼저 노출.
- *   패널 아래쪽은 법인 고유색으로 물들어 색만 봐도 법인이 구분됨. 데스크톱(마우스 사용)에서는
- *   올린 패널이 넓어지며 주요 업무 칩이 펼쳐지고, 모바일·터치에서는 항상 펼쳐진 상태(v7.css `.v7-ent`).
+ * 계열사 — 사진 패널 3개
+ * - 사진 · 이름 · 하는 일 한 줄만 먼저 보이고, 데스크톱(마우스)에서 올린 패널이 넓어지며 주요 업무 링크가 펼쳐진다.
+ *   모바일 · 터치에서는 항상 펼쳐진 상태(v7.css `.v7-ent`). 패널 아래쪽은 법인 고유색으로 물든다.
  */
 export default function Businesses({ locale }: Props) {
   const t = businessesSectionContent[locale];
@@ -84,17 +80,12 @@ export default function Businesses({ locale }: Props) {
   return (
     <section ref={rootRef} id="businesses" className="relative bg-paper py-20 text-ink sm:py-28">
       <div className="v7-container">
-        {/* BLT × Richemont 결 정갈한 섹션 헤더 */}
         <div className="grid gap-5 pb-12 lg:grid-cols-12 lg:items-end lg:pb-14">
           <div className="lg:col-span-6">
-            <p className="text-[12px] font-bold tracking-[0.14em] text-ink-mute">{t.kicker}</p>
-            <h2 className="v7-heading mt-3 text-ink">
+            <h2 className="v7-heading text-ink">
               <span className="v7-line-mask">
                 <span data-v7-biz-title className="block">
                   {t.title}
-                  <span className="text-biz" aria-hidden="true">
-                    .
-                  </span>
                 </span>
               </span>
             </h2>
@@ -107,10 +98,9 @@ export default function Businesses({ locale }: Props) {
         {/* 풀하이트 사진 패널 3개 — 사진·이름·역할 한 줄만 먼저 보이고,
             데스크톱에서 올리면(또는 키보드 포커스) 그 패널이 넓어지며 주요 업무가 펼쳐짐 */}
         <div className="flex flex-col gap-2 lg:h-[clamp(540px,72vh,700px)] lg:flex-row">
-          {businesses.map((biz, idx) => {
+          {businesses.map((biz) => {
             const hl = entityHighlights[biz.slug];
             const pageHref = asset(`${basePrefix}/${biz.slug}`);
-            const isLast = idx === businesses.length - 1;
             return (
               <article
                 key={biz.slug}
@@ -139,16 +129,10 @@ export default function Businesses({ locale }: Props) {
                   />
                 </div>
 
-                {/* 상단: 선순환 단계 / 법인격 */}
+                {/* 상단: 사업 분야 / 법인격 */}
                 <div className="flex items-start justify-between gap-3 p-6 sm:p-7">
-                  <span className="inline-flex items-center gap-2 border border-white/30 bg-black/20 px-3 py-1.5 text-[13px] font-bold tracking-[-0.01em] backdrop-blur-sm">
-                    {hl.cycleTitle[locale]}
-                    <span aria-hidden="true" className="text-white/70">
-                      {isLast ? "↺" : "→"}
-                    </span>
-                    <span className="sr-only">({isLast ? t.loopHint : t.nextHint})</span>
-                  </span>
-                  <span className="pt-1.5 text-right text-[12.5px] font-medium text-white/80">{biz.entityType[locale]}</span>
+                  <span className="pt-1 text-[14.5px] font-bold tracking-[-0.015em]">{biz.roleTag[locale]}</span>
+                  <span className="pt-1 text-right text-[13px] font-medium text-white/80">{biz.entityType[locale]}</span>
                 </div>
 
                 {/* 하단: 이름 · 역할 한 줄 → (펼침) 주요 업무 · 바로가기 */}
@@ -174,23 +158,15 @@ export default function Businesses({ locale }: Props) {
                       <ul className="relative z-10 mt-2.5 flex flex-wrap gap-2">
                         {hl.services[locale].map((svc) => (
                           <li key={svc.label}>
-                            {svc.anchor ? (
-                              <a
-                                href={`${pageHref}${svc.path ?? ""}#${svc.anchor}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 border border-white/35 bg-black/15 px-3 py-1.5 text-[13.5px] font-semibold backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-ink"
-                              >
-                                {svc.label}
-                                <span aria-hidden="true" className="text-[11px]">
-                                  ↗
-                                </span>
-                              </a>
-                            ) : (
-                              <span className="inline-flex border border-white/35 bg-black/15 px-3 py-1.5 text-[13.5px] font-semibold backdrop-blur-sm">
-                                {svc.label}
-                              </span>
-                            )}
+                            <a
+                              href={`${pageHref}${svc.path}#${svc.anchor}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex border border-white/35 bg-black/15 px-3 py-1.5 text-[13.5px] font-semibold backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-ink"
+                            >
+                              {svc.label}
+                              <span className="sr-only"> ({t.newTabHint})</span>
+                            </a>
                           </li>
                         ))}
                       </ul>

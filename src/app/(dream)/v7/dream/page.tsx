@@ -4,7 +4,7 @@ import HomePage from "@/drafts/v7/dream/pages/HomePage";
 export const metadata: Metadata = {
   title: { absolute: "사단법인 꿈을 키우는 세상" },
   description:
-    "꿈을 현실로 만들어 주기 위한 작은 실천. 청소년 · 청장년 · 취약계층 · 학부모와 함께하는 비영리 사단법인.",
+    "청소년과 취약계층, 학부모를 위한 연극·음악 교육과 공연, 나눔 사업을 운영하는 비영리 사단법인입니다.",
 };
 
 export default function DreamHomeKoPage() {

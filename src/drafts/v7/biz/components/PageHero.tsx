@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ui, type BizPage, type Locale } from "../i18n";
+import { bizHref, ui, type BizPage, type Locale } from "../i18n";
 import { nav } from "../content/company";
 import { pageHeads } from "../content/home";
 import StrokeField from "./StrokeField";
-import { Lines } from "./ui";
+import { Icon, Lines } from "./ui";
 
-/** 하위 페이지 머리 — 흰 바탕의 큰 제목 + 오른쪽으로 오르는 붓결, 아래에 끈적하게 붙는 밑줄형 목차 */
+/** 하위 페이지 머리 — 현재 위치 + 메뉴 이름 제목 + 오른쪽으로 오르는 붓결, 아래에 끈적하게 붙는 하위 메뉴 */
 export default function PageHero({ locale, page }: { locale: Locale; page: Exclude<BizPage, "home"> }) {
   const head = pageHeads[page];
   const tabs = nav.find((n) => n.page === page)!.sub;
@@ -40,13 +40,26 @@ export default function PageHero({ locale, page }: { locale: Locale; page: Exclu
         <div className="pointer-events-none absolute inset-0 hidden md:block">
           <StrokeField preset="page" />
         </div>
-        <div className="bz-container relative pb-10 pt-14 sm:pt-20 md:pb-28 md:pt-24">
-          <h1 className="bz-h1 max-w-[16em]">
+        <div className="bz-container relative pb-8 pt-12 sm:pt-16 md:pb-24 md:pt-20">
+          <ol aria-label={ui.here[locale]} className="bz-rise mb-5 flex items-center gap-1.5 text-[15px] text-ink-mute" style={{ ["--d" as string]: "200ms" }}>
+            <li>
+              <a href={bizHref(locale, "home")} className="hover:text-ink">
+                {ui.home[locale]}
+              </a>
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Icon name="down" size={15} className="-rotate-90" />
+              <span aria-current="page" className="font-bold text-ink">
+                {head.title[locale]}
+              </span>
+            </li>
+          </ol>
+          <h1 className="bz-h1 max-w-[16em] font-bold">
             <Lines text={head.title[locale]} hero />
           </h1>
           <p className="bz-lead bz-rise mt-6 max-w-[34em] text-ink-soft">{head.lead[locale]}</p>
         </div>
-        <div className="h-[150px] md:hidden">
+        <div className="h-[120px] md:hidden">
           <StrokeField preset="page" />
         </div>
       </section>

@@ -39,7 +39,7 @@ function sector(a0: number, a1: number) {
   return `M${x0} ${y0} A${R_OUT} ${R_OUT} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${R_IN} ${R_IN} 0 0 0 ${x3} ${y3} Z`;
 }
 
-export default function DreamCircle({ locale, hint }: { locale: Locale; hint: string }) {
+export default function DreamCircle({ locale, label }: { locale: Locale; label: string }) {
   const [active, setActive] = useState<TargetId>("youth");
   const [hover, setHover] = useState<TargetId | null>(null);
   const [auto, setAuto] = useState(true);
@@ -76,7 +76,7 @@ export default function DreamCircle({ locale, hint }: { locale: Locale; hint: st
     <div ref={rootRef} className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
       {/* 원 */}
       <div className="relative mx-auto w-full max-w-[520px] lg:col-span-6">
-        <svg viewBox="0 0 400 400" className="w-full overflow-visible" role="img" aria-label={hint}>
+        <svg viewBox="0 0 400 400" className="w-full overflow-visible" role="img" aria-label={label}>
           <circle
             cx={C}
             cy={C}
@@ -148,12 +148,11 @@ export default function DreamCircle({ locale, hint }: { locale: Locale; hint: st
           </g>
           <circle cx={C} cy={C} r={R_IN - 12} fill="none" stroke="#ffffff" strokeWidth="4" />
         </svg>
-        <p className="mt-2 text-center text-[13px] font-semibold text-ink-mute">{hint}</p>
       </div>
 
       {/* 대상 탭 + 프로그램 */}
       <div className="lg:col-span-6">
-        <div role="tablist" aria-label={hint} className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label={label} className="flex flex-wrap gap-2">
           {targets.map((t) => (
             <button
               key={t.id}
@@ -206,13 +205,10 @@ function TargetPanel({ target, locale }: { target: (typeof targets)[number]; loc
         {target.summary[locale]}
       </p>
       <ul className="mt-7 divide-y divide-line border-y border-line">
-        {target.programs.map((p, i) => (
-          <li key={p.name.ko} className="grid grid-cols-[44px_1fr] items-baseline gap-2 py-5">
-            <span className="text-[15px] font-extrabold tabular-nums text-wine">{String(i + 1).padStart(2, "0")}</span>
-            <div>
-              <p className="text-[17.5px] font-bold tracking-[-0.03em] text-ink">{p.name[locale]}</p>
-              <p className="mt-1 text-[15px] leading-[1.65] text-ink-soft">{p.desc[locale]}</p>
-            </div>
+        {target.programs.map((p) => (
+          <li key={p.name.ko} className="grid gap-1 py-5 sm:grid-cols-[190px_1fr] sm:items-baseline sm:gap-5">
+            <p className="text-[17.5px] font-bold tracking-[-0.03em] text-ink">{p.name[locale]}</p>
+            <p className="text-[15.5px] leading-[1.65] text-ink-soft">{p.desc[locale]}</p>
           </li>
         ))}
       </ul>

@@ -36,10 +36,10 @@ export const nav: Record<Locale, NavItem[]> = {
       label: "사무소 소개",
       page: "about",
       sub: [
-        { label: "철학", hash: "philosophy" },
+        { label: "사무소 개요", hash: "overview" },
         { label: "대표 변리사", hash: "attorney" },
         { label: "전문 인력", hash: "team" },
-        { label: "지정 · 인증", hash: "credentials" },
+        { label: "지정·자문 현황", hash: "credentials" },
         { label: "오시는 길", hash: "location" },
       ],
     },
@@ -47,28 +47,24 @@ export const nav: Record<Locale, NavItem[]> = {
       label: "업무 분야",
       page: "practice",
       sub: [
-        { label: "선행기술조사 · 특허맵", hash: "research" },
-        { label: "출원 · 명세서", hash: "filing" },
-        { label: "등급별 특허 관리", hash: "grades" },
-        { label: "심사 · 분쟁 대응", hash: "trends" },
-        { label: "대학 · 연구기관", hash: "university" },
+        { label: "특허·실용신안", hash: "patents" },
+        { label: "상표·디자인", hash: "trademarks" },
+        { label: "해외출원", hash: "overseas" },
+        { label: "심판·분쟁", hash: "disputes" },
+        { label: "선행기술조사·특허맵", hash: "research" },
+        { label: "특허 포트폴리오 관리", hash: "portfolio" },
+        { label: "대학·연구기관", hash: "university" },
       ],
     },
+    { label: "수행 실적", page: "results" },
     {
-      label: "수행 실적",
-      page: "results",
-      sub: [
-        { label: "분야별 실적", hash: "list" },
-        { label: "대표 사례", hash: "cases" },
-      ],
-    },
-    {
-      label: "특허 상담",
+      label: "상담 안내",
       page: "contact",
       sub: [
-        { label: "특허 사전진단", hash: "diagnosis" },
         { label: "상담 신청", hash: "form" },
         { label: "상담 절차", hash: "process" },
+        { label: "자주 묻는 질문", hash: "faq" },
+        { label: "특허 사전진단", hash: "diagnosis" },
       ],
     },
   ],
@@ -77,42 +73,71 @@ export const nav: Record<Locale, NavItem[]> = {
       label: "About",
       page: "about",
       sub: [
-        { label: "Philosophy", hash: "philosophy" },
-        { label: "Managing Attorney", hash: "attorney" },
-        { label: "Our Team", hash: "team" },
+        { label: "Overview", hash: "overview" },
+        { label: "Managing attorney", hash: "attorney" },
+        { label: "Our team", hash: "team" },
         { label: "Designations", hash: "credentials" },
         { label: "Location", hash: "location" },
       ],
     },
     {
-      label: "Practice",
+      label: "Practice areas",
       page: "practice",
       sub: [
-        { label: "Prior Art & Patent Maps", hash: "research" },
-        { label: "Filing & Drafting", hash: "filing" },
-        { label: "Portfolio Grades", hash: "grades" },
-        { label: "Prosecution & Disputes", hash: "trends" },
-        { label: "Universities & Institutes", hash: "university" },
+        { label: "Patents and utility models", hash: "patents" },
+        { label: "Trademarks and designs", hash: "trademarks" },
+        { label: "International filing", hash: "overseas" },
+        { label: "Trials and disputes", hash: "disputes" },
+        { label: "Prior art and patent maps", hash: "research" },
+        { label: "Portfolio management", hash: "portfolio" },
+        { label: "Universities and institutes", hash: "university" },
       ],
     },
+    { label: "Track record", page: "results" },
     {
-      label: "Track Record",
-      page: "results",
-      sub: [
-        { label: "By Field", hash: "list" },
-        { label: "Case Studies", hash: "cases" },
-      ],
-    },
-    {
-      label: "Consultation",
+      label: "Contact",
       page: "contact",
       sub: [
-        { label: "Patentability Check", hash: "diagnosis" },
-        { label: "Request Form", hash: "form" },
-        { label: "How It Works", hash: "process" },
+        { label: "Contact form", hash: "form" },
+        { label: "Process", hash: "process" },
+        { label: "FAQ", hash: "faq" },
+        { label: "Patentability check", hash: "diagnosis" },
       ],
     },
   ],
+};
+
+/* ---------------------------------------------------------------- 사무소 개요 */
+
+export const overview: Record<Locale, { title: string; motto: string; body: string[]; rows: Array<{ k: string; v: string }> }> = {
+  ko: {
+    title: "사무소 개요",
+    motto: "태양처럼 빛나도록,\n{em}그림자처럼{/em} 늘 곁에서.",
+    body: [
+      "국제특허법률사무소 미래연은 특허와 실용신안, 상표, 디자인의 출원과 심사 대응, 심판을 수행하는 특허사무소입니다. 전기·전자, 반도체·디스플레이, 정보통신, 소재 분야를 중심으로 기업과 대학, 연구기관의 권리화를 맡아 왔습니다.",
+      "관계사인 ㈜솔투미래연과 협력해 등록한 특허의 기술이전과 IP금융, 연구소기업 설립도 지원합니다.",
+    ],
+    rows: [
+      { k: "사무소명", v: "국제특허법률사무소 미래연" },
+      { k: "대표", v: "변리사 조경화" },
+      { k: "업무 분야", v: "특허·실용신안·상표·디자인 출원, 해외출원, 심판·분쟁, 선행기술조사·특허맵" },
+      { k: "소속", v: "미래연 그룹" },
+    ],
+  },
+  en: {
+    title: "Overview",
+    motto: "To let you shine like the sun,\nand stay by your side {em}like a shadow{/em}.",
+    body: [
+      "Mireyun International Patent & Law Firm handles filing, prosecution and trials for patents, utility models, trademarks and designs. We work with companies, universities and research institutes, mainly in electronics, semiconductors and displays, ICT and materials.",
+      "With our affiliate SOL2 MIREYUN, we also support licensing, IP finance and research spin-offs based on registered patents.",
+    ],
+    rows: [
+      { k: "Firm", v: "Mireyun International Patent & Law Firm" },
+      { k: "Head", v: "Kyunghwa Cho, Patent Attorney" },
+      { k: "Practice", v: "Patents, utility models, trademarks, designs, international filing, trials, prior art search" },
+      { k: "Group", v: "SOL2 MIREYUN Group" },
+    ],
+  },
 };
 
 /* ---------------------------------------------------------------- 대표 변리사 */
@@ -132,7 +157,7 @@ export const attorney: Record<Locale, Attorney> = {
   ko: {
     name: ceoKo.name,
     role: ceoKo.role,
-    statement: ceoKo.statement,
+    statement: "공학박사이자 법학석사로 특허청 심사관을 지냈으며, 특허 출원과 심사 대응, 기술이전 업무를 이끌고 있습니다.",
     licenses: ceoKo.licenses,
     companies: ceoKo.companies,
     education: [
@@ -140,17 +165,17 @@ export const attorney: Record<Locale, Attorney> = {
       { label: "법학", items: ceoKo.education.law },
     ],
     timeline: [
-      { period: "1987–1997", title: "대우전자 전략연구소 책임연구원", detail: "반도체 · 디스플레이 연구", track: "engineering" },
+      { period: "1987–1997", title: "대우전자 전략연구소 책임연구원", detail: "반도체·디스플레이 연구", track: "engineering" },
       {
         period: "1997–2004",
-        title: "특허청 심사관 · 중소기업전략자문 사무관",
-        detail: "영상 Division · LCD · OLED · 3D Display 심사",
+        title: "특허청 심사관·중소기업전략자문 사무관",
+        detail: "영상, LCD, OLED, 3D 디스플레이 심사",
         track: "examiner",
       },
       {
         period: "현재",
         title: "국제특허법률사무소 미래연 대표 변리사",
-        detail: "권리화부터 기술이전 · 사업화 · IP 금융까지",
+        detail: "특허 출원·심판, 기술이전, IP금융",
         track: "attorney",
       },
     ],
@@ -160,7 +185,7 @@ export const attorney: Record<Locale, Attorney> = {
     name: "Kyunghwa Cho",
     role: "Managing Patent Attorney",
     statement:
-      "A former examiner at the Korean Intellectual Property Office with both a Ph.D. in engineering and a master’s in law, leading clients from protection all the way to commercialization.",
+      "Ph.D. in engineering and LL.M. A former examiner at the Korean Intellectual Property Office, now leading patent filing, prosecution and licensing work.",
     licenses: ["Patent Attorney", "Technology Transaction Agent", "Business Valuation Analyst", "Copyright Manager"],
     companies: ["CEO, Growing Dreams Association", "CEO, SOL2 MIREYUN Co., Ltd. (IP commercialization)"],
     education: [
@@ -190,19 +215,19 @@ export const attorney: Record<Locale, Attorney> = {
       {
         period: "1997–2004",
         title: "Patent Examiner, Korean Intellectual Property Office",
-        detail: "Imaging division — LCD, OLED and 3D display",
+        detail: "Imaging, LCD, OLED and 3D display",
         track: "examiner",
       },
       {
         period: "Today",
         title: "Managing Attorney, Mireyun Patent & Law",
-        detail: "From protection to licensing, commercialization and IP finance",
+        detail: "Filing, trials, licensing and IP finance",
         track: "attorney",
       },
     ],
     career: [
-      "IP commercialization consulting partner certified by KIAT (Ministry of Trade, Industry and Energy)",
-      "Designated advisory institution, MOTIE commercialization advisory program (consortium with SNU Engineering Consulting Center)",
+      "IP commercialization consulting partner certified by KIAT (Ministry of Trade, Industry and Resources)",
+      "Designated advisory institution, MOTIR commercialization advisory program (consortium with SNU Engineering Consulting Center)",
       "Advisory member, SERI venture and management consulting forum",
       "Technology valuation adviser to Techno Parks and IP Centers in Gyeonggi, Jeonnam, Mokpo, Gwangju, Seoul, North Chungnam and Daegu",
       "Patent adviser, G4B (Government for Business) programme",
@@ -220,52 +245,38 @@ export const attorney: Record<Locale, Attorney> = {
 
 /* ---------------------------------------------------------------- 전문 인력 · 지정 */
 
-export const team: Record<Locale, { title: string; body: string; parts: Array<{ head: string; text: string; icon: TeamIcon }> }> = {
+export const team: Record<Locale, { title: string; lead: string; rows: Array<{ head: string; text: string }> }> = {
   ko: {
-    title: "분야별 전문가가\n한 사건을 함께 봅니다",
-    body: "변리사와 기술 · 금융 · 경영 전문가가 한 팀으로 움직입니다. 수요 기업의 애로 기술과 연구자의 개발 방향을 맞춰 서로 도움이 되는 연결을 만듭니다.",
-    parts: [
-      { head: "자격", text: "변리사 · 기술사 · 기술거래사 · 기술가치평가사 · 지식재산분석사", icon: "badge" },
-      { head: "경력", text: "해당 분야 경력 10년 이상의 전문 인력", icon: "clock" },
-      { head: "전공", text: "전기 · 전자 · 화학 · 기계 · 통신 / 법학 · 경제 · 경영 · 회계 / 기술경영(MOT)", icon: "atom" },
-      { head: "네트워크", text: "산 · 학 · 연 기술이전, 전문 인력 중개, 기술 매칭과 사업화 인프라", icon: "network" },
+    title: "전문 인력",
+    lead: "변리사와 기술·금융·경영 분야 전문가가 사건의 성격에 맞춰 함께 참여합니다.",
+    rows: [
+      { head: "자격", text: "변리사, 기술사, 기술거래사, 기술가치평가사, 지식재산분석사" },
+      { head: "경력", text: "해당 분야 경력 10년 이상" },
+      { head: "이공계 전공", text: "전기, 전자, 화학, 기계, 통신" },
+      { head: "인문·경영 전공", text: "법학, 경제, 경영, 회계, 기술경영(MOT)" },
     ],
   },
   en: {
-    title: "Specialists from every field\nlook at each case together",
-    body: "Patent attorneys work alongside technology, finance and management specialists as one team, matching companies’ technical needs with researchers’ development paths.",
-    parts: [
-      {
-        head: "Qualifications",
-        text: "Patent attorneys, professional engineers, technology transaction agents, valuation analysts, IP analysts",
-        icon: "badge",
-      },
-      { head: "Experience", text: "Specialists with 10+ years in their field", icon: "clock" },
-      {
-        head: "Disciplines",
-        text: "Electrical, electronic, chemical, mechanical, telecom / law, economics, business, accounting / MOT",
-        icon: "atom",
-      },
-      {
-        head: "Network",
-        text: "Industry–academia–research transfer, specialist referral, technology matching and commercialization",
-        icon: "network",
-      },
+    title: "Our team",
+    lead: "Patent attorneys work with technology, finance and management specialists according to the case.",
+    rows: [
+      { head: "Qualifications", text: "Patent attorneys, professional engineers, technology transaction agents, valuation analysts, IP analysts" },
+      { head: "Experience", text: "10+ years in the relevant field" },
+      { head: "Science and engineering", text: "Electrical, electronic, chemical, mechanical, telecom" },
+      { head: "Law and business", text: "Law, economics, business, accounting, management of technology" },
     ],
   },
 };
 
-export type TeamIcon = "badge" | "clock" | "atom" | "network";
-
 export const credentials: Record<Locale, Array<{ kind: string; text: string }>> = {
   ko: [
     { kind: "지정", text: "산업통상부 지정 기술거래기관" },
-    { kind: "지정", text: "중소벤처기업부 · 기술보증기금 민간기술거래기관" },
+    { kind: "지정", text: "중소벤처기업부·기술보증기금 민간기술거래기관" },
     { kind: "선정", text: "KIAT IP사업화 컨설팅 협력업체" },
     { kind: "자문", text: "금융기관 기술이전 자문기관" },
   ],
   en: [
-    { kind: "Designated", text: "Technology transaction agency, Ministry of Trade, Industry and Energy" },
+    { kind: "Designated", text: "Technology transaction agency, Ministry of Trade, Industry and Resources" },
     { kind: "Designated", text: "Private technology transaction agency, Ministry of SMEs & Startups · KOTEC" },
     { kind: "Selected", text: "IP commercialization consulting partner, KIAT" },
     { kind: "Advisory", text: "Technology transfer adviser to financial institutions" },
@@ -275,13 +286,13 @@ export const credentials: Record<Locale, Array<{ kind: string; text: string }>> 
 /** 법률 고지 — 사업계획서 「운영 리스크 및 관리방안」을 공개 문구로 옮김 */
 export const notices: Record<Locale, string[]> = {
   ko: [
-    "특허 출원 · 심판 등 대리 업무는 변리사가 직접 수행합니다.",
-    "사전진단과 상담 안내는 참고용이며, 특허 등록 · 자금 선정을 보장하지 않습니다.",
-    "출원 전 기술은 공개되면 신규성을 잃을 수 있습니다. 자세한 기술 내용은 상담 과정에서 담당 변리사에게만 전달해 주세요.",
+    "특허 출원·심판 등 대리 업무는 변리사가 직접 수행합니다.",
+    "사전진단과 상담 내용은 참고 자료이며, 특허 등록을 보장하지 않습니다.",
+    "출원 전 기술은 공개되면 등록받지 못할 수 있습니다. 상세 내용은 상담 과정에서 담당 변리사에게 전달해 주세요.",
   ],
   en: [
     "Filing and other representation before the IP office are carried out by registered patent attorneys.",
-    "Our online check and initial guidance are for reference only and do not guarantee registration or funding.",
+    "Our online check and initial guidance are for reference only and do not guarantee registration.",
     "Disclosing an invention before filing can destroy its novelty. Please share technical details only with your attorney during consultation.",
   ],
 };
@@ -295,5 +306,5 @@ export const location = {
     fax: { ko: "팩스", en: "Fax" },
     email: { ko: "이메일", en: "Email" },
   },
-  title: { ko: "서울 강남, 그룹과 같은 공간에 있습니다.", en: "In Gangnam, Seoul — alongside the group." },
+  title: { ko: "오시는 길", en: "Location" },
 };

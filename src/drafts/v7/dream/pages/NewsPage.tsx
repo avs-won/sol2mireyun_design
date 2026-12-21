@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { IS_DRAFT } from "@/lib/env";
 import { ScrollTrigger } from "@/drafts/v7/lib/motion";
-import { ui, type Locale } from "../i18n";
+import { type Locale } from "../i18n";
 import { newsUi, pageHeads } from "../content/home";
 import { nav } from "../content/org";
-import { donationReportYears, formatNewsDate, newsCategoryLabel, sortedNews, type NewsCategory } from "../content/news";
+import { formatNewsDate, newsCategoryLabel, sortedNews, type NewsCategory } from "../content/news";
 import DreamShell from "../components/DreamShell";
 import PageHero from "../components/PageHero";
 import PhotoGallery from "../components/PhotoGallery";
 import { gallery, galleryHeads } from "../content/gallery";
-import { Lines } from "../components/ui";
+import { SectionHead } from "../components/ui";
 
 type Filter = NewsCategory | "all";
 const filters: Filter[] = ["all", "notice", "press", "activity"];
@@ -56,20 +55,19 @@ export default function NewsPage({ locale }: { locale: Locale }) {
   return (
     <DreamShell locale={locale} page="news">
       <PageHero
-        kicker={pageHeads.news.kicker[locale]}
+        locale={locale}
         title={pageHeads.news.title[locale]}
         lead={pageHeads.news.lead[locale]}
         tabs={tabs}
-        navLabel={ui[locale].onThisPage}
-        image={"/v7/dream/prog-musical.jpg"}
-        imageAlt={locale === "ko" ? "조명이 비추는 창작 뮤지컬 무대" : "An original musical on a lit stage"}
+        image="/v7/dream/archive/upcycle-silkscreen.jpg"
+        imageAlt={locale === "ko" ? "실크스크린 워크숍 부스의 참여자들" : "Participants at a silkscreen workshop booth"}
       />
 
-      {/* ───────── 소식 아카이브 ───────── */}
+      {/* ───────── 공지·소식 ───────── */}
       <section id="archive" className="py-24 sm:py-28">
         <div className="dr-container">
           <div className="flex flex-wrap items-center justify-between gap-5 border-b border-line pb-6">
-            <h2 className="text-[24px] font-extrabold tracking-[-0.045em] text-ink">{tabs[0].label}</h2>
+            <h2 className="dr-h2 text-ink">{tabs[0].label}</h2>
             <div role="group" aria-label={newsUi.filterLabel[locale]} className="flex flex-wrap gap-2">
               {filters.map((f) => {
                 const count = f === "all" ? all.length : all.filter((n) => n.category === f).length;
@@ -103,7 +101,7 @@ export default function NewsPage({ locale }: { locale: Locale }) {
             {yearsDesc.length === 0 && <p className="py-16 text-center text-ink-mute">{newsUi.empty[locale]}</p>}
             {yearsDesc.map((y) => (
               <div key={y} className="grid gap-4 border-b border-line py-10 lg:grid-cols-12 lg:gap-10">
-                <p className="dr-accent text-[48px] leading-none text-wine lg:col-span-2 lg:pt-4">{y}</p>
+                <p className="text-[24px] font-extrabold tabular-nums text-wine lg:col-span-2 lg:pt-5">{y}</p>
                 <ul className="lg:col-span-10">
                   {byYear[y].map((n) => {
                     const isOpen = open === n.id;
@@ -125,7 +123,7 @@ export default function NewsPage({ locale }: { locale: Locale }) {
                                 {n.title[locale]}
                               </span>
                               <span className="mt-1 block text-[13px] font-medium text-ink-mute">
-                                <span className="sm:hidden">{newsCategoryLabel[n.category][locale]} · </span>
+                                <span className="mr-2 text-wine sm:hidden">{newsCategoryLabel[n.category][locale]}</span>
                                 <time dateTime={n.date}>{formatNewsDate(n.date, locale)}</time>
                               </span>
                             </span>
@@ -158,80 +156,14 @@ export default function NewsPage({ locale }: { locale: Locale }) {
               </div>
             ))}
           </div>
-          {IS_DRAFT && <p className="mt-8 text-[13px] text-ink-mute">{newsUi.updateNote[locale]}</p>}
         </div>
       </section>
 
-      {/* ───────── 사진 자료 (기존 사이트 커뮤니티 > 사진자료) ───────── */}
+      {/* ───────── 활동사진 (기존 사이트 커뮤니티 > 사진자료) ───────── */}
       <section id="photos" className="bg-paper py-24 sm:py-28">
         <div className="dr-container">
-          <div className="pb-10 sm:pb-14">
-            <p data-dr-reveal className="dr-kicker">
-              {galleryHeads.kicker[locale]}
-            </p>
-            <h2 className="dr-h2 mt-4 text-ink">
-              <Lines text={galleryHeads.title[locale]} />
-            </h2>
-            <p data-dr-reveal className="mt-5 max-w-[56ch] text-[16px] leading-[1.75] text-ink-soft">
-              {galleryHeads.lead[locale]}
-            </p>
-          </div>
+          <SectionHead title={galleryHeads.title[locale]} lead={galleryHeads.lead[locale]} />
           <PhotoGallery locale={locale} items={gallery} />
-        </div>
-      </section>
-
-      {/* ───────── 기부금 공개 ───────── */}
-      <section id="transparency" className="rounded-t-[40px] bg-plum py-24 text-white sm:rounded-t-[64px] sm:py-32">
-        <div className="dr-container">
-          <div className="grid gap-6 pb-12 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p data-dr-reveal className="dr-kicker text-rose!">
-                {tabs[1].label}
-              </p>
-              <h2 className="dr-h2 mt-4">
-                <Lines text={newsUi.transparencyTitle[locale]} />
-              </h2>
-            </div>
-            <p data-dr-reveal className="max-w-[46ch] text-[16px] leading-[1.8] text-white/70 lg:col-span-5">
-              {newsUi.transparencyLead[locale]}
-            </p>
-          </div>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {donationReportYears.map((y, i) => (
-              <li key={y} data-dr-reveal>
-                <div
-                  className={`group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-[20px] border p-5 transition-colors duration-500 ${
-                    i === 0
-                      ? "border-wine bg-wine"
-                      : "border-white/12 bg-white/[0.04] hover:border-wine hover:bg-wine/60"
-                  }`}
-                >
-                  <span className="flex items-center justify-between gap-2 text-[11.5px] font-bold tracking-[0.04em] text-rose">
-                    {locale === "ko" ? "기부금 활용 명세" : "Donation report"}
-                    {i === 0 && (
-                      <span className="rounded-full bg-white/15 px-2 py-0.5 text-white">
-                        {locale === "ko" ? "최신" : "Latest"}
-                      </span>
-                    )}
-                  </span>
-                  <span className="dr-accent text-[clamp(34px,3vw,44px)] leading-none">{y}</span>
-                  <span className="flex items-center gap-1.5 text-[12.5px] font-semibold text-white/70">
-                    <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
-                      <path
-                        d="M3 8.5l3 3 7-7"
-                        fill="none"
-                        stroke="#e8a0b2"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    {newsUi.published[locale]}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </DreamShell>

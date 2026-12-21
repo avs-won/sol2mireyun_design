@@ -52,7 +52,7 @@ export default function FundingStairs({ locale }: { locale: Locale }) {
     <section id="funding-stairs" className="overflow-hidden bg-fog pt-20 sm:pt-28">
       <div className="bz-container relative lg:min-h-[840px]">
         <div className="relative z-10 max-w-[440px] pb-10 lg:pb-0">
-          <p className="mb-3 text-[16px] font-bold text-teal-deep">{locale === "ko" ? "IP 금융" : "IP finance"}</p>
+          <p className="mb-3 text-[16px] font-bold text-teal-deep">{locale === "ko" ? "IP금융" : "IP finance"}</p>
           <h2 className="bz-h2">
             <Lines text={fundingCopy.homeTitle[locale]} />
           </h2>
@@ -86,7 +86,7 @@ export default function FundingStairs({ locale }: { locale: Locale }) {
                 className={`bz-stair pointer-events-auto ${s.bg} ${s.text}`}
                 data-active={i === active}
                 data-dim={!match(f)}
-                style={{ height: s.h }}
+                style={{ height: i === 0 && locale !== "ko" ? s.h + 48 : s.h }}
               >
                 <div className="p-5 xl:p-6">
                   <button
@@ -146,7 +146,7 @@ export default function FundingStairs({ locale }: { locale: Locale }) {
       </div>
       <div className="bg-paper">
         <div className="bz-container flex justify-end pt-7">
-          <MoreLink href={bizHref(locale, "finance", "funding")}>{fundingCopy.more[locale]}</MoreLink>
+          <MoreLink href={bizHref(locale, "finance")}>{fundingCopy.more[locale]}</MoreLink>
         </div>
       </div>
     </section>

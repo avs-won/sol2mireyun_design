@@ -82,7 +82,7 @@ export default function PhotoGallery({
               type="button"
               onClick={() => show(i)}
               className={`group relative block w-full overflow-hidden rounded-[20px] text-left ${
-                variant === "home" && i === 0 ? "aspect-square lg:aspect-auto lg:h-full" : "aspect-square"
+                variant === "home" ? "aspect-square lg:aspect-auto lg:h-full" : "aspect-square"
               } ${dark ? "bg-white/8" : "bg-blush"}`}
               aria-label={`${it.title[locale]}${meta(it) ? ` · ${meta(it)}` : ""}`}
             >
@@ -118,7 +118,7 @@ export default function PhotoGallery({
 
       <dialog
         ref={dialogRef}
-        aria-label={cur ? cur.title[locale] : galleryHeads.kicker[locale]}
+        aria-label={cur ? cur.title[locale] : galleryHeads.title[locale]}
         className="dr-lightbox m-auto border-0 outline-none w-[min(92vw,900px)] max-w-none overflow-visible bg-transparent p-0 text-white backdrop:bg-plum/85 backdrop:backdrop-blur-sm"
         onClick={(e) => {
           if (e.target === e.currentTarget) dialogRef.current?.close();
@@ -139,7 +139,10 @@ export default function PhotoGallery({
             <figcaption className="mx-auto mt-5 flex max-w-[820px] flex-wrap items-start justify-between gap-4">
               <div className="max-w-[56ch]">
                 <p className="text-[12.5px] font-bold tracking-[0.04em] text-rose">
-                  {meta(cur) || galleryHeads.kicker[locale]} · {(open ?? 0) + 1} / {items.length}
+                  {meta(cur) || galleryHeads.title[locale]}
+                  <span className="ml-3 text-white/60">
+                    {(open ?? 0) + 1} / {items.length}
+                  </span>
                 </p>
                 <p className="mt-1.5 text-[19px] font-bold tracking-[-0.03em]">{cur.title[locale]}</p>
                 <p className="mt-1.5 text-[14.5px] leading-[1.7] text-white/75">{cur.caption[locale]}</p>

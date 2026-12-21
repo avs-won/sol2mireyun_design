@@ -98,8 +98,7 @@ export default function CompaniesDrawer({ open, onClose, locale, returnFocusRef 
         <div className="border-b border-line px-8 pb-0 pt-7">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.14em] text-ink-mute">SOL2 MIREYUN GROUP</p>
-              <h2 id="v7-drawer-title" className="mt-1.5 text-[21px] font-bold tracking-[-0.03em] text-ink">
+              <h2 id="v7-drawer-title" className="text-[21px] font-bold tracking-[-0.03em] text-ink">
                 {t.drawerTitle}
               </h2>
               <p className="mt-1.5 text-[13.5px] text-ink-mute">{t.drawerSub}</p>
@@ -163,8 +162,8 @@ export default function CompaniesDrawer({ open, onClose, locale, returnFocusRef 
               />
 
               <div className="min-w-0">
-                <span className="text-[12px] font-bold" style={{ color: biz.theme.accent }}>
-                  {biz.entityType[locale]} · {biz.roleTag[locale]}
+                <span className="text-[12.5px] font-bold" style={{ color: biz.theme.accent }}>
+                  {biz.roleTag[locale]}
                 </span>
                 <h3 className="mt-1.5 text-[19px] font-bold tracking-[-0.028em] text-ink">{biz.name[locale]}</h3>
                 <p className="mt-1.5 text-[14px] leading-[1.66] text-ink-soft">{biz.shortDesc[locale]}</p>

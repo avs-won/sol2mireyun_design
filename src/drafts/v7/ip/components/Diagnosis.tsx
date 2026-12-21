@@ -11,6 +11,8 @@ import { Arrow, Picto } from "./ui";
  * "상담 신청하기"를 누를 때만 sessionStorage에 요약을 담아 상담 폼(본문에 첨부)으로 넘긴다.
  */
 export const DIAG_STORAGE_KEY = "ip-diagnosis";
+/** 진단 결과를 저장했다는 알림 — 같은 페이지에 있는 상담 폼이 받아 첨부한다 */
+export const DIAG_EVENT = "ip-diagnosis-saved";
 
 export default function Diagnosis({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
   const t = diagnosis[locale];
@@ -43,6 +45,7 @@ export default function Diagnosis({ locale, compact = false }: { locale: Locale;
     const summary = t.questions.map((q) => `${q.q} → ${q.answers.find((a) => a.value === answers[q.id])?.label ?? "-"}`).join("\n");
     try {
       sessionStorage.setItem(DIAG_STORAGE_KEY, summary);
+      window.dispatchEvent(new Event(DIAG_EVENT));
     } catch {
       /* 저장소를 못 쓰면 결과 없이 이동 */
     }

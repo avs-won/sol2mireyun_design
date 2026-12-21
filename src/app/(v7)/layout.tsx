@@ -6,9 +6,9 @@ import DraftSwitcher from "@/components/DraftSwitcher";
 import { asset, IS_DRAFT } from "@/lib/env";
 import { site } from "@/content/site";
 
-const title = "미래연 그룹 — SOL2 MIREYUN GROUP";
+const title = "미래연 그룹 | SOL2 MIREYUN GROUP";
 const description =
-  "태양처럼 빛나도록, 그림자처럼 늘 곁에서. 지식재산 권리화, 기술사업화·IP 금융, 사회적 나눔의 세 사업을 연결하는 미래연 그룹 대표 홈페이지입니다.";
+  "미래연 그룹 대표 홈페이지. 국제특허법률사무소 미래연, ㈜솔투미래연, 사단법인 꿈을 키우는 세상의 사업을 안내합니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.url),

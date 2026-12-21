@@ -9,6 +9,8 @@ export function addressFor(locale: Locale): string {
   return contact.masked ? "Gangnam-gu, Seoul, Korea" : location.addressEn;
 }
 
+const ORDER = ["about", "results", "practice", "contact"];
+
 export default function Footer({ locale }: { locale: Locale }) {
   const t = ui[locale];
   const family = [
@@ -31,7 +33,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-16 grid gap-12 border-t border-white/14 pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
               <IpMark inverted size={38} />
               <p className="text-[18px] font-extrabold tracking-[-0.04em]">{firm.name[locale]}</p>
@@ -62,15 +64,16 @@ export default function Footer({ locale }: { locale: Locale }) {
             </dl>
             <ul className="mt-6 space-y-1 text-[12.5px] leading-[1.6] text-white/45">
               {notices[locale].slice(0, 2).map((n) => (
-                <li key={n}>· {n}</li>
+                <li key={n}>{n}</li>
               ))}
             </ul>
           </div>
 
-          <nav aria-label={locale === "ko" ? "사이트맵" : "Sitemap"} className="lg:col-span-4">
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-7">
-              {nav[locale].map((item) => (
-                <li key={item.label}>
+          <nav aria-label={locale === "ko" ? "사이트맵" : "Sitemap"} className="lg:col-span-5">
+            {/* 하위 메뉴가 없는 항목(수행 실적)은 첫 칸 아래에 붙여 빈 칸이 생기지 않게 한다 */}
+            <ul className="gap-x-6 max-sm:columns-2 sm:columns-3">
+              {[...nav[locale]].sort((x, y) => ORDER.indexOf(x.page) - ORDER.indexOf(y.page)).map((item) => (
+                <li key={item.label} className={`mb-7 break-inside-avoid ${item.page === "practice" || item.page === "contact" ? "sm:break-before-column" : ""}`}>
                   <a href={ipHref(locale, item.page)} className="text-[15px] font-bold hover:text-mint">
                     {item.label}
                   </a>

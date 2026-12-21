@@ -3,7 +3,7 @@ import FinancePage from "@/drafts/v7/biz/pages/FinancePage";
 
 export const metadata: Metadata = {
   title: { absolute: "IP finance | SOL2 MIREYUN" },
-  description: "Compare five types of funding and see the technology transfer funding roadmap.",
+  description: "Policy loans and guarantees, government grants, IP-backed loans, investment and transfer-linked funding.",
 };
 
 export default function BizFinanceEnPage() {

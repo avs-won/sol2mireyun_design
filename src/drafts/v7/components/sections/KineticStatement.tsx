@@ -10,11 +10,7 @@ type Props = {
 };
 
 /**
- * 섹션 3 — 그룹 철학 (v7)
- * - 상단: AE 블러→샤픈 스크롤 라이트 스윕 매니페스토
- * - 하단: 미션 · 비전 2컬럼
- * (2026-12-12: 3법인 선순환 다이어그램 "GROUP ECOSYSTEM"은 Businesses 섹션과 중복되어 제거,
- *  그 문구는 Businesses 섹션으로 통합)
+ * 그룹 소개 — 스크롤에 따라 문장이 또렷해지고, 아래에 미션 · 비전 2칸
  */
 export default function KineticStatement({ locale }: Props) {
   const t = philosophyContent[locale];
@@ -73,13 +69,12 @@ export default function KineticStatement({ locale }: Props) {
         {/* 상단: 스크롤 반응형 라이트 스윕 매니페스토 */}
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <p className="text-[12px] font-bold tracking-[0.14em] text-white/55 lg:pt-3">GROUP PHILOSOPHY</p>
-            <p className="mt-2 text-[14px] font-semibold text-white/80">{t.label}</p>
+            <h2 className="text-[clamp(20px,1.7vw,24px)] font-bold tracking-[-0.03em] text-white lg:pt-3">{t.label}</h2>
           </div>
 
           <div className="lg:col-span-8">
             <div data-v7-kinetic-stage className="pb-12 sm:pb-14">
-              <h2 className="v7-manifesto">
+              <p className="v7-manifesto">
                 {t.kineticWords.map((word, idx) => (
                   <Fragment key={idx}>
                     <span
@@ -93,7 +88,7 @@ export default function KineticStatement({ locale }: Props) {
                     {word.breakAfter && <br className="hidden sm:inline" />}
                   </Fragment>
                 ))}
-              </h2>
+              </p>
 
               <p className="mt-7 max-w-[54ch] text-[15.5px] leading-[1.82] text-white/74 sm:text-[16px]">
                 {t.subCaption}

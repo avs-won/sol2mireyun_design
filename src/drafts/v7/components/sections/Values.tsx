@@ -1,40 +1,33 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Locale } from "@/drafts/v7/content/businesses";
-import { valuesContent } from "@/drafts/v7/content/group";
+import { asset } from "@/lib/env";
+import { getBusiness, type Locale } from "@/drafts/v7/content/businesses";
+import { navContent, valuesContent } from "@/drafts/v7/content/group";
 import { gsap, prefersReduced } from "@/drafts/v7/lib/motion";
 
 type Props = {
   locale: Locale;
 };
 
-function StepIcon({ id, color }: { id: "fusion" | "onestop" | "impact"; color: string }) {
-  if (id === "fusion") {
-    return (
-      <svg viewBox="0 0 28 28" width="30" height="30" fill="none" aria-hidden="true" style={{ color }}>
-        <circle cx="11" cy="14" r="6.5" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="17" cy="14" r="6.5" stroke="currentColor" strokeWidth="1.6" />
-      </svg>
-    );
-  }
-  if (id === "onestop") {
-    return (
-      <svg viewBox="0 0 28 28" width="30" height="30" fill="none" aria-hidden="true" style={{ color }}>
-        <path d="M5 19L11.5 12.5L15.5 16L22.5 8.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M17.5 8.5H22.5V13.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
+/** 고객 아이콘 — 회사 건물 · 대학 건물 · 사람들 */
+function CustomerIcon({ id }: { id: "company" | "campus" | "community" }) {
+  const c = { stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
-    <svg viewBox="0 0 28 28" width="30" height="30" fill="none" aria-hidden="true" style={{ color }}>
-      <circle cx="14" cy="14" r="4.5" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M14 4.5V7M14 21V23.5M4.5 14H7M21 14H23.5M7.3 7.3L9 9M19 19L20.7 20.7M20.7 7.3L19 9M9 19L7.3 20.7"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
+    <svg viewBox="0 0 28 28" width="30" height="30" fill="none" aria-hidden="true">
+      {id === "company" && (
+        <path d="M4.5 23.5h19M7 23.5V6h9v17.5M16 11.5h5v12M10 10h3M10 14h3M10 18h3" {...c} />
+      )}
+      {id === "campus" && (
+        <path d="M4 11 14 5l10 6H4ZM6.5 11v9.5M11.5 11v9.5M16.5 11v9.5M21.5 11v9.5M4 23.5h20" {...c} />
+      )}
+      {id === "community" && (
+        <>
+          <circle cx="10.5" cy="9.5" r="3.6" {...c} />
+          <path d="M3.8 22.5c.5-4 3.2-6.4 6.7-6.4s6.2 2.4 6.7 6.4" {...c} />
+          <path d="M17.6 6.6a3.4 3.4 0 0 1 0 6.2M20 16.6c2.3.8 3.8 2.8 4.2 5.9" {...c} />
+        </>
+      )}
     </svg>
   );
 }
@@ -54,13 +47,12 @@ function Seal() {
 }
 
 /**
- * 섹션 4 — 핵심 경쟁력 (WHY MIREYUN)
- * 2026-12-14 재디자인("여전히 눈에 덜 띄고 글자가 작다" 피드백):
- *   ① 세 가지 강점을 세 법인 고유색으로 칠한 큰 컬러 타일 + 흰 원 아이콘 + 배경 워터마크 아이콘
- *   ② 정부·금융기관 지정은 채운 인증 마크와 큰 글씨의 4칸 타일
+ * 고객별 서비스 — 고객 유형 3칸(담당 계열사 고유색)과 기관 지정·협력 4칸
  */
 export default function Values({ locale }: Props) {
   const t = valuesContent[locale];
+  const nav = navContent[locale];
+  const basePrefix = locale === "en" ? "/v7/en" : "/v7";
   const rootRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -101,53 +93,52 @@ export default function Values({ locale }: Props) {
   return (
     <section ref={rootRef} id="values" className="relative bg-stone py-20 text-ink sm:py-28">
       <div className="v7-container">
-        <div className="pb-10 sm:pb-12">
-          <p className="text-[12px] font-bold tracking-[0.14em] text-ink-mute">{t.kicker}</p>
-          <h2 className="v7-heading mt-2.5 text-ink">
-            {t.title}
-            <span className="text-ip" aria-hidden="true">
-              .
-            </span>
-          </h2>
+        <div className="flex flex-col gap-3 pb-10 sm:flex-row sm:items-end sm:justify-between sm:pb-12">
+          <h2 className="v7-heading text-ink">{t.title}</h2>
+          <p className="text-[16px] text-ink-soft">{t.lead}</p>
         </div>
 
-        {/* ① 세 가지 강점 — 법인 고유색 컬러 타일 */}
-        <ol data-v7-step-flow className="grid gap-2 lg:grid-cols-3">
-          {t.steps.map((step, idx) => (
-            <li
-              key={step.id}
-              data-v7-step-card
-              className="group relative flex min-h-[260px] flex-col p-8 text-white sm:p-10 lg:min-h-[320px]"
-              style={{ backgroundColor: step.accent }}
-            >
-              {/* 배경 워터마크 아이콘 */}
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                <span className="absolute -right-8 -bottom-10 opacity-[0.12] transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-6 [&_svg]:h-[220px] [&_svg]:w-[220px]">
-                  <StepIcon id={step.id} color="#ffffff" />
+        {/* ① 고객 유형 3칸 — 칸 전체가 담당 계열사 페이지로 가는 링크 */}
+        <ul data-v7-step-flow className="grid gap-2 lg:grid-cols-3">
+          {t.customers.map((c) => {
+            const accent = getBusiness(c.slug).theme.accent;
+            return (
+              <li
+                key={c.id}
+                data-v7-step-card
+                className="group relative flex flex-col p-8 text-white sm:p-10 lg:min-h-[380px]"
+                style={{ backgroundColor: accent }}
+              >
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white" style={{ color: accent }}>
+                  <CustomerIcon id={c.id} />
                 </span>
-              </span>
-
-              <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white">
-                <StepIcon id={step.id} color={step.accent} />
-              </span>
-              <div className="relative mt-auto pt-10">
-                <h3 className="text-[clamp(26px,2.4vw,34px)] font-bold tracking-[-0.035em]">{step.keyword}</h3>
-                <p className="mt-2.5 max-w-[26ch] text-[16.5px] leading-[1.6] text-white/85">{step.caption}</p>
-              </div>
-
-              {idx < t.steps.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1/2 -right-1 z-10 hidden h-12 w-12 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-stone bg-paper text-[18px] font-bold text-ink lg:flex"
+                <h3 className="mt-8 text-[clamp(25px,2.2vw,32px)] font-bold leading-[1.2] tracking-[-0.035em]">{c.name}</h3>
+                <ul className="mt-4 space-y-1.5 text-[16.5px] leading-[1.6] text-white/88">
+                  {c.services.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+                <a
+                  href={asset(`${basePrefix}/${c.slug}${c.link.path}#${c.link.anchor}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto flex items-center justify-between gap-4 pt-8 text-[15px] font-bold outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline"
                 >
-                  →
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+                  <span className="border-b border-white/40 pb-1 transition-colors group-hover:border-white">{c.link.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  >
+                    ↗
+                  </span>
+                  <span className="sr-only"> ({nav.newTabHint})</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
 
-        {/* ② 정부·금융기관 지정 */}
+        {/* ② 기관 지정·협력 */}
         <div data-v7-creds className="mt-14 sm:mt-16">
           <div className="flex flex-col gap-2 border-b border-ink pb-5 sm:flex-row sm:items-end sm:justify-between">
             <h3 className="text-[clamp(22px,2vw,28px)] font-bold tracking-[-0.03em] text-ink">{t.credentialsLabel}</h3>

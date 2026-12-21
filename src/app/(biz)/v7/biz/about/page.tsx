@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import AboutPage from "@/drafts/v7/biz/pages/AboutPage";
 
 export const metadata: Metadata = {
-  title: "회사 소개",
-  description: "미션과 비전, 그룹 안의 역할, 대표 소개, 협력 네트워크, 오시는 길",
+  title: "회사소개",
+  description: "㈜솔투미래연 대표 인사말, 회사 개요, 관계사, 지정·협력기관, 오시는 길",
 };
 
 export default function BizAboutKoPage() {

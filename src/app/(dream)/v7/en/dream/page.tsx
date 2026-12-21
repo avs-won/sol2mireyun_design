@@ -4,7 +4,7 @@ import HomePage from "@/drafts/v7/dream/pages/HomePage";
 export const metadata: Metadata = {
   title: { absolute: "Growing Dreams Association" },
   description:
-    "Small acts that turn dreams into reality — a non-profit working with youth, young adults, vulnerable communities and parents.",
+    "A non-profit association running theatre and music education, performances and community programmes.",
 };
 
 export default function DreamHomeEnPage() {

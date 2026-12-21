@@ -23,7 +23,7 @@ const instrument = localFont({
 
 const title = "사단법인 꿈을 키우는 세상";
 const description =
-  "꿈을 현실로 만들어 주기 위한 작은 실천. 청소년 · 청장년 · 취약계층 · 학부모와 함께 연극 · 음악 · 문화예술교육 · 나눔을 이어 가는 비영리 사단법인입니다.";
+  "청소년과 취약계층, 학부모를 위한 연극·음악 교육과 공연, 나눔 사업을 운영하는 비영리 사단법인입니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.url),

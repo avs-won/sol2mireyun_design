@@ -9,14 +9,17 @@ type Props = {
 };
 
 /**
- * 스톤(#E6E3DC) 그룹 아키텍처 푸터 (v7)
- * - 일반 문의(#contact) + 사업별 저채도 딥톤 패밀리 사이트 + 공식 채널 슬롯 통합
- * - 최하단 AMD Group 식 은은한 대형 워드마크 서명(SOL2 MIREYUN)으로 그룹 위상 마무리
+ * 푸터 — 그룹 문의(#contact) · 계열사 홈페이지 · 메뉴 · 저작권
  */
 export default function Footer({ locale }: Props) {
   const t = footerContent[locale];
   const nav = navContent[locale];
   const basePrefix = locale === "en" ? "/v7/en" : "/v7";
+  const channels = businesses.flatMap((b) =>
+    b.sns.flatMap((c) =>
+      c.href ? [{ key: `${b.slug}-${c.id}`, href: c.href, label: `${b.shortName[locale]} ${c.label[locale]}` }] : [],
+    ),
+  );
 
   return (
     <footer
@@ -26,7 +29,7 @@ export default function Footer({ locale }: Props) {
       <div className="v7-container">
         <GroupContact locale={locale} />
 
-        {/* 패밀리 사이트 + 공식 채널 */}
+        {/* 계열사 홈페이지 + 메뉴 */}
         <div className="mt-14 grid gap-8 border-t border-line-strong/60 pt-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="text-[12.5px] font-semibold text-ink-mute">{t.familyTitle}</p>
@@ -57,20 +60,35 @@ export default function Footer({ locale }: Props) {
             </ul>
           </div>
 
-          <div className="lg:col-span-6 lg:text-right">
-            <p className="text-[12.5px] font-semibold text-ink-mute">
-              {t.channelsTitle}
-              <span className="ml-2 font-normal text-ink-mute/90">· {t.channelsNote}</span>
-            </p>
-            <ul className="mt-3.5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] lg:justify-end">
-              {t.channels.map((ch) => (
-                <li key={ch.label} className="inline-flex items-center gap-1.5 text-ink-soft">
-                  <span className="font-semibold text-ink">{ch.label}</span>
-                  <span className="text-[12px] text-ink-mute">({ch.status})</span>
+          <div className="lg:col-span-6 lg:justify-self-end">
+            <p className="text-[12.5px] font-semibold text-ink-mute">{t.menuTitle}</p>
+            <ul className="mt-3.5 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[14.5px]">
+              {nav.links.map((l) => (
+                <li key={l.id}>
+                  <a href={`#${l.id}`} className="v7-link-line font-semibold text-ink-soft hover:text-ink">
+                    {l.label}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
+
+          {/* 공식 채널 — businesses.ts의 sns에 주소(href)를 넣으면 나타난다 */}
+          {channels.length > 0 && (
+            <div className="lg:col-span-12">
+              <p className="text-[12.5px] font-semibold text-ink-mute">{t.channelsTitle}</p>
+              <ul className="mt-3.5 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[14.5px]">
+                {channels.map((c) => (
+                  <li key={c.key}>
+                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="v7-link-line font-semibold text-ink">
+                      {c.label}
+                      <span className="sr-only">({nav.newTabHint})</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* 유틸리티 바 */}

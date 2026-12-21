@@ -4,37 +4,18 @@ import { useEffect } from "react";
 import Image from "next/image";
 import { asset } from "@/lib/env";
 import { gsap, prefersReduced } from "@/drafts/v7/lib/motion";
-import { dreamHref, ui, type Locale } from "../i18n";
-import { pageHeads, programsUi, sectionHeads } from "../content/home";
+import { dreamHref, type Locale } from "../i18n";
+import { pageHeads, sectionHeads } from "../content/home";
 import { nav } from "../content/org";
-import { community, signatures, targets, type TargetId } from "../content/programs";
+import { gallery } from "../content/gallery";
+import { formatNewsDate } from "../content/news";
+import { community, signatures, stagePhoto, stageRecords, targets } from "../content/programs";
 import DreamShell from "../components/DreamShell";
 import PageHero from "../components/PageHero";
+import PhotoGallery from "../components/PhotoGallery";
 import { Arrow, SectionHead } from "../components/ui";
 
-/** 꿈의 원 4분할 중 해당 대상 조각만 칠한 작은 아이콘 */
-const quarter: Record<TargetId, string> = {
-  youth: "M24 24 L2 24 A22 22 0 0 1 24 2 Z",
-  vulnerable: "M24 24 L24 2 A22 22 0 0 1 46 24 Z",
-  parents: "M24 24 L46 24 A22 22 0 0 1 24 46 Z",
-  corporate: "M24 24 L24 46 A22 22 0 0 1 2 24 Z",
-};
-
-function QuarterIcon({ id, active }: { id: TargetId; active?: boolean }) {
-  return (
-    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
-      <circle
-        cx="24"
-        cy="24"
-        r="22"
-        fill="none"
-        stroke={active ? "rgba(255,255,255,0.4)" : "#ecd3d5"}
-        strokeWidth="2"
-      />
-      <path d={quarter[id]} fill={active ? "#e8a0b2" : "#862642"} />
-    </svg>
-  );
-}
+const communityPhotos = community.photos.map((id) => gallery.find((g) => g.id === id)!);
 
 export default function ProgramsPage({ locale }: { locale: Locale }) {
   const tabs = nav[locale].find((n) => n.page === "programs")!.sub!;
@@ -42,18 +23,17 @@ export default function ProgramsPage({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (prefersReduced()) return;
     const ctx = gsap.context(() => {
-      // 대표 프로그램 아치: 스크롤로 열리며 사진이 제자리로 내려앉음
-      gsap.utils.toArray<HTMLElement>("[data-dr-sig]").forEach((el) => {
-        const arch = el.querySelector("[data-dr-sig-arch]");
-        const img = el.querySelector("[data-dr-sig-img]");
-        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 78%", once: true } });
-        tl.fromTo(
-          arch,
-          { clipPath: "inset(100% 0% 0% 0% round 999px 999px 28px 28px)" },
-          { clipPath: "inset(0% 0% 0% 0% round 999px 999px 28px 28px)", duration: 1.3, ease: "expo.out" },
-        );
-        tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.6, ease: "expo.out" }, "<");
-      });
+      // 공연 사진 아치: 화면에 들어오면 아래에서 열리는 커튼
+      gsap.fromTo(
+        "[data-dr-stage-arch]",
+        { clipPath: "inset(100% 0% 0% 0% round 999px 999px 28px 28px)" },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 999px 999px 28px 28px)",
+          duration: 1.3,
+          ease: "expo.out",
+          scrollTrigger: { trigger: "#signature", start: "top 65%", once: true },
+        },
+      );
     });
     return () => ctx.revert();
   }, [locale]);
@@ -61,54 +41,41 @@ export default function ProgramsPage({ locale }: { locale: Locale }) {
   return (
     <DreamShell locale={locale} page="programs">
       <PageHero
-        kicker={pageHeads.programs.kicker[locale]}
+        locale={locale}
         title={pageHeads.programs.title[locale]}
         lead={pageHeads.programs.lead[locale]}
         tabs={tabs}
-        navLabel={ui[locale].onThisPage}
-        image={"/v7/dream/prog-drama.jpg"}
-        imageAlt={locale === "ko" ? "연습실에서 연극 연습을 하는 청소년들" : "Teenagers rehearsing a scene together"}
+        image="/v7/dream/archive/rhythm-class-2015.jpg"
+        imageAlt={locale === "ko" ? "‘리듬으로 만나기’ 모임에서 젬베를 연주하는 참여자들" : "Participants playing djembe together"}
       />
 
       {/* ───────── 대상별 사업 ───────── */}
-      <section id="targets" className="py-24 sm:py-32">
+      <section id="targets" className="py-24 sm:py-28">
         <div className="dr-container">
-          <SectionHead kicker={sectionHeads.targets.kicker[locale]} title={sectionHeads.targets.title[locale]} />
+          <SectionHead title={sectionHeads.targets.title[locale]} lead={sectionHeads.targets.lead[locale]} />
           <ul className="grid gap-5 md:grid-cols-2">
             {targets.map((t) => (
               <li key={t.id} data-dr-reveal>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-[32px] border border-line bg-paper p-8 transition-colors duration-500 hover:border-wine hover:bg-wine sm:p-10">
-                  <div className="flex items-start justify-between">
-                    <div className="transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:rotate-90">
-                      <span className="block group-hover:hidden">
-                        <QuarterIcon id={t.id} />
-                      </span>
-                      <span className="hidden group-hover:block">
-                        <QuarterIcon id={t.id} active />
-                      </span>
+                <article className="flex h-full flex-col rounded-[32px] border border-line bg-paper p-7 sm:p-9">
+                  <div className="flex items-start gap-5 sm:gap-7">
+                    <div className="dr-arch relative h-[112px] w-[88px] shrink-0 overflow-hidden bg-blush sm:h-[132px] sm:w-[104px]">
+                      <Image src={asset(t.image)} alt={t.imageAlt[locale]} fill sizes="104px" className="object-cover" />
                     </div>
-                    <div className="dr-arch relative h-[88px] w-[70px] overflow-hidden bg-blush">
-                      <Image src={asset(t.image)} alt="" fill sizes="70px" className="object-cover" />
+                    <div className="pt-2">
+                      <h3 className="text-[25px] font-extrabold tracking-[-0.045em] text-ink sm:text-[28px]">
+                        {t.label[locale]}
+                      </h3>
+                      <p className="mt-2 text-[16px] leading-[1.7] text-ink-soft">{t.summary[locale]}</p>
                     </div>
                   </div>
-                  <h3 className="mt-8 text-[28px] font-extrabold tracking-[-0.05em] text-ink transition-colors duration-500 group-hover:text-white">
-                    {t.label[locale]}
-                  </h3>
-                  <p className="mt-2 text-[16px] leading-[1.7] text-ink-soft transition-colors duration-500 group-hover:text-white/78">
-                    {t.summary[locale]}
-                  </p>
-                  <ul className="mt-8 space-y-3 border-t border-line pt-6 transition-colors duration-500 group-hover:border-white/20">
+                  <dl className="mt-7 divide-y divide-line border-t border-line">
                     {t.programs.map((p) => (
-                      <li key={p.name.ko} className="grid gap-0.5 sm:grid-cols-[minmax(0,180px)_1fr] sm:gap-5">
-                        <p className="text-[15.5px] font-bold text-ink transition-colors duration-500 group-hover:text-white">
-                          {p.name[locale]}
-                        </p>
-                        <p className="text-[15px] leading-[1.6] text-ink-soft transition-colors duration-500 group-hover:text-white/75">
-                          {p.desc[locale]}
-                        </p>
-                      </li>
+                      <div key={p.name.ko} className="grid gap-0.5 py-3.5 sm:grid-cols-[180px_1fr] sm:gap-5">
+                        <dt className="text-[15.5px] font-bold text-ink">{p.name[locale]}</dt>
+                        <dd className="text-[15.5px] leading-[1.6] text-ink-soft">{p.desc[locale]}</dd>
+                      </div>
                     ))}
-                  </ul>
+                  </dl>
                 </article>
               </li>
             ))}
@@ -116,105 +83,131 @@ export default function ProgramsPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ───────── 대표 프로그램 ───────── */}
-      <section id="signature" className="rounded-t-[40px] bg-plum py-24 text-white sm:rounded-t-[64px] sm:py-32">
+      {/* ───────── 공연·연극 사업 ───────── */}
+      <section id="signature" className="rounded-t-[40px] bg-plum py-24 text-white sm:rounded-t-[64px] sm:py-28">
         <div className="dr-container">
           <SectionHead
             tone="dark"
-            kicker={sectionHeads.signature.kicker[locale]}
             title={sectionHeads.signature.title[locale]}
             lead={sectionHeads.signature.lead[locale]}
           />
-          <ol className="space-y-20 sm:space-y-28">
-            {signatures.map((s, i) => (
-              <li key={s.id} data-dr-sig className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                  <div
-                    data-dr-sig-arch
-                    className="dr-arch relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-wine"
-                  >
-                    <div data-dr-sig-img className="absolute inset-0">
-                      <Image
-                        src={asset(s.image)}
-                        alt={s.imageAlt[locale]}
-                        fill
-                        sizes="(max-width: 1024px) 90vw, 34vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-wine-deep/40 to-transparent"
-                    />
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <figure className="lg:col-span-4">
+              <div
+                data-dr-stage-arch
+                className="dr-arch relative mx-auto aspect-[4/5] w-full max-w-[360px] overflow-hidden bg-wine lg:max-w-none"
+              >
+                <Image
+                  src={asset(stagePhoto.image)}
+                  alt={stagePhoto.alt[locale]}
+                  fill
+                  sizes="(max-width: 1024px) 360px, 30vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-4 text-center text-[14px] text-white/60 lg:text-left">
+                {stagePhoto.caption[locale]}
+              </figcaption>
+            </figure>
+            <ul className="border-t border-white/16 lg:col-span-8">
+              {signatures.map((s) => (
+                <li
+                  key={s.id}
+                  data-dr-reveal
+                  className="grid gap-2 border-b border-white/16 py-6 sm:grid-cols-[150px_1fr] sm:gap-8"
+                >
+                  <p className="text-[14.5px] font-bold text-rose sm:pt-1.5">{s.kind[locale]}</p>
+                  <div>
+                    <h3 className="text-[21px] font-extrabold tracking-[-0.04em] sm:text-[23px]">{s.title[locale]}</h3>
+                    <p className="mt-2 max-w-[56ch] text-[16px] leading-[1.75] text-white/75">{s.body[locale]}</p>
                   </div>
-                </div>
-                <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-                  <p data-dr-reveal className="text-[13.5px] font-bold text-rose">
-                    {s.kicker[locale]}
-                  </p>
-                  <h3
-                    data-dr-reveal
-                    className="mt-3 text-[clamp(28px,3vw,44px)] font-extrabold leading-[1.2] tracking-[-0.05em]"
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* 공연·행사 이력 */}
+          <h3 data-dr-reveal className="mt-20 text-[24px] font-extrabold tracking-[-0.045em]">
+            {stageRecords.title[locale]}
+          </h3>
+          <div data-dr-reveal className="mt-6 overflow-hidden rounded-[24px] border border-white/16">
+            <table className="w-full border-collapse text-left text-[15.5px] max-sm:block">
+              <thead className="bg-white/[0.06] text-[14px] text-white/65 max-sm:sr-only">
+                <tr>
+                  {stageRecords.head[locale].map((h) => (
+                    <th key={h} scope="col" className="px-6 py-4 font-semibold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="max-sm:block">
+                {stageRecords.rows.map((r) => (
+                  <tr
+                    key={r.date}
+                    className="border-t border-white/12 max-sm:grid max-sm:gap-1 max-sm:px-5 max-sm:py-4 max-sm:first:border-t-0"
                   >
-                    {s.title[locale]}
-                  </h3>
-                  <p data-dr-reveal className="mt-5 max-w-[54ch] text-[17px] leading-[1.85] text-white/75">
-                    {s.body[locale]}
-                  </p>
-                  {s.points && (
-                    <ul data-dr-reveal className="mt-7 grid gap-2.5 sm:grid-cols-1">
-                      {s.points[locale].map((p) => (
-                        <li
-                          key={p}
-                          className="flex items-center gap-3 rounded-2xl border border-white/14 px-5 py-3.5 text-[15px] font-semibold text-white/88"
-                        >
-                          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-rose" />
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-20 text-[13px] text-white/45">{programsUi.signatureNote[locale]}</p>
+                    <td className="whitespace-nowrap px-6 py-4 tabular-nums text-white/65 max-sm:p-0">
+                      {formatNewsDate(r.date, locale)}
+                    </td>
+                    <td className="px-6 py-4 font-bold max-sm:p-0">{r.title[locale]}</td>
+                    <td className="whitespace-nowrap px-6 py-4 text-white/75 max-sm:p-0">{r.role[locale]}</td>
+                    <td className="px-6 py-4 text-white/75 max-sm:p-0">{r.place[locale]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      {/* ───────── 문화예술교육 · 지역 활동 ───────── */}
-      <section id="community" className="bg-paper py-24 sm:py-32">
+      {/* ───────── 문화예술교육 ───────── */}
+      <section id="community" className="bg-paper py-24 sm:py-28">
         <div className="dr-container">
-          <SectionHead
-            kicker={locale === "ko" ? "현장으로" : "In the community"}
-            title={programsUi.communityTitle[locale]}
-            lead={programsUi.communityLead[locale]}
-          />
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {community.map((c) => (
-              <li key={c.title.ko} data-dr-reveal>
-                <article className="group h-full rounded-[28px] border border-line bg-cream p-7 transition-all duration-500 hover:-translate-y-1.5 hover:bg-blush sm:p-8">
-                  <span className="inline-block rounded-full bg-paper px-3 py-1 text-[12.5px] font-bold text-wine">
-                    {c.meta[locale]}
-                  </span>
-                  <h3 className="mt-5 text-[21px] font-extrabold tracking-[-0.045em] text-ink">{c.title[locale]}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.75] text-ink-soft">{c.body[locale]}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
+          <SectionHead title={sectionHeads.community.title[locale]} lead={sectionHeads.community.lead[locale]} />
+          <PhotoGallery locale={locale} items={communityPhotos} />
+          <div data-dr-reveal className="mt-10 border-t-2 border-wine">
+            <table className="w-full border-collapse text-left max-md:block">
+              <thead className="text-[14px] text-ink-mute max-md:sr-only">
+                <tr className="border-b border-line">
+                  {community.head[locale].map((h) => (
+                    <th key={h} scope="col" className="py-4 pr-6 font-semibold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="max-md:block">
+                {community.items.map((c) => (
+                  <tr key={c.id} className="border-b border-line align-top max-md:grid max-md:gap-1.5 max-md:py-5">
+                    <td className="whitespace-nowrap py-5 pr-6 text-[15px] tabular-nums text-ink-mute max-md:p-0">
+                      {c.period}
+                    </td>
+                    <td className="py-5 pr-6 max-md:p-0 md:w-[24%]">
+                      <span className="block text-[17px] font-bold tracking-[-0.03em] text-ink">{c.title[locale]}</span>
+                      <span className="mt-1 block text-[14px] text-wine">{c.field[locale]}</span>
+                    </td>
+                    <td className="py-5 pr-6 text-[15.5px] leading-[1.7] text-ink-soft max-md:p-0">{c.body[locale]}</td>
+                    <td className="py-5 text-[15px] leading-[1.7] text-ink-soft max-md:p-0 md:w-[22%]">
+                      {c.partner[locale]}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <div
             data-dr-reveal
-            className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[32px] bg-wine p-8 text-white sm:flex-row sm:items-center sm:p-10"
+            className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[32px] bg-blush p-8 sm:flex-row sm:items-center sm:p-10"
           >
-            <p className="text-[clamp(22px,2.2vw,30px)] font-extrabold leading-[1.35] tracking-[-0.045em]">
+            <p className="text-[clamp(19px,1.7vw,23px)] font-bold leading-[1.5] tracking-[-0.035em] text-ink">
               {locale === "ko"
-                ? "우리 학교 · 기관 · 기업에서도 함께할 수 있을까요?"
-                : "Could your school, organisation or company take part?"}
+                ? "학교, 기관, 기업 단위의 참여 방법은 후원·참여에서 안내합니다."
+                : "See Get involved for how schools, organisations and companies can take part."}
             </p>
-            <a href={dreamHref(locale, "home", "join")} className="dr-btn dr-btn-light shrink-0">
-              {programsUi.targetsCta[locale]} <Arrow />
+            <a href={dreamHref(locale, "support", "participate")} className="dr-btn dr-btn-wine shrink-0">
+              {locale === "ko" ? "프로그램 참여" : "Take part"} <Arrow />
             </a>
           </div>
         </div>

@@ -18,7 +18,7 @@ export const locales: LocaleInfo[] = [
   { code: "ja", label: "日本語", short: "JP", htmlLang: "ja", status: "planned" },
 ];
 
-export type BizPage = "home" | "about" | "finance" | "technology" | "growth" | "contact";
+export type BizPage = "home" | "about" | "finance" | "technology" | "growth" | "results" | "contact";
 
 const segment: Record<BizPage, string> = {
   home: "",
@@ -26,6 +26,7 @@ const segment: Record<BizPage, string> = {
   finance: "/finance",
   technology: "/technology",
   growth: "/growth",
+  results: "/results",
   contact: "/contact",
 };
 
@@ -52,7 +53,7 @@ export const ui = {
   family: { ko: "패밀리 사이트", en: "Family sites" },
   top: { ko: "맨 위로", en: "Back to top" },
   onThisPage: { ko: "이 페이지 목차", en: "On this page" },
-  diagnosis: { ko: "기업 사전진단", en: "Company check" },
-  consult: { ko: "상담 신청", en: "Request a consultation" },
+  consult: { ko: "상담 신청", en: "Contact us" },
   home: { ko: "홈", en: "Home" },
+  here: { ko: "현재 위치", en: "Breadcrumb" },
 } satisfies Record<string, T>;

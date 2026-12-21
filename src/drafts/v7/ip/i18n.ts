@@ -57,6 +57,8 @@ type Ui = {
   backToTop: string;
   onThisPage: string;
   consult: string;
+  home: string;
+  here: string;
   photoNeeded: string;
 };
 
@@ -71,7 +73,9 @@ export const ui: Record<Locale, Ui> = {
     familySites: "패밀리 사이트",
     backToTop: "맨 위로",
     onThisPage: "이 페이지 목차",
-    consult: "특허 상담 신청",
+    consult: "상담 신청",
+    home: "홈",
+    here: "현재 위치",
     photoNeeded: "사진 필요",
   },
   en: {
@@ -84,7 +88,9 @@ export const ui: Record<Locale, Ui> = {
     familySites: "Family sites",
     backToTop: "Back to top",
     onThisPage: "On this page",
-    consult: "Request a consultation",
+    consult: "Contact us",
+    home: "Home",
+    here: "Breadcrumb",
     photoNeeded: "Photo needed",
   },
 };

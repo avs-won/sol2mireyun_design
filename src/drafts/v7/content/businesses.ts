@@ -65,8 +65,8 @@ export const businesses: BusinessItem[] = [
       en: "Patent & Law Firm",
     },
     roleTag: {
-      ko: "지식재산 권리화",
-      en: "IP Protection",
+      ko: "특허·상표·디자인",
+      en: "Patents & trademarks",
     },
     pillarLabel: {
       ko: "지식재산 권리화",
@@ -81,8 +81,8 @@ export const businesses: BusinessItem[] = [
       en: "Mireyun Patent & Law",
     },
     shortDesc: {
-      ko: "기업과 연구자의 기술과 아이디어를 국내외 지식재산권으로 보호합니다.",
-      en: "Protecting technologies and ideas as IP rights at home and abroad.",
+      ko: "국내외 특허·상표·디자인 출원, 심사 대응, 분쟁 대응",
+      en: "Patent, trademark and design filing, examination and disputes",
     },
     keywords: {
       ko: ["특허 · 상표 · 디자인", "해외 출원", "분쟁 대응"],
@@ -121,12 +121,12 @@ export const businesses: BusinessItem[] = [
       },
     },
     entityType: {
-      ko: "주식회사 · 사업법인",
-      en: "Corporate Venture",
+      ko: "주식회사",
+      en: "Company",
     },
     roleTag: {
-      ko: "기술사업화 · IP 금융",
-      en: "Tech & IP Finance",
+      ko: "기술거래·IP 금융",
+      en: "Tech transfer & IP finance",
     },
     pillarLabel: {
       ko: "기술사업화 · IP 금융",
@@ -141,8 +141,8 @@ export const businesses: BusinessItem[] = [
       en: "Sol2 Mireyun",
     },
     shortDesc: {
-      ko: "보유 기술과 지식재산을 기술이전, 사업화, 성장 자금으로 연결합니다.",
-      en: "Connecting technology and IP to licensing, commercialization, and funding.",
+      ko: "기술이전 중개, 정책자금·IP 담보대출·투자유치 지원, 기업인증",
+      en: "Technology transfer, policy and IP-backed funding, company certification",
     },
     keywords: {
       ko: ["기술사업화", "산학연 기술거래", "IP 금융 · TIPS"],
@@ -181,12 +181,12 @@ export const businesses: BusinessItem[] = [
       },
     },
     entityType: {
-      ko: "사단법인 · 공익법인",
-      en: "Public Foundation",
+      ko: "사단법인",
+      en: "Nonprofit association",
     },
     roleTag: {
-      ko: "사회공헌 · 나눔",
-      en: "Social Impact",
+      ko: "문화예술교육·나눔",
+      en: "Arts education & giving",
     },
     pillarLabel: {
       ko: "사회공헌 · 나눔",
@@ -201,8 +201,8 @@ export const businesses: BusinessItem[] = [
       en: "Growing Dreams",
     },
     shortDesc: {
-      ko: "다음 세대가 꿈을 키울 수 있도록 지식과 온기를 나눕니다.",
-      en: "Sharing knowledge and warmth so the next generation can grow their dreams.",
+      ko: "청소년과 지역 이웃을 위한 연극·음악 교육, 공연, 진로체험",
+      en: "Theatre and music classes, performances and career days for young people and neighbours",
     },
     keywords: {
       ko: ["청소년 교육", "진로 멘토링", "지역사회 나눔"],
@@ -228,91 +228,78 @@ export function getBusiness(slug: BusinessSlug): BusinessItem {
 }
 
 /**
- * 메인 "세 법인" 섹션 고도화용 (2026-12-12)
- * - 기존 Philosophy 섹션의 선순환 다이어그램(GROUP ECOSYSTEM)이 이 섹션과 중복되어 제거하면서,
- *   그 문구(기술을 권리로 → 권리를 자금과 사업으로 → 성장을 다시 사회로)를 이쪽으로 옮김
- * - services: 산하 사이트의 섹션 앵커로 바로 가는 주요 업무 링크 (2026-12-15: /v7/ip는 독립 사이트 → /v7/ip/practice#…)
+ * 메인 "계열사" 섹션용 — 하는 일 한 줄과 주요 업무 링크
+ * - services: 계열사 사이트의 섹션으로 바로 간다. 이름은 계열사 사이트의 메뉴 이름과 같게 쓴다.
+ *   계열사 메뉴(`ip/content/firm.ts` · `biz/content/company.ts` · `dream/content/org.ts`)의 hash를 바꾸면 여기도 고친다.
  */
 export type EntityHighlight = {
-  cycleTitle: Record<Locale, string>;
   headline: Record<Locale, string>;
-  body: Record<Locale, string>;
-  /** path: 독립 사이트의 하위 페이지 (예: "/practice") — 없으면 사이트 홈의 앵커 */
-  services: Record<Locale, Array<{ label: string; anchor?: string; path?: string }>>;
+  /** path: 계열사 사이트의 하위 페이지 (예: "/practice") */
+  services: Record<Locale, Array<{ label: string; anchor: string; path: string }>>;
 };
 
 export const entityHighlights: Record<BusinessSlug, EntityHighlight> = {
   ip: {
-    cycleTitle: { ko: "기술을 권리로", en: "Ideas into Rights" },
     headline: {
-      ko: "단단한 권리화가 모든 성장의 출발점입니다.",
-      en: "Precision IP protection is where durable growth begins.",
-    },
-    body: {
-      ko: "연구 성과와 아이디어가 시장에서 보호받고 협상력을 갖출 수 있도록, 선행기술조사부터 등록 이후 관리까지 국내외 권리화 전략을 설계합니다.",
-      en: "From prior art search to post-grant management, we design domestic and international IP strategies that keep innovations protected and defensible.",
+      ko: "국내외 특허·상표·디자인을 출원하고 심사와 분쟁에 대응합니다.",
+      en: "We file patents, trademarks and designs, and handle examination and disputes.",
     },
     services: {
       ko: [
-        { label: "선행기술조사", anchor: "research", path: "/practice" },
-        { label: "출원 · 명세서", anchor: "filing", path: "/practice" },
-        { label: "기술 등급별 특허 관리", anchor: "grades", path: "/practice" },
-        { label: "대학 · 연구기관 전담 서비스", anchor: "university", path: "/practice" },
+        { label: "특허·실용신안", anchor: "patents", path: "/practice" },
+        { label: "상표·디자인", anchor: "trademarks", path: "/practice" },
+        { label: "해외출원", anchor: "overseas", path: "/practice" },
+        { label: "심판·분쟁", anchor: "disputes", path: "/practice" },
+        { label: "선행기술조사·특허맵", anchor: "research", path: "/practice" },
       ],
       en: [
-        { label: "Prior art search", anchor: "research", path: "/practice" },
-        { label: "Filing & specification", anchor: "filing", path: "/practice" },
-        { label: "Grade-based portfolio management", anchor: "grades", path: "/practice" },
-        { label: "Universities & institutes", anchor: "university", path: "/practice" },
+        { label: "Patents", anchor: "patents", path: "/practice" },
+        { label: "Trademarks & designs", anchor: "trademarks", path: "/practice" },
+        { label: "International filing", anchor: "overseas", path: "/practice" },
+        { label: "Trials & disputes", anchor: "disputes", path: "/practice" },
+        { label: "Prior art & patent maps", anchor: "research", path: "/practice" },
       ],
     },
   },
   biz: {
-    cycleTitle: { ko: "권리를 자금과 사업으로", en: "Rights into Growth" },
     headline: {
-      ko: "서류에 머무는 특허를 살아 움직이는 자산으로 바꿉니다.",
-      en: "Turning filed patents into active capital and market reach.",
-    },
-    body: {
-      ko: "보유 지식재산을 기술이전, 정부·금융 자금, 연구소기업 설립과 수요 기업 발굴로 연결해 실제 성장 동력으로 만듭니다.",
-      en: "We connect IP assets to technology transfer, public and financial capital, research institute companies, and buyer discovery.",
+      ko: "기술이전을 중개하고 정책자금·IP 담보대출·투자유치를 지원합니다.",
+      en: "We broker technology transfer and support policy loans, IP-backed loans and investment.",
     },
     services: {
       ko: [
-        { label: "IP 금융 · 자금 5종", anchor: "funding", path: "/finance" },
-        { label: "기술이전 자금 로드맵", anchor: "transfer", path: "/finance" },
+        { label: "IP담보·가치평가", anchor: "ip-loan", path: "/finance" },
+        { label: "투자유치", anchor: "invest", path: "/finance" },
+        { label: "기술이전 중개", anchor: "brokerage", path: "/technology" },
+        { label: "기업인증 취득", anchor: "certification", path: "/growth" },
         { label: "연구소기업 설립", anchor: "research-company", path: "/growth" },
-        { label: "기술마케팅 · 수요 기업 발굴", anchor: "marketing", path: "/technology" },
       ],
       en: [
-        { label: "IP finance: five funding types", anchor: "funding", path: "/finance" },
-        { label: "Tech transfer funding roadmap", anchor: "transfer", path: "/finance" },
+        { label: "IP-backed loans", anchor: "ip-loan", path: "/finance" },
+        { label: "Investment", anchor: "invest", path: "/finance" },
+        { label: "Technology brokerage", anchor: "brokerage", path: "/technology" },
+        { label: "Certification", anchor: "certification", path: "/growth" },
         { label: "Research institute companies", anchor: "research-company", path: "/growth" },
-        { label: "Technology marketing", anchor: "marketing", path: "/technology" },
       ],
     },
   },
   dream: {
-    cycleTitle: { ko: "성장을 다시 사회로", en: "Growth into Impact" },
     headline: {
-      ko: "전문가가 쌓은 지식과 온기를 다음 세대와 나눕니다.",
-      en: "Sharing knowledge and warmth with the next generation.",
+      ko: "청소년과 지역 이웃을 위한 연극·음악 교육과 공연을 엽니다.",
+      en: "We run theatre and music classes and performances for young people and neighbours.",
     },
-    body: {
-      ko: "연극 · 음악 문화예술교육과 진로체험, 지역사회 나눔을 통해 그룹이 만든 가치가 더 넓은 사회로 돌아가도록 함께 걷습니다.",
-      en: "Through theatre and music education, career experience and community care, we return the value our group creates to society.",
-    },
-    // 2026-12-14: 꿈키세 독립 사이트(/v7/dream) 신설 — 홈의 섹션 앵커로 연결
     services: {
       ko: [
-        { label: "청소년 · 취약계층 · 학부모 프로그램", anchor: "targets" },
-        { label: "연극교실 · 창작 뮤지컬", anchor: "signature" },
-        { label: "후원 · 참여 · 기업 협력", anchor: "join" },
+        { label: "대상별 사업", anchor: "targets", path: "/programs" },
+        { label: "공연·연극 사업", anchor: "signature", path: "/programs" },
+        { label: "문화예술교육", anchor: "community", path: "/programs" },
+        { label: "후원 안내", anchor: "donate", path: "/support" },
       ],
       en: [
-        { label: "Programmes for youth, communities & parents", anchor: "targets" },
-        { label: "Drama class & original musical", anchor: "signature" },
-        { label: "Give, take part or partner", anchor: "join" },
+        { label: "Programmes by audience", anchor: "targets", path: "/programs" },
+        { label: "Theatre & performance", anchor: "signature", path: "/programs" },
+        { label: "Arts education", anchor: "community", path: "/programs" },
+        { label: "Giving", anchor: "donate", path: "/support" },
       ],
     },
   },

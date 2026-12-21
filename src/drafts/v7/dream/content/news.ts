@@ -39,7 +39,7 @@ export const news: NewsItem[] = [
       en: "2025 annual donation and expenditure report published",
     },
     summary: {
-      ko: "2025년 한 해 동안 모인 기부금과 그 쓰임을 공개합니다. 후원해 주신 모든 분께 감사드립니다.",
+      ko: "2025년도 기부금 모금액과 활용실적 명세서를 공개합니다. 후원해 주신 모든 분께 감사드립니다.",
       en: "We have published how much was donated in 2025 and how it was used. Thank you to everyone who gave.",
     },
   },
@@ -61,7 +61,7 @@ export const news: NewsItem[] = [
     category: "activity",
     date: "2017",
     title: {
-      ko: "군부대 · 보호관찰소 문화예술교육 사업 진행",
+      ko: "군부대·보호관찰소 문화예술교육 사업 진행",
       en: "Arts education for military units and a probation office",
     },
     summary: {
@@ -111,7 +111,7 @@ export const news: NewsItem[] = [
     date: "2016-11",
     title: { ko: "청소년 진로직업체험 5개 중학교 진행", en: "Career experience days at five middle schools" },
     summary: {
-      ko: "단대부속중 · 언북중 · 수서중 · 숙명여중 · 압구정중 학생들과 진로직업체험을 함께했습니다.",
+      ko: "단대부속중, 언북중, 수서중, 숙명여중, 압구정중 학생들이 진로직업체험에 참여했습니다.",
       en: "Career and job experience days with students from five middle schools in Gangnam.",
     },
   },
@@ -131,7 +131,7 @@ export const news: NewsItem[] = [
     date: "2016-03",
     title: { ko: "지역특성화 ‘탄천 팝팝 디자인’", en: "‘Tancheon Pop-Pop Design’ local arts programme" },
     summary: {
-      ko: "3월부터 10월까지 탄천을 주제로 드로잉 · 실크스크린 · 컬러링북 제작 · 디자인 수업과 리사이클링 아트센터 체험을 진행했습니다.",
+      ko: "3월부터 10월까지 탄천을 주제로 드로잉, 실크스크린, 컬러링북 제작, 디자인 수업과 리사이클링 아트센터 체험을 진행했습니다.",
       en: "From March to October: drawing, silkscreen, colouring-book and design classes themed on the Tancheon, plus a recycling art-centre visit.",
     },
   },
@@ -154,7 +154,7 @@ export const news: NewsItem[] = [
     date: "2015-10",
     title: { ko: "강남마을넷 마을아카데미 ‘리듬으로 만나기’", en: "‘Meeting Through Rhythm’ village academy" },
     summary: {
-      ko: "10월 한 달 동안 에그쉐이커 · 마라카스 · 카주 · 젬베 · 카혼으로 이웃과 함께 연주했습니다.",
+      ko: "10월 한 달 동안 에그쉐이커, 마라카스, 카주, 젬베, 카혼으로 이웃과 함께 연주했습니다.",
       en: "Throughout October, neighbours played together on egg shakers, maracas, kazoos, djembes and cajóns.",
     },
   },
@@ -173,11 +173,11 @@ export const news: NewsItem[] = [
     category: "notice",
     date: "2015-03",
     title: {
-      ko: "낮은음자리 COP, 군부대 문화예술교육지원사업 선정",
-      en: "‘Low Clef’ COP selected for military arts education",
+      ko: "‘낮은음자리’ 군부대 문화예술교육지원사업 선정",
+      en: "‘Low Clef’ selected for military arts education",
     },
     summary: {
-      ko: "음악 · 뮤지컬 문화예술교육 모임 ‘낮은음자리’가 군부대 문화예술교육지원사업에 선정되었습니다.",
+      ko: "음악·뮤지컬 문화예술교육 모임 ‘낮은음자리’가 군부대 문화예술교육지원사업에 선정되었습니다.",
       en: "Our music and musical learning community was selected to deliver arts education to military units.",
     },
   },
@@ -185,9 +185,9 @@ export const news: NewsItem[] = [
     id: "portrait-2014",
     category: "notice",
     date: "2014-10",
-    title: { ko: "연필인물화 · 미술사 강좌 개설", en: "Pencil portrait and art history classes open" },
+    title: { ko: "연필인물화·미술사 강좌 개설", en: "Pencil portrait and art history classes open" },
     summary: {
-      ko: "누구나 참여할 수 있는 연필인물화 · 미술사 강좌를 사무실에서 상시 운영했습니다.",
+      ko: "누구나 참여할 수 있는 연필인물화·미술사 강좌를 사무실에서 상시 운영했습니다.",
       en: "Open-to-all pencil portrait and art history classes, held regularly at our office.",
     },
   },

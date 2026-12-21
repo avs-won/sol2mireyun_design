@@ -3,13 +3,13 @@
 import { useEffect, useRef } from "react";
 import { contact } from "@/content/site";
 import { gsap, prefersReduced } from "@/drafts/v7/lib/motion";
-import { ui, type Locale } from "../i18n";
+import { type Locale } from "../i18n";
 import { pageHeads } from "../content/home";
-import { dreamContact, greeting, history, locationCopy, nav, organization, org } from "../content/org";
+import { dreamContact, greeting, history, locationCopy, nav, organization, org, overview } from "../content/org";
 import DreamShell from "../components/DreamShell";
 import PageHero from "../components/PageHero";
 import { addressFor } from "../components/Footer";
-import { Arrow, DreamMark, Lines } from "../components/ui";
+import { Arrow, DreamMark, Lines, SectionHead } from "../components/ui";
 
 export default function AboutPage({ locale }: { locale: Locale }) {
   const tabs = nav[locale].find((n) => n.page === "about")!.sub!;
@@ -48,25 +48,24 @@ export default function AboutPage({ locale }: { locale: Locale }) {
   return (
     <DreamShell locale={locale} page="about">
       <PageHero
-        kicker={pageHeads.about.kicker[locale]}
+        locale={locale}
         title={pageHeads.about.title[locale]}
         lead={pageHeads.about.lead[locale]}
         tabs={tabs}
-        navLabel={ui[locale].onThisPage}
-        image={"/v7/dream/prog-garden.jpg"}
-        imageAlt={locale === "ko" ? "두 사람이 함께 새싹을 심는 손" : "Two pairs of hands planting a seedling together"}
+        image="/v7/dream/archive/sea-concert-2013.jpg"
+        imageAlt={locale === "ko" ? "바다사랑 송년음악회 공연 무대" : "On stage at the Love of the Sea year-end concert"}
       />
 
       {/* ───────── 인사말 ───────── */}
       <section id="greeting" className="py-24 sm:py-32">
         <div className="dr-container grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <p data-dr-reveal className="dr-kicker">
-              {greeting.kicker[locale]}
-            </p>
-            <h2 className="dr-h2 mt-4 text-ink">
-              <Lines text={greeting.title[locale]} />
+            <h2 data-dr-reveal className="text-[17px] font-bold text-wine">
+              {greeting.title[locale]}
             </h2>
+            <p className="mt-4 text-[clamp(26px,2.9vw,42px)] font-extrabold leading-[1.28] tracking-[-0.045em] text-ink">
+              <Lines text={greeting.headline[locale]} />
+            </p>
             <div className="mt-10 space-y-6">
               {greeting.body[locale].map((p, i) => (
                 <p
@@ -108,28 +107,28 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* ───────── 법인개요 ───────── */}
+      <section id="overview" className="pb-24 sm:pb-32">
+        <div className="dr-container">
+          <SectionHead title={overview.title[locale]} />
+          <dl data-dr-reveal className="grid gap-x-12 border-t-2 border-wine lg:grid-cols-2">
+            {overview.rows.map((r) => (
+              <div
+                key={r.label.ko}
+                className="grid grid-cols-[104px_1fr] gap-4 border-b border-line py-5 text-[16.5px] sm:grid-cols-[150px_1fr]"
+              >
+                <dt className="font-bold text-ink">{r.label[locale]}</dt>
+                <dd className="leading-[1.65] text-ink-soft">{r.text[locale]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* ───────── 연혁 ───────── */}
       <section id="history" className="rounded-t-[40px] bg-paper py-24 sm:rounded-t-[64px] sm:py-32">
         <div className="dr-container">
-          <div className="grid gap-6 pb-14 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p data-dr-reveal className="dr-kicker">
-                {locale === "ko" ? "연혁" : "History"}
-              </p>
-              <h2 className="dr-h2 mt-4 text-ink">
-                <Lines
-                  text={
-                    locale === "ko" ? "2011년부터,\n멈추지 않은 작은 실천." : "Since 2011 —\nsmall acts, never paused."
-                  }
-                />
-              </h2>
-            </div>
-            <p data-dr-reveal className="max-w-[44ch] text-[16px] leading-[1.8] text-ink-soft lg:col-span-5">
-              {locale === "ko"
-                ? "(사)쏘스미래연으로 출발해 2014년 (사)꿈을 키우는 세상으로 이름을 바꾸었습니다."
-                : "Founded as SOS Mireyun, the association took its present name in 2014."}
-            </p>
-          </div>
+          <SectionHead title={locale === "ko" ? "연혁" : "History"} />
 
           <ol ref={timelineRef} className="relative">
             <span
@@ -141,12 +140,11 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               aria-hidden="true"
               className="absolute bottom-0 left-[7px] top-0 w-[2px] origin-top bg-wine lg:left-[calc(25%+6.5px)]"
             />
-            {history.map((y, i) => (
+            {history.map((y) => (
               <li key={y.year} className="relative grid gap-4 pb-14 pl-10 last:pb-0 lg:grid-cols-4 lg:gap-0 lg:pl-0">
                 <div className="lg:pr-12 lg:text-right">
                   <p className="dr-accent text-[56px] leading-none text-wine sm:text-[72px] lg:sticky lg:top-[calc(var(--header-h)+90px)]">
                     {y.year}
-                    {i === 0 ? "~" : ""}
                   </p>
                 </div>
                 <span
@@ -154,12 +152,12 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                   aria-hidden="true"
                   className="absolute left-0 top-3 h-[15px] w-[15px] rounded-full border-[3px] border-paper bg-wine lg:left-[25%] lg:top-6"
                 />
-                <ul className="space-y-3 lg:col-span-3 lg:pl-14">
+                <ul className="border-t border-line lg:col-span-3 lg:ml-14">
                   {y.items[locale].map((it) => (
                     <li
                       key={it}
                       data-dr-reveal
-                      className="rounded-2xl border border-line bg-cream px-5 py-4 text-[15.5px] leading-[1.65] text-ink transition-colors duration-300 hover:border-wine/30 hover:bg-blush"
+                      className="border-b border-line py-3.5 text-[16.5px] leading-[1.7] text-ink"
                     >
                       {it}
                     </li>
@@ -175,13 +173,8 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       <section id="organization" className="bg-paper pb-24 sm:pb-32">
         <div className="dr-container">
           <div className="border-t border-line pt-24 sm:pt-32">
-            <p data-dr-reveal className="dr-kicker">
-              {locale === "ko" ? "조직" : "Organization"}
-            </p>
-            <h2 className="dr-h2 mt-4 text-ink">
-              <Lines
-                text={locale === "ko" ? "세 개의 팀이\n하나의 꿈을 돌봅니다." : "Three teams\ntending one dream."}
-              />
+            <h2 className="dr-h2 text-ink">
+              <Lines text={locale === "ko" ? "조직도" : "Organisation"} />
             </h2>
           </div>
 
@@ -194,17 +187,17 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               {organization.root[locale]}
             </div>
             <span aria-hidden="true" className="h-10 w-px bg-line-strong" />
-            <span aria-hidden="true" className="hidden h-px w-[calc(66.666%+2px)] bg-line-strong lg:block" />
+            <span aria-hidden="true" className="hidden h-px w-[calc(66.666%+14px)] bg-line-strong lg:block" />
           </div>
 
           <ul className="grid gap-5 lg:grid-cols-3">
             {organization.units.map((u) => (
-              <li key={u.title.ko} data-dr-reveal className="relative">
+              <li key={u.title.ko} className="relative lg:pt-6">
                 <span
                   aria-hidden="true"
-                  className="absolute -top-0 left-1/2 hidden h-6 w-px -translate-y-full bg-line-strong lg:block"
+                  className="absolute left-1/2 top-0 hidden h-6 w-px bg-line-strong lg:block"
                 />
-                <div className="h-full rounded-[28px] border border-line bg-cream p-7 lg:mt-6">
+                <div className="h-full rounded-[28px] border border-line bg-cream p-7">
                   <p className="text-center text-[18px] font-extrabold tracking-[-0.04em] text-wine">
                     {u.title[locale]}
                   </p>
@@ -246,16 +239,13 @@ export default function AboutPage({ locale }: { locale: Locale }) {
 
       {/* ───────── 오시는 길 ───────── */}
       <section id="location" className="py-24 sm:py-32">
-        <div className="dr-container grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <p data-dr-reveal className="dr-kicker">
-              {locationCopy.kicker[locale]}
-            </p>
-            <h2 className="dr-h2 mt-4 text-ink">
+        <div className="dr-container grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="dr-h2 text-ink">
               <Lines text={locationCopy.title[locale]} />
             </h2>
           </div>
-          <div data-dr-reveal className="lg:col-span-6">
+          <div data-dr-reveal className="lg:col-span-8">
             <dl className="divide-y divide-line overflow-hidden rounded-[32px] border border-line bg-paper">
               <div className="grid gap-1 p-7 sm:grid-cols-[96px_1fr] sm:gap-6">
                 <dt className="text-[13.5px] font-bold text-wine">{locationCopy.labels.address[locale]}</dt>

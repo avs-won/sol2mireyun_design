@@ -1,88 +1,50 @@
 import { contact } from "@/content/site";
 import { groupHref, ui, type Locale } from "../i18n";
-import { attorney, credentials, firm, location, nav, team, type TeamIcon } from "../content/firm";
-import { pageHeads } from "../content/home";
+import { attorney, credentials, location, nav, overview, team } from "../content/firm";
+import { homeCopy, pageHeads } from "../content/home";
 import IpShell from "../components/IpShell";
 import PageHero from "../components/PageHero";
 import { addressFor } from "../components/Footer";
-import { Emph, Lines, Picto, PhotoSlot, SectionHead, type PictoName } from "../components/ui";
-
-const teamIcon: Record<TeamIcon, PictoName> = { badge: "badge", clock: "clock", atom: "atom", network: "network" };
-
-const philosophy: Record<Locale, { quote: string; body: string[]; values: Array<{ k: string; v: string }> }> = {
-  ko: {
-    quote: "태양처럼 빛나도록,\n{em}그림자처럼{/em} 늘 곁에서.",
-    body: [
-      "미래연 그룹의 이 약속은 특허 사무소의 일하는 방식이기도 합니다. 고객의 기술이 시장에서 빛나도록 권리를 세우고, 그 권리가 쓰이는 동안 곁에서 관리합니다.",
-      "그래서 출원 건수보다 권리의 쓰임을 먼저 봅니다. 기술이 권리가 되고, 권리가 자금과 사업이 되는 데까지가 저희의 일입니다.",
-    ],
-    values: [
-      { k: "정확하게", v: "데이터와 심사 기준으로 판단합니다." },
-      { k: "끝까지", v: "등록 이후의 관리와 쓰임까지 함께합니다." },
-      { k: "함께", v: "그룹과 전문가 네트워크로 이어 갑니다." },
-    ],
-  },
-  en: {
-    quote: "To let you shine like the sun,\nand stay by your side {em}like a shadow{/em}.",
-    body: [
-      "This promise of SOL2 MIREYUN Group is also how our firm works: we build rights so your technology can shine in the market, and we stay alongside you while those rights are used.",
-      "So we look at how a right will be used before counting filings. Our work runs from technology to rights, and from rights to capital and business.",
-    ],
-    values: [
-      { k: "Precise", v: "We decide with data and examination standards." },
-      { k: "Through to the end", v: "We stay on after grant, through management and use." },
-      { k: "Together", v: "We connect you to our group and specialist network." },
-    ],
-  },
-};
+import { Lines, Picto, PhotoSlot, SectionHead } from "../components/ui";
 
 export default function AboutPage({ locale }: { locale: Locale }) {
   const head = pageHeads.about[locale];
+  const ov = overview[locale];
   const a = attorney[locale];
   const tm = team[locale];
-  const ph = philosophy[locale];
-  const tabs = nav[locale].find((n) => n.page === "about")!.sub!;
   const L = location.labels;
   const trackColor = { engineering: "bg-mint", examiner: "bg-forest", attorney: "bg-brass" } as const;
 
   return (
     <IpShell locale={locale} page="about">
-      <PageHero
-        kicker={head.kicker}
-        title={head.title}
-        lead={head.lead}
-        tabs={tabs}
-        navLabel={ui[locale].onThisPage}
-      />
+      <PageHero locale={locale} title={head.title} lead={head.lead} tabs={nav[locale].find((n) => n.page === "about")!.sub} />
 
-      {/* 철학 */}
-      <section id="philosophy" className="scroll-mt-[calc(var(--header-h)+64px)] py-24 sm:py-32">
-        <div className="ip-container grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p data-ip-reveal className="ip-kicker">
-              {locale === "ko" ? "철학" : "Philosophy"}
-            </p>
-            <p className="mt-6 text-[clamp(30px,3.8vw,56px)] font-extrabold leading-[1.22] tracking-[-0.05em] text-ink">
-              <Lines text={ph.quote} />
+      {/* 사무소 개요 */}
+      <section id="overview" className="scroll-mt-[calc(var(--header-h)+64px)] py-20 sm:py-24">
+        <div className="ip-container grid gap-x-14 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="text-[17px] font-bold text-forest">{ov.title}</h2>
+            <p className="mt-4 text-[clamp(28px,3.2vw,46px)] font-extrabold leading-[1.3] tracking-[-0.05em] text-ink">
+              <Lines text={ov.motto} />
             </p>
           </div>
-          <div className="space-y-5 lg:col-span-5 lg:pt-14">
-            {ph.body.map((p) => (
-              <p key={p} data-ip-reveal className="text-[16.5px] leading-[1.9] text-ink-soft">
+          <div className="space-y-5 lg:col-span-6 lg:pt-10">
+            {ov.body.map((p) => (
+              <p key={p} data-ip-reveal className="text-[17px] leading-[1.9] text-ink-soft">
                 {p}
               </p>
             ))}
           </div>
         </div>
-        <div className="ip-container mt-16">
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {ph.values.map((v) => (
-              <li key={v.k} data-ip-reveal className="rounded-[22px] border border-line bg-paper p-7">
-                <p className="text-[22px] font-extrabold tracking-[-0.045em] text-forest">{v.k}</p>
-                <p className="mt-2 text-[15px] leading-[1.7] text-ink-soft">{v.v}</p>
-              </li>
+        <div className="ip-container mt-14">
+          <dl data-ip-reveal className="grid gap-x-14 rounded-[28px] border border-line px-6 sm:px-10 lg:grid-cols-2">
+            {[...ov.rows, { k: L.address[locale], v: addressFor(locale) }, { k: L.phone[locale], v: contact.phone }].map((r) => (
+              <div key={r.k} className="grid gap-x-6 gap-y-0.5 border-t border-line py-5 text-[16.5px] leading-[1.7] first:border-t-0 sm:grid-cols-[96px_1fr] lg:[&:nth-child(2)]:border-t-0">
+                <dt className="font-bold text-ink">{r.k}</dt>
+                <dd className="text-ink-soft">{r.v}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
@@ -95,7 +57,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                 locale={locale}
                 ratio="4:5"
                 label={locale === "ko" ? "대표 변리사 프로필 사진" : "Managing attorney portrait"}
-                desc={locale === "ko" ? "홈과 같은 사진 사용 가능 · 세로 1600px 이상" : "Same as home is fine · 1600px+ tall"}
+                desc={locale === "ko" ? "밝은 단색 배경, 상반신, 정장" : "Plain light backdrop, half-length, business attire"}
                 className="aspect-[4/5] w-full"
               />
               <p className="mt-6 text-[30px] font-extrabold tracking-[-0.05em] text-ink">{a.name}</p>
@@ -109,17 +71,15 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               </ul>
               <ul className="mt-4 space-y-1 text-[13.5px] leading-[1.6] text-ink-mute">
                 {a.companies.map((c) => (
-                  <li key={c}>· {c}</li>
+                  <li key={c}>{c}</li>
                 ))}
               </ul>
             </div>
           </div>
           <div className="lg:col-span-8">
-            <p data-ip-reveal className="ip-kicker">
-              {locale === "ko" ? "대표 변리사" : "Managing attorney"}
-            </p>
-            <p data-ip-reveal className="mt-5 max-w-[34ch] text-[clamp(22px,2.2vw,30px)] font-extrabold leading-[1.45] tracking-[-0.04em] text-ink">
-              <Emph text={a.statement} />
+            <h2 className="ip-h2 text-ink">{homeCopy[locale].attorneyTitle}</h2>
+            <p data-ip-reveal className="mt-5 max-w-[46ch] text-[19px] leading-[1.75] text-ink-soft">
+              {a.statement}
             </p>
 
             {/* 경력 축: 연구 → 심사 → 변리 */}
@@ -137,7 +97,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             <div className="mt-14 grid gap-10 sm:grid-cols-2">
               {a.education.map((e) => (
                 <div key={e.label} data-ip-reveal>
-                  <p className="text-[13px] font-bold text-ink">{locale === "ko" ? `학력 · ${e.label}` : `Education · ${e.label}`}</p>
+                  <p className="text-[13px] font-bold text-ink">{locale === "ko" ? `학력(${e.label})` : `Education (${e.label})`}</p>
                   <ul className="mt-3 space-y-2 border-t border-line pt-3">
                     {e.items.map((it) => (
                       <li key={it} className="text-[14.5px] leading-[1.6] text-ink-soft">
@@ -151,7 +111,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
 
             <details data-ip-reveal className="group mt-12 border-y border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between py-5 text-[16px] font-extrabold text-ink">
-                {locale === "ko" ? `주요 경력 · 자문 (${a.career.length})` : `Career & advisory roles (${a.career.length})`}
+                {locale === "ko" ? "주요 경력·자문" : "Career and advisory roles"}
                 <span className="text-forest transition-transform group-open:rotate-45">＋</span>
               </summary>
               <ul className="grid gap-x-8 gap-y-2.5 pb-7 md:grid-cols-2">
@@ -168,52 +128,40 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* 전문 인력 */}
-      <section id="team" className="scroll-mt-[calc(var(--header-h)+64px)] py-24 sm:py-28">
+      <section id="team" className="scroll-mt-[calc(var(--header-h)+64px)] py-20 sm:py-24">
         <div className="ip-container">
-          <SectionHead kicker={locale === "ko" ? "전문 인력" : "Our team"} title={tm.title} lead={tm.body} />
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {tm.parts.map((p) => (
-              <li key={p.head} data-ip-reveal className="rounded-[22px] border border-line bg-paper p-7">
-                <span className="text-forest">
-                  <Picto name={teamIcon[p.icon]} size={34} draw />
-                </span>
-                <p className="mt-7 text-[18px] font-extrabold tracking-[-0.035em] text-ink">{p.head}</p>
-                <p className="mt-2 text-[14.5px] leading-[1.75] text-ink-soft">{p.text}</p>
-              </li>
+          <SectionHead title={tm.title} lead={tm.lead} />
+          <dl data-ip-reveal className="border-t-2 border-forest">
+            {tm.rows.map((r) => (
+              <div key={r.head} className="grid gap-x-10 gap-y-1 border-b border-line-strong/70 py-6 sm:grid-cols-[220px_1fr]">
+                <dt className="text-[18px] font-extrabold tracking-[-0.035em] text-ink">{r.head}</dt>
+                <dd className="text-[17px] leading-[1.75] text-ink-soft">{r.text}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
-      {/* 지정 · 인증 */}
-      <section id="credentials" className="scroll-mt-[calc(var(--header-h)+64px)] bg-night py-24 text-white sm:mx-4 sm:rounded-[36px] sm:py-28">
+      {/* 지정·자문 현황 */}
+      <section id="credentials" className="scroll-mt-[calc(var(--header-h)+64px)] bg-night py-20 text-white sm:mx-4 sm:rounded-[40px] sm:py-24">
         <div className="ip-container">
           <SectionHead
-            kicker={locale === "ko" ? "지정 · 인증" : "Designations"}
-            title={locale === "ko" ? "공공기관이 지정한\n기술거래 · 컨설팅 기관" : "Designated by public bodies\nfor transactions and consulting"}
+            title={locale === "ko" ? "지정·자문 현황" : "Designations"}
             tone="dark"
+            aside={
+              <a href={groupHref(locale)} target="_blank" rel="noopener noreferrer" className="ip-link text-[15px] text-mint">
+                {ui[locale].groupLink} <span aria-hidden="true">↗</span>
+              </a>
+            }
           />
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {credentials[locale].map((c) => (
-              <li key={c.text} data-ip-reveal className="flex flex-col justify-between gap-10 rounded-[22px] bg-white/[0.05] p-7">
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-mint/50 text-mint">
-                  <Picto name="badge" size={26} draw />
-                </span>
-                <span>
-                  <span className="tabular-nums block text-[11.5px] text-mint">{c.kind}</span>
-                  <span className="mt-2 block text-[17px] font-extrabold leading-snug tracking-[-0.03em]">{c.text}</span>
-                </span>
+              <li key={c.text} data-ip-reveal className="flex min-h-[190px] flex-col justify-between gap-8 rounded-[24px] bg-white/[0.06] p-7">
+                <span className="self-start rounded-full bg-mint px-3.5 py-1 text-[14px] font-bold text-night">{c.kind}</span>
+                <span className="text-[18px] font-extrabold leading-[1.45] tracking-[-0.03em]">{c.text}</span>
               </li>
             ))}
           </ul>
-          <p data-ip-reveal className="mt-10 max-w-[70ch] text-[14px] leading-[1.75] text-white/55">
-            {locale === "ko"
-              ? `${firm.name.ko}는 미래연 그룹의 지식재산 권리화를 맡고, ㈜솔투미래연(사업화 · IP 금융), (사)꿈을 키우는 세상(사회공헌)과 함께 움직입니다.`
-              : `${firm.name.en} leads IP protection within SOL2 MIREYUN Group, working with SOL2 MIREYUN Co., Ltd. (commercialization & IP finance) and Growing Dreams Association (social impact).`}{" "}
-            <a href={groupHref(locale)} target="_blank" rel="noopener noreferrer" className="ip-link text-mint">
-              {ui[locale].groupLink} ↗
-            </a>
-          </p>
         </div>
       </section>
 
@@ -221,13 +169,10 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       <section id="location" className="scroll-mt-[calc(var(--header-h)+64px)] py-24 sm:py-28">
         <div className="ip-container grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p data-ip-reveal className="ip-kicker">
-              {locale === "ko" ? "오시는 길" : "Location"}
-            </p>
-            <h2 className="ip-h2 mt-4 text-ink">
+            <h2 className="ip-h2 text-ink">
               <Lines text={location.title[locale]} />
             </h2>
-            <dl data-ip-reveal className="mt-9 divide-y divide-line border-y border-line">
+            <dl data-ip-reveal className="mt-8 divide-y divide-line border-y border-line">
               {[
                 { k: L.address[locale], v: addressFor(locale), icon: "pin" as const },
                 { k: L.phone[locale], v: contact.phone, href: contact.masked ? undefined : contact.phoneHref, icon: "phone" as const },
@@ -261,11 +206,11 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             <PhotoSlot
               locale={locale}
               ratio="16:10"
-              label={locale === "ko" ? "사무소 외관 · 상담실 사진" : "Office exterior / meeting room"}
+              label={locale === "ko" ? "사무소 외관·상담실 사진" : "Office exterior / meeting room"}
               desc={
                 locale === "ko"
-                  ? "건물 입구나 상담실 내부. 지도 임베드(네이버 지도)로 바꿔도 됨"
-                  : "Building entrance or meeting room — or replace with an embedded map"
+                  ? "건물 입구 또는 상담실 내부"
+                  : "Building entrance or meeting room"
               }
               className="aspect-[16/10] w-full"
             />

@@ -4,7 +4,7 @@
  * 다국어 확장 방법 (중국어 zh · 몽골어 mn):
  *  1) 아래 `locales`에서 해당 언어 status를 "live"로 바꾸고 `Locale` 타입에 코드를 추가
  *  2) TypeScript가 `Record<Locale, …>`로 된 모든 콘텐츠의 빈 번역을 오류로 알려 줌 → 채우기
- *  3) `src/app/(dream)/v7/<code>/dream/**` 라우트 파일 4개 복제 (ko/en과 동일 구조)
+ *  3) `src/app/(dream)/v7/<code>/dream/**` 라우트 파일 5개 복제 (ko/en과 동일 구조)
  * 경로 규칙은 `dreamHref()` 한 곳에서만 만든다.
  */
 import { asset } from "@/lib/env";
@@ -28,13 +28,14 @@ export const locales: LocaleInfo[] = [
   { code: "mn", label: "Монгол", short: "MN", htmlLang: "mn", status: "planned" },
 ];
 
-export type DreamPage = "home" | "about" | "programs" | "news";
+export type DreamPage = "home" | "about" | "programs" | "news" | "support";
 
 const pageSegment: Record<DreamPage, string> = {
   home: "",
   about: "/about",
   programs: "/programs",
   news: "/news",
+  support: "/support",
 };
 
 /** 꿈키세 사이트 내부 경로 — 정식 오픈 시 서브도메인(dream.…)으로 옮기면 이 함수만 바꾸면 된다 */
@@ -61,6 +62,8 @@ type Ui = {
   allNews: string;
   backToTop: string;
   onThisPage: string;
+  home: string;
+  here: string;
 };
 
 export const ui: Record<Locale, Ui> = {
@@ -73,9 +76,11 @@ export const ui: Record<Locale, Ui> = {
     groupLink: "미래연 그룹",
     familySites: "패밀리 사이트",
     readMore: "자세히 보기",
-    allNews: "소식 전체 보기",
+    allNews: "전체 보기",
     backToTop: "맨 위로",
-    onThisPage: "이 페이지 목차",
+    onThisPage: "하위 메뉴",
+    home: "홈",
+    here: "현재 위치",
   },
   en: {
     skip: "Skip to main content",
@@ -86,8 +91,10 @@ export const ui: Record<Locale, Ui> = {
     groupLink: "SOL2 MIREYUN Group",
     familySites: "Family sites",
     readMore: "Learn more",
-    allNews: "See all news",
+    allNews: "View all",
     backToTop: "Back to top",
-    onThisPage: "On this page",
+    onThisPage: "Section menu",
+    home: "Home",
+    here: "You are here",
   },
 };

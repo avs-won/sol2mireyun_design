@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { asset, IS_DRAFT } from "@/lib/env";
 import type { Locale } from "../i18n";
 import { formCopy } from "../content/home";
-import { DIAG_STORAGE_KEY } from "./Diagnosis";
+import { DIAG_EVENT, DIAG_STORAGE_KEY } from "./Diagnosis";
 import { Arrow } from "./ui";
 
 /**
@@ -18,14 +18,19 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
+  // 다른 페이지에서 진단하고 왔거나, 같은 페이지에서 방금 끝낸 경우 모두 결과를 붙인다
   useEffect(() => {
-    try {
-      const v = sessionStorage.getItem(DIAG_STORAGE_KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 마운트 뒤에만 읽을 수 있다
-      if (v) setDiag(v);
-    } catch {
-      /* 무시 */
-    }
+    const read = () => {
+      try {
+        const v = sessionStorage.getItem(DIAG_STORAGE_KEY);
+        if (v) setDiag(v);
+      } catch {
+        /* 무시 */
+      }
+    };
+    read();
+    window.addEventListener(DIAG_EVENT, read);
+    return () => window.removeEventListener(DIAG_EVENT, read);
   }, []);
 
   const toggle = (v: string) => setTopics((ts) => (ts.includes(v) ? ts.filter((x) => x !== v) : [...ts, v]));

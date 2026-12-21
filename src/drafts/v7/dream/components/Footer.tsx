@@ -25,12 +25,12 @@ export default function Footer({ locale }: { locale: Locale }) {
         className="dr-arch pointer-events-none absolute -right-[12vw] top-16 h-[120%] w-[48vw] min-w-[360px] bg-gradient-to-b from-wine/50 to-transparent"
       />
       <div className="dr-container relative pt-20 sm:pt-24">
-        <p className="max-w-[16ch] text-[clamp(32px,4.4vw,64px)] font-extrabold leading-[1.12] tracking-[-0.05em]">
+        <p className="max-w-[16ch] text-[clamp(32px,4.4vw,64px)] font-extrabold leading-[1.12] tracking-[-0.05em] [&_.text-wine]:text-rose">
           <Emph
             text={
               locale === "ko"
                 ? "꿈을 현실로 만드는\n{em}작은 실천{/em}."
-                : "Small acts that turn\ndreams into {em}reality{/em}."
+                : "Small acts that\nturn dreams into\n{em}reality{/em}."
             }
           />
         </p>
@@ -79,7 +79,8 @@ export default function Footer({ locale }: { locale: Locale }) {
               <div>
                 <dt className="sr-only">{locale === "ko" ? "법인 정보" : "Registration"}</dt>
                 <dd>
-                  {org.representative[locale]} · {org.registration[locale]}
+                  <span className="mr-5">{org.representative[locale]}</span>
+                  <span>{org.registration[locale]}</span>
                 </dd>
               </div>
             </dl>
@@ -135,8 +136,7 @@ export default function Footer({ locale }: { locale: Locale }) {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 text-[12.5px] text-white/45">
           <p suppressHydrationWarning>
-            © {new Date().getFullYear()} {org.name[locale]}.{" "}
-            {locale === "ko" ? "미래연 그룹 공익법인" : "A public-interest member of SOL2 MIREYUN Group"}
+            © {new Date().getFullYear()} {org.name[locale]}
           </p>
           <a href="#top" className="dr-link text-white/70">
             {t.backToTop} <Arrow dir="up-right" />

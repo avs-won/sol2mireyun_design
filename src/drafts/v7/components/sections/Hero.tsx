@@ -386,7 +386,7 @@ export default function Hero({ locale, onVideoReady }: Props) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 text-[10.5px] font-bold leading-tight sm:text-[12px]">
                   <span style={{ color: biz.theme.bright }}>{biz.roleTag[locale]}</span>
-                  <span className="hidden text-white/45 md:inline">· {biz.entityType[locale]}</span>
+                  <span className="hidden text-white/55 md:inline">{biz.entityType[locale]}</span>
                 </div>
                 <span className="mt-1 block text-[11.5px] font-bold leading-snug text-white sm:truncate sm:text-[15.5px]">
                   {biz.shortName[locale]}

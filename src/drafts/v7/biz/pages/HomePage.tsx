@@ -1,18 +1,14 @@
+import { contact } from "@/content/site";
 import { bizHref, type Locale } from "../i18n";
-import { company, credentials } from "../content/company";
-import { hero, notes, trust } from "../content/home";
-import { diagCopy } from "../content/diagnosis";
-import { matchCopy } from "../content/technology";
-import { certCopy } from "../content/growth";
+import { company, credentials, location, network } from "../content/company";
+import { contactBand, faq, hero, recordCopy, trust } from "../content/home";
+import { featured, fieldName } from "../content/records";
 import BizShell from "../components/BizShell";
 import StrokeField from "../components/StrokeField";
-import NeedFinder from "../components/NeedFinder";
+import BusinessAreas from "../components/BusinessAreas";
 import FundingStairs from "../components/FundingStairs";
-import MatchField from "../components/MatchField";
-import StampCard from "../components/StampCard";
 import Road from "../components/Road";
-import Notes from "../components/Notes";
-import Diagnosis from "../components/Diagnosis";
+import Faq from "../components/Faq";
 import { Lines, MoreLink, SectionHead } from "../components/ui";
 
 /** 획 위 정거장 — 글자가 붓결과 겹치지 않는 빈 쪽에 둔다 (넓은 화면 / 좁은 화면) */
@@ -31,14 +27,14 @@ export default function HomePage({ locale }: { locale: Locale }) {
           <h1 className={`bz-display ${locale === "ko" ? "" : "bz-display-en"}`}>
             <Lines text={company.slogan[locale]} hero />
           </h1>
-          <p className="bz-lead bz-rise mt-7 max-w-[30em] text-ink-soft md:max-w-[26em]" style={{ ["--d" as string]: "900ms" }}>
-            {hero.lead[locale].replace("\n", " ")}
+          <p className="bz-lead bz-rise mt-7 max-w-[30em] text-ink-soft md:max-w-[27em]" style={{ ["--d" as string]: "900ms" }}>
+            {hero.lead[locale]}
           </p>
           <div className="bz-rise mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: "1050ms" }}>
-            <a href={bizHref(locale, "contact", "diagnosis")} className="bz-btn bz-btn-ink">
+            <a href={bizHref(locale, "contact", "form")} className="bz-btn bz-btn-ink">
               {hero.cta[locale]}
             </a>
-            <a href="#funding-stairs" className="bz-btn bz-btn-line bg-paper/70">
+            <a href="#business" className="bz-btn bz-btn-line bg-paper/70">
               {hero.cta2[locale]}
             </a>
           </div>
@@ -56,28 +52,28 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <NeedFinder locale={locale} />
+      <BusinessAreas locale={locale} />
       <FundingStairs locale={locale} />
 
-      <section id="match" className="bz-container py-20 sm:py-28 lg:py-32">
-        <SectionHead label={locale === "ko" ? "기술사업화" : "Commercialization"} title={matchCopy.homeTitle[locale]} lead={matchCopy.homeLead[locale]} aside={<MoreLink href={bizHref(locale, "technology")}>{matchCopy.more[locale]}</MoreLink>} />
-        <MatchField locale={locale} />
-      </section>
-
-      <section id="stamps" className="bg-fog py-20 sm:py-28">
-        <div className="bz-container">
-          <SectionHead label={locale === "ko" ? "기업성장" : "Corporate growth"} title={certCopy.homeTitle[locale]} lead={certCopy.homeLead[locale]} aside={<MoreLink href={bizHref(locale, "growth")}>{certCopy.more[locale]}</MoreLink>} />
-          <StampCard locale={locale} />
-        </div>
+      {/* 주요 수행실적 */}
+      <section className="bz-container py-20 sm:py-28 lg:py-32">
+        <SectionHead title={recordCopy.title[locale]} aside={<MoreLink href={bizHref(locale, "results")}>{recordCopy.more[locale]}</MoreLink>} />
+        <ul data-bz-reveal className="border-t-2 border-ink">
+          {featured.map((r) => (
+            <li key={r.ko} className="grid gap-x-8 gap-y-1 border-b border-line-strong/70 py-5 transition-colors hover:bg-fog sm:grid-cols-[210px_1fr] sm:px-5 sm:py-6">
+              <p className="text-[15.5px] leading-[1.7] text-teal-deep">{fieldName(r)[locale]}</p>
+              <p className="text-[18px] font-bold leading-[1.55] tracking-[-0.03em] sm:text-[19px]">{r[locale]}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <Road locale={locale} />
 
+      {/* 지정 · 협력기관 */}
       <section className="bz-container py-20 sm:py-28 lg:py-32">
-        <h2 className="bz-h2">
-          <Lines text={trust.title[locale]} />
-        </h2>
-        <ul data-bz-reveal className="mt-10 grid gap-x-8 gap-y-7 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHead title={trust.title[locale]} aside={<MoreLink href={bizHref(locale, "about", "partners")}>{faq.all[locale]}</MoreLink>} />
+        <ul data-bz-reveal className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {credentials.map((c) => (
             <li key={c.text.ko} className="border-t-[3px] border-ink pt-5">
               <p className="text-[15px] font-bold text-teal-deep">{c.kind[locale]}</p>
@@ -85,19 +81,49 @@ export default function HomePage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        <dl data-bz-reveal className="mt-14 border-t border-line-strong">
+          {network.map((n) => (
+            <div key={n.name.ko} className="grid gap-x-8 gap-y-1 border-b border-line py-4 text-[16.5px] leading-[1.7] lg:grid-cols-[300px_1fr]">
+              <dt className="font-bold">{n.name[locale]}</dt>
+              <dd className="text-ink-soft">{n.items[locale].join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-        <div className="mt-24 grid gap-x-16 gap-y-10 sm:mt-32 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-          <h2 className="bz-h2">
-            <Lines text={notes.title[locale]} />
-          </h2>
-          <Notes locale={locale} />
+      {/* 자주 묻는 질문 */}
+      <section className="bg-fog py-20 sm:py-28">
+        <div className="bz-container grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <h2 className="bz-h2">
+              <Lines text={faq.title[locale]} />
+            </h2>
+            <div className="mt-6">
+              <MoreLink href={bizHref(locale, "contact", "faq")}>{faq.all[locale]}</MoreLink>
+            </div>
+          </div>
+          <Faq locale={locale} limit={4} />
         </div>
       </section>
 
-      <section id="check" className="bg-sky py-20 sm:py-28">
-        <div className="bz-container">
-          <SectionHead title={diagCopy.title[locale]} lead={diagCopy.lead[locale]} />
-          <Diagnosis locale={locale} />
+      {/* 상담 안내 */}
+      <section className="bg-sky">
+        <div className="bz-container flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-14 sm:py-16">
+          <div>
+            <h2 className="text-[clamp(26px,2.7vw,40px)] font-bold leading-[1.35] tracking-[-0.045em]">{contactBand.title[locale]}</h2>
+            <p className="mt-2 max-w-[40em] text-[17px] leading-[1.75] text-ink-soft">{contactBand.body[locale]}</p>
+            <p className="mt-4 text-[17px] font-bold tabular-nums">
+              {location.phone[locale]} {contact.masked ? contact.phone : <a href={contact.phoneHref} className="hover:text-teal-deep">{contact.phone}</a>}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={bizHref(locale, "contact", "form")} className="bz-btn bz-btn-ink">
+              {contactBand.form[locale]}
+            </a>
+            <a href={bizHref(locale, "contact", "diagnosis")} className="bz-btn bz-btn-line bg-paper">
+              {contactBand.check[locale]}
+            </a>
+          </div>
         </div>
       </section>
     </BizShell>
