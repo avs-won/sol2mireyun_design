@@ -4,6 +4,7 @@ import { bizHref, groupHref, ui, type Locale } from "../i18n";
 import { company, location, nav, notices } from "../content/company";
 import SolMark, { MARK_TWO } from "./SolMark";
 import { Icon } from "./ui";
+import { INSTAGRAM_URL } from "@/drafts/v7/content/channels";
 
 export function addressFor(locale: Locale): string {
   if (locale === "ko") return contact.address;
@@ -88,9 +89,15 @@ export default function Footer({ locale }: { locale: Locale }) {
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {company.name[locale]}
           </p>
-          <a href="#top" className="py-2 text-[14px] font-bold text-white/85 hover:text-white">
-            {ui.top[locale]}
-          </a>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-1">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 py-2 text-[14px] font-bold text-white/85 hover:text-teal">
+              Instagram
+              <Icon name="out" size={15} className="bz-arrow" />
+            </a>
+            <a href="#top" className="py-2 text-[14px] font-bold text-white/85 hover:text-white">
+              {ui.top[locale]}
+            </a>
+          </div>
         </div>
       </div>
     </footer>

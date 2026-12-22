@@ -3,6 +3,7 @@ import { contact } from "@/content/site";
 import { dreamHref, groupHref, ui, type Locale } from "../i18n";
 import { dreamContact, locationCopy, nav, org } from "../content/org";
 import { Arrow, DreamMark, Emph } from "./ui";
+import { INSTAGRAM_URL } from "@/drafts/v7/content/channels";
 
 export function addressFor(locale: Locale): string {
   if (locale === "ko") return contact.address;
@@ -138,9 +139,14 @@ export default function Footer({ locale }: { locale: Locale }) {
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {org.name[locale]}
           </p>
-          <a href="#top" className="dr-link text-white/70">
-            {t.backToTop} <Arrow dir="up-right" />
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="dr-link text-white/70 hover:text-rose">
+              Instagram <Arrow dir="up-right" />
+            </a>
+            <a href="#top" className="dr-link text-white/70">
+              {t.backToTop} <Arrow dir="up-right" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { asset, IS_DRAFT } from "@/lib/env";
 import { businesses, type Locale } from "@/drafts/v7/content/businesses";
 import { footerContent, navContent } from "@/drafts/v7/content/group";
+import { INSTAGRAM_URL } from "@/drafts/v7/content/channels";
 import GroupContact from "./GroupContact";
 
 type Props = {
@@ -15,11 +16,14 @@ export default function Footer({ locale }: Props) {
   const t = footerContent[locale];
   const nav = navContent[locale];
   const basePrefix = locale === "en" ? "/v7/en" : "/v7";
-  const channels = businesses.flatMap((b) =>
-    b.sns.flatMap((c) =>
-      c.href ? [{ key: `${b.slug}-${c.id}`, href: c.href, label: `${b.shortName[locale]} ${c.label[locale]}` }] : [],
+  const channels = [
+    { key: "group-instagram", href: INSTAGRAM_URL, label: "Instagram" },
+    ...businesses.flatMap((b) =>
+      b.sns.flatMap((c) =>
+        c.href ? [{ key: `${b.slug}-${c.id}`, href: c.href, label: `${b.shortName[locale]} ${c.label[locale]}` }] : [],
+      ),
     ),
-  );
+  ];
 
   return (
     <footer

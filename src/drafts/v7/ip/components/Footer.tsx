@@ -3,6 +3,7 @@ import { contact } from "@/content/site";
 import { groupHref, ipHref, ui, type Locale } from "../i18n";
 import { firm, location, nav, notices } from "../content/firm";
 import { Arrow, Emph, IpMark } from "./ui";
+import { INSTAGRAM_URL } from "@/drafts/v7/content/channels";
 
 export function addressFor(locale: Locale): string {
   if (locale === "ko") return contact.address;
@@ -123,9 +124,14 @@ export default function Footer({ locale }: { locale: Locale }) {
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {firm.name[locale]}. {locale === "ko" ? "미래연 그룹" : "A member of SOL2 MIREYUN Group"}
           </p>
-          <a href="#top" className="ip-link text-white/70">
-            {t.backToTop} <span aria-hidden="true">↑</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="ip-link text-white/70 hover:text-mint">
+              Instagram <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#top" className="ip-link text-white/70">
+              {t.backToTop} <span aria-hidden="true">↑</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
