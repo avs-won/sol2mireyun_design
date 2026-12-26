@@ -233,6 +233,86 @@ export const transfer = {
   } satisfies T,
 };
 
+/**
+ * 특허 보유 현황별 자금 안내 — 출처: 기존 사이트(sol2mireyun.com) "IP Financing"(`src/content/value.ts`의 rating)
+ *  - 기존의 별점(★5 · ★3)은 승인 가능성처럼 읽혀 쓰지 않고, 검토할 자금과 먼저 할 일로 풀어 썼다
+ *  - 없음일 때의 권리 확보 방법 3가지(양수 · 실시권 · 신규 출원)는 기존 사이트 "지식재산권 획득 방안" 그대로
+ *  - 출원 중 IP담보가 '등록 후'인 이유: 특허를 받을 수 있는 권리는 질권의 목적이 될 수 없다(특허법 제37조 제2항)
+ * `ref`는 같은 페이지의 서비스 id → 이름은 financeServices · transfer에서 가져온다
+ */
+export type FundRef = "loan" | "grant" | "ip-loan" | "transfer";
+
+export type PatentCase = {
+  id: "granted" | "pending" | "none";
+  name: T;
+  body: T;
+  funds: Array<{ ref: FundRef; note: T }>;
+  stepsLabel: T;
+  steps: Array<{ text: T; to?: "brokerage" | "ip" }>;
+};
+
+export const patentGuide = {
+  title: { ko: "특허 보유 현황별 {b}자금 안내{/b}", en: "Funding by {b}patent status{/b}" } satisfies T,
+  lead: {
+    ko: "융자·보증과 정부지원사업에서 특허는 기업의 기술력을 보여 주는 자료로 쓰입니다. 보유 현황에 따라 검토할 자금과 먼저 할 일을 정리했습니다.",
+    en: "Loan, guarantee and grant reviews look at patents as evidence of your technology. Here is what to consider, and what to do first, for each status.",
+  } satisfies T,
+  fundsLabel: { ko: "검토할 자금", en: "Funding to consider" } satisfies T,
+  cases: [
+    {
+      id: "granted",
+      name: { ko: "등록 특허 보유", en: "Granted patent" },
+      body: { ko: "등록 특허를 담보나 보증의 근거로 활용할 수 있습니다.", en: "A granted patent can support a secured loan or a guarantee." },
+      funds: [
+        { ref: "ip-loan", note: { ko: "특허 가치평가 후 담보대출이나 보증 검토", en: "Valuation first, then a secured loan or guarantee" } },
+        { ref: "loan", note: { ko: "재무·신용 자료와 함께 특허를 기술 자료로 제출", en: "Patents submitted alongside accounts and credit records" } },
+        { ref: "grant", note: { ko: "특허 기술의 제품화·R&D 과제 신청", en: "R&D and product development projects using the patent" } },
+      ],
+      stepsLabel: { ko: "먼저 할 일", en: "Do first" },
+      steps: [
+        { text: { ko: "특허권 존속 여부와 등록료 납부 확인", en: "Check that the patent is in force and fees are paid" } },
+        { text: { ko: "특허를 적용한 제품과 매출 자료 정리", en: "Gather products and sales records that use the patent" } },
+      ],
+    },
+    {
+      id: "pending",
+      name: { ko: "특허 출원 중", en: "Patent pending" },
+      body: { ko: "등록 전이라도 사업화 계획과 함께 자금을 검토할 수 있습니다.", en: "Funding can be considered before grant, together with a business plan." },
+      funds: [
+        { ref: "grant", note: { ko: "출원 기술의 개발·사업화 과제 신청", en: "Projects to develop and commercialize the technology" } },
+        { ref: "loan", note: { ko: "재무·신용과 사업 계획을 중심으로 검토", en: "Based mainly on accounts, credit and the business plan" } },
+        { ref: "ip-loan", note: { ko: "특허가 등록된 뒤 검토", en: "Considered once the patent is granted" } },
+      ],
+      stepsLabel: { ko: "먼저 할 일", en: "Do first" },
+      steps: [
+        { text: { ko: "출원 내용과 심사 진행 상황 확인", en: "Review the application and its examination status" } },
+        { text: { ko: "사업화 계획과 자금 사용 계획 작성", en: "Write the business plan and use-of-funds plan" } },
+      ],
+    },
+    {
+      id: "none",
+      name: { ko: "출원·등록 특허 없음", en: "No patent or application" },
+      body: { ko: "특허를 확보할 방법을 정하고 그에 맞춰 자금 계획을 세웁니다.", en: "Decide how to secure a patent, then plan the funding around it." },
+      funds: [
+        { ref: "transfer", note: { ko: "특허를 이전받아 사업화하는 기업 대상", en: "For companies commercializing a transferred patent" } },
+        { ref: "loan", note: { ko: "재무·신용을 중심으로 검토", en: "Based mainly on accounts and credit" } },
+        { ref: "grant", note: { ko: "공고별 신청 자격 확인", en: "Check the eligibility terms of each call" } },
+      ],
+      stepsLabel: { ko: "권리 확보 방법", en: "Ways to secure rights" },
+      steps: [
+        { text: { ko: "등록 특허 양수", en: "Buy a granted patent" }, to: "brokerage" },
+        { text: { ko: "등록 특허의 실시권 취득", en: "License a granted patent" }, to: "brokerage" },
+        { text: { ko: "신규 출원", en: "File a new application" }, to: "ip" },
+      ],
+    },
+  ] satisfies PatentCase[] as PatentCase[],
+  note: {
+    ko: "특허만으로 자금 지원이 결정되지는 않습니다. 기관은 재무와 신용, 사업 계획을 함께 심사합니다.",
+    en: "A patent alone does not decide funding. Institutions also review accounts, credit and the business plan.",
+  } satisfies T,
+  check: { ko: "기업 사전진단", en: "Company check" } satisfies T,
+};
+
 export const checklist = {
   title: { ko: "상담 {b}준비 자료{/b}", en: "What to {b}prepare{/b}" } satisfies T,
   lead: { ko: "아래 자료가 있으면 첫 상담에서 신청 가능한 자금을 바로 검토할 수 있습니다. 일부만 있어도 상담은 가능합니다.", en: "With these we can review your options at the first meeting. You can still consult us with only some of them." } satisfies T,

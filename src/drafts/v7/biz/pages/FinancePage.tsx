@@ -4,6 +4,7 @@ import { notices } from "../content/company";
 import BizShell from "../components/BizShell";
 import PageHero from "../components/PageHero";
 import Checklist from "../components/Checklist";
+import PatentGuide from "../components/PatentGuide";
 import ServiceBlock, { ServiceHead } from "../components/ServiceBlock";
 import { SectionHead } from "../components/ui";
 
@@ -55,6 +56,8 @@ export default function FinancePage({ locale }: { locale: Locale }) {
           <p className="bz-container pt-7 text-[16px] text-ink-soft">{transfer.note[locale]}</p>
         </div>
       </section>
+
+      <PatentGuide locale={locale} />
 
       <section id="compare" className="bz-container py-20 sm:py-28">
         <SectionHead title={fundingCopy.tableTitle[locale]} />

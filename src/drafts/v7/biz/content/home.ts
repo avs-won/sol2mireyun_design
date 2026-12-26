@@ -86,7 +86,7 @@ export const faq = {
         en: "A patent alone does not decide it. Loans and guarantees also review accounts and credit, and public R&D funding reviews the project plan and research staff. We look at all of these first, then tell you what you can apply for.",
       },
       page: "finance",
-      hash: "loan",
+      hash: "patent-status",
     },
     {
       q: { ko: "보조금과 출연금은 어떻게 다른가요?", en: "How do subsidies differ from R&D contributions?" },
