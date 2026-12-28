@@ -77,12 +77,13 @@ const jsonLd = {
     ? {}
     : {
         telephone: "+82-2-558-****",
-        faxNumber: "+82-2-558-****",
+        faxNumber: "+82-504-461-****",
         email: contact.email,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "○○동",
-          addressLocality: "강남구",
+          streetAddress: "서울특별시 서초구 ○○동 ○○빌딩",
+          addressLocality: "서초구",
+          postalCode: "*****",
           addressRegion: "서울특별시",
           addressCountry: "KR",
         },

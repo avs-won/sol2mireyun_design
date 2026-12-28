@@ -10,7 +10,6 @@ import type { BusinessSlug, Locale } from "./businesses";
 export const navContent: Record<
   Locale,
   {
-    brandSub: string;
     logoAlt: string;
     links: Array<{ id: string; label: string }>;
     companiesBtn: string;
@@ -27,14 +26,12 @@ export const navContent: Record<
   }
 > = {
   ko: {
-    brandSub: "미래연 그룹",
     logoAlt: "미래연 그룹 로고",
     links: [
       { id: "businesses", label: "계열사" },
       { id: "philosophy", label: "그룹 소개" },
       { id: "process", label: "사업 체계" },
       { id: "values", label: "고객별 서비스" },
-      { id: "news", label: "소식·자료" },
       { id: "contact", label: "문의" },
     ],
     companiesBtn: "계열사 홈페이지",
@@ -45,19 +42,17 @@ export const navContent: Record<
       business: "사업 법인",
       foundation: "공익 법인",
     },
-    openSite: "홈페이지 이동",
+    openSite: "홈페이지 바로가기",
     newTabHint: "새 탭에서 열림",
     skipToMain: "본문으로 건너뛰기",
   },
   en: {
-    brandSub: "Mireyun Group",
     logoAlt: "Mireyun Group Logo",
     links: [
       { id: "businesses", label: "Companies" },
       { id: "philosophy", label: "About" },
       { id: "process", label: "Process" },
       { id: "values", label: "Services" },
-      { id: "news", label: "News" },
       { id: "contact", label: "Contact" },
     ],
     companiesBtn: "Company sites",
@@ -68,7 +63,7 @@ export const navContent: Record<
       business: "Businesses",
       foundation: "Nonprofit",
     },
-    openSite: "Visit site",
+    openSite: "Visit website",
     newTabHint: "Opens in a new tab",
     skipToMain: "Skip to main content",
   },
@@ -80,7 +75,6 @@ export const heroContent: Record<
     identityLine: string;
     lines: string[];
     sub: string;
-    cta: string;
     entitiesHeading: string;
   }
 > = {
@@ -88,14 +82,12 @@ export const heroContent: Record<
     identityLine: "미래연 그룹",
     lines: ["태양처럼 빛나도록,", "그림자처럼 늘 곁에서."],
     sub: "특허·상표 출원은 국제특허법률사무소 미래연, 기술이전과 IP 금융은 ㈜솔투미래연, 청소년 문화예술교육은 사단법인 꿈을 키우는 세상이 맡고 있습니다.",
-    cta: "계열사 보기",
     entitiesHeading: "계열사 홈페이지 바로가기",
   },
   en: {
     identityLine: "SOL2 MIREYUN GROUP",
     lines: ["So you shine like the Sun,", "always beside you like a Shadow."],
     sub: "Mireyun International Patent & Law Firm files patents and trademarks, Sol2 Mireyun Co., Ltd. handles technology transfer and IP finance, and Growing Dreams Association runs arts education for young people.",
-    cta: "See our companies",
     entitiesHeading: "Company websites",
   },
 };
@@ -105,24 +97,18 @@ export const businessesSectionContent: Record<
   {
     title: string;
     lead: string;
-    openSiteShort: string;
-    newTabHint: string;
     servicesLabel: string;
   }
 > = {
   ko: {
     title: "계열사",
     lead: "특허법률사무소, 기술사업화 회사, 사단법인이 각자의 사업을 운영합니다. 상담과 문의는 각 홈페이지에서 받습니다.",
-    openSiteShort: "홈페이지 바로가기",
-    newTabHint: "새 탭에서 열림",
-    servicesLabel: "주요 업무",
+    servicesLabel: "업무별 바로가기",
   },
   en: {
     title: "Our companies",
     lead: "A patent and law firm, a commercialization company and a nonprofit association, each running its own work. Consultations are handled on each website.",
-    openSiteShort: "Visit website",
-    newTabHint: "Opens in a new tab",
-    servicesLabel: "Main services",
+    servicesLabel: "Go to a service",
   },
 };
 
@@ -316,31 +302,73 @@ export const processContent: Record<
   {
     title: string;
     lead: string;
+    /** 화면 낭독기용 단계 이름 */
     stepLabel: string;
-    steps: Array<{ title: string; caption: string; owners: BusinessSlug[] }>;
+    /** 단계마다 담당 법인(slug) · 하는 일(works) · 상담 버튼(cta) · 그 법인 홈페이지의 업무 위치(path). 원의 색과 아래 판이 여기서 나온다 */
+    steps: Array<{ title: string; links: Array<{ slug: "ip" | "biz"; works: string[]; cta: string; path: string }> }>;
     ownerNames: Record<"ip" | "biz", string>;
+    /** 담당 법인 이름 위 표기 — "{n}"에 단계 번호가 들어간다 */
+    stageOwner: string;
+    worksLabel: string;
+    workLink: string;
+    newTabHint: string;
     expertsLabel: string;
     expertsDesc: string;
     experts: string[];
     networkLabel: string;
     networkDesc: string;
     network: Array<{ label: string; role: string; items: string }>;
-    detailLinks: Array<{ slug: "ip" | "biz"; label: string }>;
+    detailLinks: Array<{ slug: "ip" | "biz"; label: string; path: string }>;
   }
 > = {
   ko: {
     title: "기술사업화 업무 단계",
     lead: "비즈니스 모델 수립부터 투자 유치까지 특허법률사무소와 솔투미래연이 단계를 나누어 맡습니다. 한 단계만 따로 맡기실 수도 있습니다.",
-    stepLabel: "단계",
+    stepLabel: "{n}단계",
     steps: [
-      { title: "비즈니스 모델 수립", caption: "사업 기회 발굴, 시장 분석", owners: ["biz"] },
-      { title: "기술 로드맵 구축", caption: "기술사업화 전략, 선행기술조사", owners: ["biz", "ip"] },
-      { title: "지식재산권 확보", caption: "출원, 권리화, 분쟁 점검", owners: ["ip"] },
-      { title: "제품 개발", caption: "R&D, 시제품, 정부 과제 연계", owners: ["biz"] },
-      { title: "시장 진입", caption: "인증, 규제 대응, 수요 기업 발굴", owners: ["biz"] },
-      { title: "확산·성장", caption: "투자 유치, IP 금융, 해외 진출", owners: ["biz"] },
+      {
+        title: "비즈니스 모델 수립",
+        links: [
+          { slug: "biz", works: ["사업 기회 발굴", "시장 분석"], cta: "사업화 전략 상담 신청", path: "/technology#strategy" },
+        ],
+      },
+      {
+        title: "기술 로드맵 구축",
+        links: [
+          { slug: "biz", works: ["기술사업화 전략", "기술로드맵"], cta: "기술로드맵 상담 신청", path: "/technology#strategy" },
+          { slug: "ip", works: ["선행기술조사", "특허맵"], cta: "선행기술조사 상담 신청", path: "/practice#research" },
+        ],
+      },
+      {
+        title: "지식재산권 확보",
+        links: [
+          { slug: "ip", works: ["출원", "권리화", "분쟁 점검"], cta: "특허 출원 상담 신청", path: "/practice#patents" },
+        ],
+      },
+      {
+        title: "제품 개발",
+        links: [
+          { slug: "biz", works: ["R&D", "시제품", "정부 과제 연계"], cta: "정부지원사업 상담 신청", path: "/finance#grant" },
+        ],
+      },
+      {
+        title: "시장 진입",
+        links: [
+          { slug: "biz", works: ["인증", "규제 대응", "수요 기업 발굴"], cta: "기업인증 상담 신청", path: "/growth#certification" },
+        ],
+      },
+      {
+        title: "확산·성장",
+        links: [
+          { slug: "biz", works: ["투자 유치", "IP 금융", "해외 진출"], cta: "투자유치 상담 신청", path: "/finance#invest" },
+        ],
+      },
     ],
     ownerNames: { ip: "특허법률사무소", biz: "솔투미래연" },
+    stageOwner: "{n}단계 담당",
+    worksLabel: "주요 업무",
+    workLink: "업무 내용 보기",
+    newTabHint: "새 탭에서 열림",
     expertsLabel: "참여 인력",
     expertsDesc: "단계별 업무를 담당하는 변리사와 분야별 전문가입니다.",
     experts: [
@@ -372,23 +400,58 @@ export const processContent: Record<
       },
     ],
     detailLinks: [
-      { slug: "ip", label: "특허법률사무소 업무 분야" },
-      { slug: "biz", label: "솔투미래연 사업 안내" },
+      { slug: "ip", label: "특허법률사무소 업무 분야", path: "/practice" },
+      { slug: "biz", label: "솔투미래연 기술거래·사업화", path: "/technology" },
     ],
   },
   en: {
     title: "Six stages of commercialization",
     lead: "From the business model to investment, the patent & law firm and Sol2 Mireyun share the stages. You can also ask for a single stage.",
-    stepLabel: "Stage",
+    stepLabel: "Stage {n}",
     steps: [
-      { title: "Business model", caption: "Opportunity and market analysis", owners: ["biz"] },
-      { title: "Technology roadmap", caption: "Commercialization strategy, prior art search", owners: ["biz", "ip"] },
-      { title: "IP protection", caption: "Filing, prosecution, dispute check", owners: ["ip"] },
-      { title: "Product development", caption: "R&D, prototypes, government projects", owners: ["biz"] },
-      { title: "Market entry", caption: "Certification, regulation, buyer search", owners: ["biz"] },
-      { title: "Scale & growth", caption: "Investment, IP finance, overseas markets", owners: ["biz"] },
+      {
+        title: "Business model",
+        links: [
+          { slug: "biz", works: ["Opportunity search", "Market analysis"], cta: "Ask about strategy", path: "/technology#strategy" },
+        ],
+      },
+      {
+        title: "Technology roadmap",
+        links: [
+          { slug: "biz", works: ["Commercialization strategy", "Technology roadmap"], cta: "Ask about roadmaps", path: "/technology#strategy" },
+          { slug: "ip", works: ["Prior art search", "Patent maps"], cta: "Ask about prior art", path: "/practice#research" },
+        ],
+      },
+      {
+        title: "IP protection",
+        links: [
+          { slug: "ip", works: ["Filing", "Prosecution", "Dispute check"], cta: "Ask about filing", path: "/practice#patents" },
+        ],
+      },
+      {
+        title: "Product development",
+        links: [
+          { slug: "biz", works: ["R&D", "Prototypes", "Government projects"], cta: "Ask about grants", path: "/finance#grant" },
+        ],
+      },
+      {
+        title: "Market entry",
+        links: [
+          { slug: "biz", works: ["Certification", "Regulation", "Buyer search"], cta: "Ask about certification", path: "/growth#certification" },
+        ],
+      },
+      {
+        title: "Scale & growth",
+        links: [
+          { slug: "biz", works: ["Investment", "IP finance", "Overseas markets"], cta: "Ask about investment", path: "/finance#invest" },
+        ],
+      },
     ],
     ownerNames: { ip: "Patent & Law", biz: "Sol2 Mireyun" },
+    stageOwner: "Stage {n}, handled by",
+    worksLabel: "What we do",
+    workLink: "See the service",
+    newTabHint: "Opens in a new tab",
     expertsLabel: "Our people",
     expertsDesc: "Patent attorneys and specialists who handle each stage.",
     experts: [
@@ -420,35 +483,9 @@ export const processContent: Record<
       },
     ],
     detailLinks: [
-      { slug: "ip", label: "Patent & law firm: practice areas" },
-      { slug: "biz", label: "Sol2 Mireyun: services" },
+      { slug: "ip", label: "Patent & law firm: practice areas", path: "/practice" },
+      { slug: "biz", label: "Sol2 Mireyun: technology transfer", path: "/technology" },
     ],
-  },
-};
-
-export const newsSectionContent: Record<
-  Locale,
-  {
-    title: string;
-    expandLabel: string;
-    collapseLabel: string;
-    visitSource: string;
-    newTabHint: string;
-  }
-> = {
-  ko: {
-    title: "소식·자료",
-    expandLabel: "내용 펼치기",
-    collapseLabel: "내용 접기",
-    visitSource: "자세히 보기",
-    newTabHint: "새 탭에서 열림",
-  },
-  en: {
-    title: "News & resources",
-    expandLabel: "Expand summary",
-    collapseLabel: "Collapse summary",
-    visitSource: "Read more",
-    newTabHint: "Opens in a new tab",
   },
 };
 
@@ -462,7 +499,6 @@ export const contactContent: Record<
     phoneLabel: string;
     emailLabel: string;
     addressLabel: string;
-    addressEn: string;
     form: {
       nameLabel: string;
       namePlaceholder: string;
@@ -489,7 +525,6 @@ export const contactContent: Record<
     phoneLabel: "대표 전화",
     emailLabel: "이메일",
     addressLabel: "주소",
-    addressEn: "Gangnam-gu, Seoul, Republic of Korea",
     form: {
       nameLabel: "성함",
       namePlaceholder: "홍길동",
@@ -515,7 +550,6 @@ export const contactContent: Record<
     phoneLabel: "Phone",
     emailLabel: "Email",
     addressLabel: "Office",
-    addressEn: "Gangnam-gu, Seoul, Republic of Korea",
     form: {
       nameLabel: "Name",
       namePlaceholder: "Jane Doe",

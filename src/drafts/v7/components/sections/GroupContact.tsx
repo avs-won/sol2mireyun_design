@@ -16,7 +16,7 @@ type Props = {
  */
 export default function GroupContact({ locale }: Props) {
   const t = contactContent[locale];
-  const displayAddress = locale === "en" ? (contact.masked ? "Gangnam-gu, Seoul, Korea" : t.addressEn) : contact.address;
+  const displayAddress = locale === "en" ? contact.addressEn : contact.address;
 
   const [formOpen, setFormOpen] = useState(false);
   const [name, setName] = useState("");

@@ -7,8 +7,7 @@ import { Icon } from "./ui";
 import { INSTAGRAM_URL } from "@/drafts/v7/content/channels";
 
 export function addressFor(locale: Locale): string {
-  if (locale === "ko") return contact.address;
-  return contact.masked ? "Gangnam-gu, Seoul, Korea" : location.addressEn;
+  return locale === "ko" ? contact.address : contact.addressEn;
 }
 
 export default function Footer({ locale }: { locale: Locale }) {

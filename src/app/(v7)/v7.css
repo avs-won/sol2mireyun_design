@@ -218,27 +218,73 @@ button:focus-visible .v7-roll-track {
   transform-origin: left center;
 }
 
-/* ---------- BLT 식 원형 아웃라인 화살표 (호버 시 해당 법인 시그니처 컬러 점등) ---------- */
-.v7-circle-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9999px;
-  border: 1px solid var(--accent-color, #111315);
-  color: var(--accent-color, #111315);
-  transition:
-    background-color 300ms var(--ease-ae),
-    color 300ms var(--ease-ae),
-    transform 300ms var(--ease-ae);
+/* ---------- 계열사 사이트로 들어가는 버튼 ----------
+   .v7-enter      색 판 위의 흰색 버튼 (글자 = 법인 색)
+   .v7-door       법인 색으로 채운 링크 판. 안에 .v7-enter를 두거나, .v7-door-solid로 판 자체를 버튼으로 쓴다
+   .v7-enter-row  업무별 바로가기 한 줄
+   법인 색은 --accent-color로 받는다. 누를 수 있는 곳에 올리면 모두 검정으로 바뀐다.
+   크기는 유틸리티로 덮어쓸 수 있도록 components 레이어에 둔다. */
+@layer components {
+  .v7-enter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 10px;
+    background-color: #ffffff;
+    color: var(--accent-color, #101419);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    transition:
+      background-color 260ms var(--ease-ae),
+      color 260ms var(--ease-ae);
+  }
+  .v7-door {
+    background-color: var(--accent-color, #101419);
+    color: #ffffff;
+    transition: background-color 260ms var(--ease-ae);
+  }
+  .v7-enter-row {
+    transition:
+      background-color 260ms var(--ease-ae),
+      color 260ms var(--ease-ae),
+      box-shadow 260ms var(--ease-ae);
+  }
+  .v7-enter-arrow {
+    transition: transform 260ms var(--ease-ae);
+  }
 }
 
-.group:hover .v7-circle-arrow,
-a:focus-visible .v7-circle-arrow {
-  background-color: var(--accent-color, #111315);
-  color: #ffffff;
-  transform: translate(2px, -2px);
+@media (hover: hover) {
+  a.v7-enter:hover,
+  .v7-door:hover .v7-enter,
+  .v7-door-solid:hover {
+    background-color: #101419;
+    color: #ffffff;
+  }
+  .v7-enter-row:hover {
+    background-color: #ffffff;
+    color: var(--accent-color);
+    box-shadow:
+      -14px 0 0 #ffffff,
+      14px 0 0 #ffffff;
+  }
+  a:hover > .v7-enter-arrow,
+  .v7-door:hover .v7-enter-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+a.v7-enter:focus-visible,
+.v7-enter-row:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+.v7-door:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -6px;
 }
 
 /* ---------- 사진 줌 & 아코디언 ---------- */
@@ -260,56 +306,72 @@ a:focus-visible .v7-circle-arrow {
   overflow: hidden;
 }
 
-/* ---------- 세 법인 사진 패널 (Businesses) ----------
-   데스크톱 + 마우스 환경에서만: 기본은 세 패널 같은 폭·주요 업무 접힘,
-   올리거나 키보드로 들어가면 그 패널이 넓어지며 펼쳐짐. 터치·모바일은 항상 펼친 상태. */
-@media (min-width: 1024px) {
-  .v7-ent {
-    flex: 1 1 0%;
-    transition: flex-grow 700ms var(--ease-ae);
-  }
+/* ---------- 업무 단계 도식 (Process) ----------
+   담당 법인 색으로 채운 원 6개를 굵은 선으로 잇고, 고른 단계가 아래 판(담당 · 상담 버튼)으로 이어진다.
+   단계를 바꿀 때 위쪽 판이 접혀도 누른 원이 제자리에 있도록 스크롤 보정은 코드에서 한 번만 한다. */
+.v7-chain {
+  --node: 76px;
+  overflow-anchor: none;
 }
-
-@media (min-width: 1024px) and (hover: hover) {
-  .v7-ent-reveal {
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition:
-      grid-template-rows 600ms var(--ease-ae),
-      opacity 400ms ease;
-  }
-  .v7-ent:hover,
-  .v7-ent:focus-within {
-    flex-grow: 1.7;
-  }
-  .v7-ent:hover .v7-ent-reveal,
-  .v7-ent:focus-within .v7-ent-reveal {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    transition-delay: 120ms;
-  }
-}
-
-/* ---------- 일하는 방식 흐름도 (Process) ---------- */
-.v7-flow-node {
+.v7-chain-dot {
+  width: var(--node);
+  height: var(--node);
   transition:
-    transform 500ms var(--ease-ae),
-    box-shadow 500ms var(--ease-ae);
+    transform 420ms var(--ease-ae),
+    box-shadow 420ms var(--ease-ae);
 }
-.v7-flow-step:hover .v7-flow-node {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px -14px rgba(13, 74, 122, 0.55);
+.v7-chain-btn {
+  cursor: pointer;
+}
+.v7-chain-btn:focus-visible {
+  outline: 2px solid #101419;
+  outline-offset: 6px;
+}
+.v7-chain-more:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+.v7-chain-panel[data-active="true"] {
+  animation: v7-chain-in 360ms var(--ease-editorial) both;
+}
+@keyframes v7-chain-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (hover: hover) {
+  .v7-chain-btn:not([aria-expanded="true"]):hover .v7-chain-dot {
+    transform: scale(1.07);
+  }
+  .v7-chain-btn:hover .v7-chain-caret {
+    transform: translateY(3px);
+  }
+}
+.v7-chain-caret {
+  transition: transform 300ms var(--ease-ae);
+}
+@media (min-width: 1024px) {
+  .v7-chain {
+    --node: clamp(92px, 8.2vw, 120px);
+  }
+  .v7-chain-btn[aria-expanded="true"] .v7-chain-dot {
+    transform: scale(1.2);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v7-ent,
-  .v7-ent-reveal,
-  .v7-flow-node {
+  .v7-chain-panel[data-active="true"] {
+    animation: none;
+  }
+  .v7-enter,
+  .v7-enter-row,
+  .v7-enter-arrow,
+  .v7-door,
+  .v7-chain-dot {
     transition: none !important;
   }
   .v7-roll-track,
   .v7-link-line::after,
-  .v7-circle-arrow,
   .v7-photo-zoom,
   .v7-accordion,
   .v7-skip-link {
@@ -317,7 +379,8 @@ a:focus-visible .v7-circle-arrow {
   }
   .group:hover .v7-roll-track,
   .v7-roll:hover .v7-roll-track,
-  .group:hover .v7-circle-arrow {
+  .v7-door:hover .v7-enter-arrow,
+  a:hover > .v7-enter-arrow {
     transform: none !important;
   }
 }

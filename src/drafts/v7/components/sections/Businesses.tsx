@@ -4,8 +4,9 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { asset } from "@/lib/env";
 import { businesses, entityHighlights, type BusinessSlug, type Locale } from "@/drafts/v7/content/businesses";
-import { businessesSectionContent } from "@/drafts/v7/content/group";
+import { businessesSectionContent, navContent } from "@/drafts/v7/content/group";
 import { gsap, prefersReduced } from "@/drafts/v7/lib/motion";
+import EnterArrow from "../EnterArrow";
 
 type Props = {
   locale: Locale;
@@ -18,12 +19,14 @@ const photoFocus: Record<BusinessSlug, string> = {
 };
 
 /**
- * 계열사 — 사진 패널 3개
- * - 사진 · 이름 · 하는 일 한 줄만 먼저 보이고, 데스크톱(마우스)에서 올린 패널이 넓어지며 주요 업무 링크가 펼쳐진다.
- *   모바일 · 터치에서는 항상 펼쳐진 상태(v7.css `.v7-ent`). 패널 아래쪽은 법인 고유색으로 물든다.
+ * 계열사 — 법인 색 카드 3개
+ * - 사진 · 이름 · 하는 일 한 줄 → 큰 흰색 "홈페이지 바로가기" 버튼(카드의 빈 곳을 눌러도 같은 곳) → 업무별 바로가기 줄
+ * - 업무 줄은 마우스를 올리지 않아도 항상 보인다(2026-12 회의 의견: 세부 페이지로 들어가는 부분이 약함)
+ * - 넓은 화면에서는 subgrid로 세 카드의 버튼과 업무 줄 높이를 맞춘다
  */
 export default function Businesses({ locale }: Props) {
   const t = businessesSectionContent[locale];
+  const nav = navContent[locale];
   const basePrefix = locale === "en" ? "/v7/en" : "/v7";
   const rootRef = useRef<HTMLElement | null>(null);
 
@@ -78,9 +81,9 @@ export default function Businesses({ locale }: Props) {
   }, [locale]);
 
   return (
-    <section ref={rootRef} id="businesses" className="relative bg-paper py-20 text-ink sm:py-28">
+    <section ref={rootRef} id="businesses" className="relative bg-paper py-16 text-ink sm:py-22">
       <div className="v7-container">
-        <div className="grid gap-5 pb-12 lg:grid-cols-12 lg:items-end lg:pb-14">
+        <div className="grid gap-4 pb-9 lg:grid-cols-12 lg:items-end lg:pb-10">
           <div className="lg:col-span-6">
             <h2 className="v7-heading text-ink">
               <span className="v7-line-mask">
@@ -95,9 +98,7 @@ export default function Businesses({ locale }: Props) {
           </div>
         </div>
 
-        {/* 풀하이트 사진 패널 3개 — 사진·이름·역할 한 줄만 먼저 보이고,
-            데스크톱에서 올리면(또는 키보드 포커스) 그 패널이 넓어지며 주요 업무가 펼쳐짐 */}
-        <div className="flex flex-col gap-2 lg:h-[clamp(540px,72vh,700px)] lg:flex-row">
+        <div className="grid gap-3 lg:grid-cols-3 lg:gap-x-2 lg:gap-y-0">
           {businesses.map((biz) => {
             const hl = entityHighlights[biz.slug];
             const pageHref = asset(`${basePrefix}/${biz.slug}`);
@@ -105,92 +106,72 @@ export default function Businesses({ locale }: Props) {
               <article
                 key={biz.slug}
                 data-v7-entity-col
-                style={{ "--accent-color": biz.theme.accent } as CSSProperties}
-                className="v7-ent group relative isolate flex min-h-[500px] flex-col overflow-hidden bg-obsidian text-white sm:min-h-[460px] lg:min-h-0"
+                style={{ "--accent-color": biz.theme.accent, backgroundColor: biz.theme.accent } as CSSProperties}
+                className="group relative flex flex-col overflow-hidden text-white lg:row-span-4 lg:grid lg:grid-rows-subgrid"
               >
-                <div data-v7-entity-media className="absolute inset-0 -z-10">
+                <div data-v7-entity-media className="relative h-[210px] overflow-hidden sm:h-[280px] lg:h-[clamp(200px,26vh,300px)]">
                   <div data-v7-entity-img className="absolute inset-0">
                     <Image
                       src={asset(biz.theme.image)}
                       alt={biz.theme.imageAlt[locale]}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      sizes="(max-width: 1024px) 100vw, 34vw"
                       priority={biz.slug === "ip"}
                       className={`v7-photo-zoom object-cover group-hover:scale-[1.04] ${photoFocus[biz.slug]}`}
                     />
                   </div>
-                  {/* 위는 살짝 어둡게(라벨 가독성), 아래는 법인 고유색으로 물듦 */}
                   <div
                     aria-hidden="true"
                     className="absolute inset-0"
                     style={{
-                      background: `linear-gradient(180deg, rgba(9,11,14,0.5) 0%, rgba(9,11,14,0.08) 26%, rgba(9,11,14,0.28) 50%, ${biz.theme.accent}f2 100%)`,
+                      background: `linear-gradient(180deg, rgba(9,11,14,0.5) 0%, rgba(9,11,14,0.06) 42%, ${biz.theme.accent}00 55%, ${biz.theme.accent} 100%)`,
                     }}
                   />
+                  <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 px-6 pt-5 text-[15px] lg:px-8 lg:pt-6">
+                    <span className="font-bold tracking-[-0.015em]">{biz.roleTag[locale]}</span>
+                    <span className="text-right font-medium text-white/85">{biz.entityType[locale]}</span>
+                  </div>
                 </div>
 
-                {/* 상단: 사업 분야 / 법인격 */}
-                <div className="flex items-start justify-between gap-3 p-6 sm:p-7">
-                  <span className="pt-1 text-[14.5px] font-bold tracking-[-0.015em]">{biz.roleTag[locale]}</span>
-                  <span className="pt-1 text-right text-[13px] font-medium text-white/80">{biz.entityType[locale]}</span>
+                <div className="relative -mt-0.5 bg-[var(--accent-color)] px-6 pt-1.5 lg:px-8">
+                  <h3 className="text-[clamp(25px,2.2vw,34px)] font-bold leading-[1.2] tracking-[-0.038em]">{biz.name[locale]}</h3>
+                  <p className="mt-2.5 text-[16.5px] font-medium leading-[1.55] tracking-[-0.02em] text-white/90">{hl.headline[locale]}</p>
                 </div>
 
-                {/* 하단: 이름 · 역할 한 줄 → (펼침) 주요 업무 · 바로가기 */}
-                <div className="mt-auto p-6 sm:p-7 lg:p-8">
-                  <h3 className="text-[clamp(26px,2.3vw,36px)] font-bold leading-[1.18] tracking-[-0.035em]">
-                    <a
-                      href={pageHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline"
-                    >
-                      {biz.name[locale]}
-                      <span className="sr-only"> ({t.newTabHint})</span>
-                    </a>
-                  </h3>
-                  <p className="mt-3 max-w-[34ch] text-[16px] font-medium leading-[1.55] tracking-[-0.02em] text-white/88 sm:text-[17px]">
-                    {hl.headline[locale]}
-                  </p>
-
-                  <div className="v7-ent-reveal grid">
-                    <div className="min-h-0 overflow-hidden">
-                      <p className="mt-6 text-[12px] font-bold tracking-[0.06em] text-white/65">{t.servicesLabel}</p>
-                      <ul className="relative z-10 mt-2.5 flex flex-wrap gap-2">
-                        {hl.services[locale].map((svc) => (
-                          <li key={svc.label}>
-                            <a
-                              href={`${pageHref}${svc.path}#${svc.anchor}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex border border-white/35 bg-black/15 px-3 py-1.5 text-[13.5px] font-semibold backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-ink"
-                            >
-                              {svc.label}
-                              <span className="sr-only"> ({t.newTabHint})</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/25 pt-5">
-                    <span className="text-[14px] font-bold">
-                      <span className="v7-roll">
-                        <span className="v7-roll-track">
-                          <span className="v7-roll-copy">{t.openSiteShort}</span>
-                          <span aria-hidden="true" className="v7-roll-clone">
-                            {t.openSiteShort}
-                          </span>
-                        </span>
-                      </span>
+                <div className="px-6 pt-6 lg:px-8">
+                  <a
+                    href={pageHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v7-enter min-h-[62px] px-6 text-[18px] after:absolute after:inset-0 after:content-['']"
+                  >
+                    <span>
+                      <span className="sr-only">{biz.name[locale]} </span>
+                      {nav.openSite}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/60 text-[14px] font-bold transition-[background-color,color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white group-hover:text-[var(--accent-color)]"
-                    >
-                      ↗
-                    </span>
-                  </div>
+                    <EnterArrow size={20} />
+                    <span className="sr-only">({nav.newTabHint})</span>
+                  </a>
+                </div>
+
+                <div className="px-6 pb-7 pt-7 lg:px-8 lg:pb-9">
+                  <p className="text-[15px] font-semibold text-white/85">{t.servicesLabel}</p>
+                  <ul className="mt-2.5 border-t border-white/30">
+                    {hl.services[locale].map((svc) => (
+                      <li key={svc.label} className="border-b border-white/30">
+                        <a
+                          href={`${pageHref}${svc.path}#${svc.anchor}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="v7-enter-row relative z-10 flex min-h-[52px] items-center justify-between gap-4 text-[17px] font-bold leading-[1.35] tracking-[-0.03em]"
+                        >
+                          {svc.label}
+                          <EnterArrow size={15} />
+                          <span className="sr-only">({nav.newTabHint})</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             );

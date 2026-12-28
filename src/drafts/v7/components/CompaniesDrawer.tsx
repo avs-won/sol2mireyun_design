@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import { asset } from "@/lib/env";
 import { businesses, type BusinessCategory, type Locale } from "@/drafts/v7/content/businesses";
 import { navContent } from "@/drafts/v7/content/group";
+import EnterArrow from "./EnterArrow";
 
 type Props = {
   open: boolean;
@@ -17,7 +18,7 @@ type FilterKey = "all" | BusinessCategory;
 /**
  * LG × OLYMPIA 결 계열사 드로어 (v7)
  * - 0px 직각 순백 서피스 + 밑줄형 세그먼트 탭(전체 / 사업 법인 / 공익 법인)
- * - 법인격 명시 · 고유 딥톤 좌측 2px 바 · BLT식 원형 화살표 · 포커스 트랩 완비
+ * - 법인 색 카드 + 흰색 "홈페이지 바로가기" 버튼(첫 화면 입구와 같은 모양) · 포커스 트랩
  */
 export default function CompaniesDrawer({ open, onClose, locale, returnFocusRef }: Props) {
   const t = navContent[locale];
@@ -144,7 +145,7 @@ export default function CompaniesDrawer({ open, onClose, locale, returnFocusRef 
           </div>
         </div>
 
-        <div className="divide-y divide-line px-8">
+        <div className="grid gap-2 p-6">
           {visibleList.map((biz) => (
             <a
               key={biz.slug}
@@ -153,25 +154,14 @@ export default function CompaniesDrawer({ open, onClose, locale, returnFocusRef 
               rel="noopener noreferrer"
               onClick={onClose}
               style={{ "--accent-color": biz.theme.accent } as CSSProperties}
-              className="group relative flex items-start justify-between gap-4 py-7 pl-4 transition-colors hover:bg-stone/50"
+              className="v7-door block p-6"
             >
-              <span
-                aria-hidden="true"
-                className="absolute bottom-7 left-0 top-7 w-[2px] transition-all duration-300 group-hover:w-[3px]"
-                style={{ backgroundColor: biz.theme.accent }}
-              />
-
-              <div className="min-w-0">
-                <span className="text-[12.5px] font-bold" style={{ color: biz.theme.accent }}>
-                  {biz.roleTag[locale]}
-                </span>
-                <h3 className="mt-1.5 text-[19px] font-bold tracking-[-0.028em] text-ink">{biz.name[locale]}</h3>
-                <p className="mt-1.5 text-[14px] leading-[1.66] text-ink-soft">{biz.shortDesc[locale]}</p>
-                <p className="mt-2.5 text-[12px] text-ink-mute">{biz.subdomain}</p>
-              </div>
-
-              <span aria-hidden="true" className="v7-circle-arrow mt-1 shrink-0 text-[13px] font-bold">
-                ↗
+              <span className="block text-[14.5px] font-semibold text-white/85">{biz.roleTag[locale]}</span>
+              <span className="mt-1 block text-[22px] font-bold leading-[1.25] tracking-[-0.035em]">{biz.name[locale]}</span>
+              <span className="mt-1.5 block text-[14.5px] leading-[1.6] text-white/90">{biz.shortDesc[locale]}</span>
+              <span className="v7-enter mt-4 min-h-[52px] px-5">
+                {t.openSite}
+                <EnterArrow />
               </span>
               <span className="sr-only">({t.newTabHint})</span>
             </a>

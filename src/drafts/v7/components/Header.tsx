@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { asset } from "@/lib/env";
 import { businesses, type Locale } from "@/drafts/v7/content/businesses";
 import { navContent } from "@/drafts/v7/content/group";
 import CompaniesDrawer from "./CompaniesDrawer";
+import EnterArrow from "./EnterArrow";
 
 type Props = {
   locale: Locale;
@@ -91,23 +92,26 @@ export default function Header({ locale }: Props) {
         }`}
       >
         <div className="v7-container flex h-full items-center justify-between gap-4">
-          {/* 좌측: 브랜드 로고 + 워드마크 */}
-          <a href="#top" className="flex shrink-0 items-center gap-3 focus-visible:outline-offset-4">
+          {/* 좌측: MIREYUN GROUP 로고 — 어두운 첫 화면에서는 흰색, 흰 헤더에서는 원래 색 */}
+          <a href="#top" className="relative block h-[54px] w-[100px] shrink-0 focus-visible:outline-offset-4">
             <Image
-              src={asset("/brand/logo.png")}
+              src={asset("/brand/mireyun-group-white.svg")}
               alt={t.logoAlt}
-              width={109}
-              height={54}
+              fill
+              sizes="100px"
               priority
-              className={`h-7 w-auto transition-all duration-300 ${isLightMode ? "brightness-0" : "brightness-0 invert"}`}
+              unoptimized
+              className={`object-contain transition-opacity duration-300 ${isLightMode ? "opacity-0" : "opacity-100"}`}
             />
-            <span
-              className={`border-l pl-3 text-[14px] font-bold tracking-[-0.02em] transition-colors ${
-                isLightMode ? "border-line-strong text-ink" : "border-white/30 text-white"
-              }`}
-            >
-              {t.brandSub}
-            </span>
+            <Image
+              src={asset("/brand/mireyun-group.svg")}
+              alt=""
+              fill
+              sizes="100px"
+              priority
+              unoptimized
+              className={`object-contain transition-opacity duration-300 ${isLightMode ? "opacity-100" : "opacity-0"}`}
+            />
           </a>
 
           {/* 중앙: 데스크톱 내비게이션 */}
@@ -192,10 +196,8 @@ export default function Header({ locale }: Props) {
               onClick={() => setDrawerOpen(true)}
               aria-haspopup="dialog"
               aria-expanded={drawerOpen}
-              className={`group hidden h-9 items-center gap-2 border px-4 text-[13px] font-semibold transition-colors lg:inline-flex ${
-                isLightMode
-                  ? "border-ink bg-transparent text-ink hover:bg-ink hover:text-paper"
-                  : "border-white/35 bg-white/8 text-white backdrop-blur-xs hover:border-white hover:bg-white hover:text-ink"
+              className={`group hidden h-11 items-center px-5 text-[14.5px] font-bold tracking-[-0.02em] transition-colors lg:inline-flex ${
+                isLightMode ? "bg-ink text-paper hover:bg-ink-soft" : "bg-white text-ink hover:bg-stone-deep"
               }`}
             >
               <span className="v7-roll">
@@ -205,9 +207,6 @@ export default function Header({ locale }: Props) {
                     {t.companiesBtn}
                   </span>
                 </span>
-              </span>
-              <span aria-hidden="true" className="text-[11px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                ↗
               </span>
             </button>
 
@@ -248,7 +247,29 @@ export default function Header({ locale }: Props) {
             id="v7-mobile-menu"
             className="relative z-10 max-h-full overflow-y-auto border-b border-line bg-paper px-5 py-6 text-ink shadow-xl"
           >
-            <nav aria-label={locale === "ko" ? "모바일 메뉴" : "Mobile navigation"} className="flex flex-col divide-y divide-line">
+            <p className="text-[15px] font-bold tracking-[-0.02em] text-ink">{t.drawerTitle}</p>
+            <div className="mt-3 grid gap-1.5">
+              {businesses.map((biz) => (
+                <a
+                  key={biz.slug}
+                  href={asset(`${basePrefix}/${biz.slug}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  style={{ "--accent-color": biz.theme.accent } as CSSProperties}
+                  className="v7-door v7-door-solid flex min-h-[64px] items-center justify-between gap-4 px-5 py-2.5"
+                >
+                  <span>
+                    <span className="block text-[13.5px] font-semibold text-white/85">{biz.roleTag[locale]}</span>
+                    <span className="block text-[17.5px] font-bold leading-[1.3] tracking-[-0.03em]">{biz.shortName[locale]}</span>
+                  </span>
+                  <EnterArrow />
+                  <span className="sr-only">({t.newTabHint})</span>
+                </a>
+              ))}
+            </div>
+
+            <nav aria-label={locale === "ko" ? "모바일 메뉴" : "Mobile navigation"} className="mt-6 flex flex-col divide-y divide-line border-t border-line">
               {t.links.map((item) => (
                 <a
                   key={item.id}
@@ -260,31 +281,6 @@ export default function Header({ locale }: Props) {
                 </a>
               ))}
             </nav>
-
-            <div className="mt-5 border-t border-line pt-4">
-              <p className="text-[12px] font-semibold text-ink-mute">{t.drawerTitle}</p>
-              <div className="mt-2.5 flex flex-col divide-y divide-line">
-                {businesses.map((biz) => (
-                  <a
-                    key={biz.slug}
-                    href={asset(`${basePrefix}/${biz.slug}`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between gap-3 py-3 text-[14.5px] font-semibold text-ink"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <span className="h-3.5 w-[3px] shrink-0 rounded-full" style={{ backgroundColor: biz.theme.accent }} aria-hidden="true" />
-                      <span>{biz.name[locale]}</span>
-                    </span>
-                    <span aria-hidden="true" style={{ color: biz.theme.accent }}>
-                      ↗
-                    </span>
-                    <span className="sr-only">({t.newTabHint})</span>
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       )}

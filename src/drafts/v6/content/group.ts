@@ -243,7 +243,6 @@ export const contactContent: Record<
     phoneLabel: string;
     emailLabel: string;
     addressLabel: string;
-    addressEn: string;
     form: {
       nameLabel: string;
       namePlaceholder: string;
@@ -270,7 +269,6 @@ export const contactContent: Record<
     phoneLabel: "대표 전화",
     emailLabel: "이메일",
     addressLabel: "오피스",
-    addressEn: "Gangnam-gu, Seoul, Republic of Korea",
     form: {
       nameLabel: "성함",
       namePlaceholder: "홍길동",
@@ -296,7 +294,6 @@ export const contactContent: Record<
     phoneLabel: "Phone",
     emailLabel: "Email",
     addressLabel: "Office",
-    addressEn: "Gangnam-gu, Seoul, Republic of Korea",
     form: {
       nameLabel: "Name",
       namePlaceholder: "Jane Doe",

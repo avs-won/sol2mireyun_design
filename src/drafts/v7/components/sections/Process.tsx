@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { asset } from "@/lib/env";
 import { getBusiness, type Locale } from "@/drafts/v7/content/businesses";
 import { processContent } from "@/drafts/v7/content/group";
-import { gsap, prefersReduced } from "@/drafts/v7/lib/motion";
+import { gsap, prefersReduced, ScrollTrigger } from "@/drafts/v7/lib/motion";
+import EnterArrow from "../EnterArrow";
 
 type Props = {
   locale: Locale;
@@ -46,15 +47,249 @@ function FlowIcon({ index }: { index: number }) {
     </>,
   ];
   return (
-    <svg viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true" className="h-6 w-6 lg:h-7 lg:w-7">
+    <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className="h-auto w-[40%]">
       {paths[index] ?? paths[0]}
     </svg>
   );
 }
 
-/** 1→6단계로 갈수록 진해지는 단일 흐름(민트 → 딥블루). 앞 두 단계는 밝은 원이라 아이콘을 짙게 */
-const FLOW_RAMP = ["#e4f0eb", "#b9d9cd", "#73ac9d", "#358394", "#1d6689", "#0d4a7a"];
-const FLOW_GRADIENT = FLOW_RAMP.join(", ");
+type Owner = "ip" | "biz";
+type Copy = (typeof processContent)[Locale];
+type Step = Copy["steps"][number];
+
+const accentOf = (slug: Owner) => getBusiness(slug).theme.accent;
+const firstOwner = (step: Step) => accentOf(step.links[0].slug);
+const lastOwner = (step: Step) => accentOf(step.links[step.links.length - 1].slug);
+
+/** 한 줄로 이어 쓸 때 영문은 둘째 항목부터 소문자로 시작한다(R&D · IP 같은 약어는 그대로) */
+const inline = (works: string[]) =>
+  works.map((w, i) => (i > 0 && /^[A-Z][a-z]/.test(w) ? w[0].toLowerCase() + w.slice(1) : w)).join(", ");
+
+/** 두 법인이 함께 맡는 단계는 원을 반씩 칠한다 — 왼쪽은 앞 단계, 오른쪽은 다음 단계와 색이 이어진다 */
+const dotFill = (step: Step) => `linear-gradient(90deg, ${firstOwner(step)} 50%, ${lastOwner(step)} 50%)`;
+
+/** 넓은 화면에서 고른 원과 아래 판을 잇는 선. 두 법인이 맡으면 한 줄은 바로, 한 줄은 꺾여서 각자의 칸에 닿는다 */
+function Stems({ step, index, total }: { step: Step; index: number; total: number }) {
+  const center = ((index + 0.5) / total) * 100;
+  const n = step.links.length;
+  return (
+    <div data-v7-chain-stem aria-hidden="true" className="relative hidden h-[52px] lg:block">
+      {step.links.map((l, j) => {
+        const color = accentOf(l.slug);
+        if (j === 0) {
+          return (
+            <span
+              key={l.slug}
+              className="absolute inset-y-0 w-[6px]"
+              style={{ left: `calc(${center}% - ${n > 1 ? 9 : 3}px)`, backgroundColor: color }}
+            />
+          );
+        }
+        const target = ((j + 0.5) / n) * 100;
+        return (
+          <span key={l.slug}>
+            <span
+              className="absolute top-0 h-[32px] border-b-[6px] border-l-[6px]"
+              style={{ left: `calc(${center}% + 3px)`, right: `${100 - target}%`, borderColor: color }}
+            />
+            <span className="absolute top-[26px] bottom-0 w-[6px]" style={{ right: `${100 - target}%`, backgroundColor: color }} />
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+/** 고른 단계의 담당 법인과 상담 버튼. 한 법인이 맡는 단계는 오른쪽 절반에 주요 업무를 적는다 */
+function OwnerPanel({ step, index, t, locale, basePrefix }: { step: Step; index: number; t: Copy; locale: Locale; basePrefix: string }) {
+  const shared = step.links.length > 1;
+  const pad = "px-6 py-7 text-white sm:px-8 sm:py-9 lg:px-11 lg:py-10";
+  return (
+    <div className="pointer-events-auto grid grow lg:grid-cols-2">
+      {step.links.map((l) => {
+        const biz = getBusiness(l.slug);
+        return (
+          <div key={l.slug} className={`flex flex-col justify-between gap-7 ${pad}`} style={{ backgroundColor: biz.theme.accent }}>
+            <div>
+              <p className="text-[15px] font-semibold text-white/85 lg:text-[16px]">{t.stageOwner.replace("{n}", String(index + 1))}</p>
+              <p
+                className={`mt-1.5 text-[25px] font-bold leading-[1.25] tracking-[-0.04em] ${
+                  shared ? "lg:text-[clamp(24px,2.1vw,30px)]" : "sm:text-[30px] lg:text-[clamp(28px,2.7vw,38px)]"
+                }`}
+              >
+                {biz.name[locale]}
+              </p>
+              <p className={`mt-2.5 text-[16.5px] leading-[1.6] text-white/90 lg:text-[18px] ${shared ? "" : "lg:hidden"}`}>{inline(l.works)}</p>
+            </div>
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+              <a
+                href={asset(`${basePrefix}/${l.slug}/contact#form`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`v7-enter min-h-[60px] gap-6 px-6 lg:min-h-[66px] lg:text-[18px] ${
+                  shared ? "sm:min-w-[260px] sm:whitespace-nowrap lg:min-w-0 lg:max-xl:gap-4 lg:max-xl:px-5 xl:min-w-[290px]" : "sm:min-w-[300px]"
+                }`}
+                style={{ "--accent-color": biz.theme.accent } as CSSProperties}
+              >
+                {l.cta}
+                <EnterArrow />
+                <span className="sr-only">({t.newTabHint})</span>
+              </a>
+              <a
+                href={asset(`${basePrefix}/${l.slug}${l.path}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="v7-chain-more w-fit py-1 text-[15.5px] font-semibold whitespace-nowrap text-white underline decoration-white/45 decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-white"
+              >
+                {t.workLink}
+                <span className="sr-only">
+                  : {inline(l.works)} ({t.newTabHint})
+                </span>
+              </a>
+            </div>
+          </div>
+        );
+      })}
+
+      {!shared && (
+        <div className={`hidden lg:block ${pad}`} style={{ backgroundColor: firstOwner(step) }}>
+          <p className="text-[16px] font-semibold text-white/85">{t.worksLabel}</p>
+          <ul className="mt-3 border-t border-white/30">
+            {step.links[0].works.map((w) => (
+              <li key={w} className="border-b border-white/30 py-3.5 text-[clamp(18px,1.55vw,22px)] font-bold leading-[1.35] tracking-[-0.03em]">
+                {w}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * 업무 단계 — 원 6개(색 = 담당 법인)를 이어 순서와 담당을 먼저 보여 주고,
+ * 고른 단계 하나만 아래 판으로 이어 상담 버튼에 닿게 한다. 언제나 한 단계가 열려 있다.
+ * 1024px 이상은 가로로 잇고 판이 모두 같은 자리에 겹친다. 그보다 좁으면 세로로 잇고 판은 고른 단계 바로 아래에 열린다.
+ */
+function StageChain({ t, locale, basePrefix }: { t: Copy; locale: Locale; basePrefix: string }) {
+  const [active, setActive] = useState(0);
+  const pressed = useRef<{ el: HTMLElement; top: number } | null>(null);
+  const total = t.steps.length;
+
+  // 좁은 화면에서 위쪽 판이 접히며 누른 원이 밀려 올라가지 않도록 같은 자리에 붙잡아 둔다
+  useLayoutEffect(() => {
+    const p = pressed.current;
+    pressed.current = null;
+    if (!p) return;
+    const delta = p.el.getBoundingClientRect().top - p.top;
+    if (Math.abs(delta) > 1) {
+      const y = window.scrollY + delta;
+      const lenis = (window as Window & { __v7lenis?: { scrollTo: (y: number, o: { immediate: boolean; force: boolean }) => void } | null }).__v7lenis;
+      window.scrollTo({ top: y, behavior: "instant" });
+      lenis?.scrollTo(y, { immediate: true, force: true });
+    }
+    if (window.innerWidth < 1024) ScrollTrigger.refresh();
+  }, [active]);
+
+  return (
+    <ol data-v7-chain className="v7-chain lg:grid lg:grid-cols-6">
+      {t.steps.map((step, idx) => {
+        const open = idx === active;
+        const next = t.steps[idx + 1];
+        const line = next ? `${lastOwner(step)}, ${firstOwner(next)}` : "";
+        const id = `process-stage-${idx + 1}`;
+        return (
+          <li key={step.title} className="relative pb-7 last:pb-0 lg:contents">
+            {next && (
+              <span
+                aria-hidden="true"
+                className="absolute top-[calc(var(--node)/2)] -bottom-[calc(var(--node)/2)] left-[calc(var(--node)/2-3px)] w-[6px] lg:hidden"
+                style={{ background: `linear-gradient(180deg, ${line})` }}
+              />
+            )}
+
+            <h3 className="relative lg:row-start-1 lg:flex lg:flex-col lg:justify-end" style={{ gridColumn: idx + 1 } as CSSProperties}>
+              {next && (
+                <span
+                  data-v7-chain-line
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[calc(var(--node)*0.6-3px)] left-1/2 hidden h-[6px] w-full origin-left lg:block"
+                  style={{ background: `linear-gradient(90deg, ${line})` }}
+                />
+              )}
+              <button
+                type="button"
+                id={id}
+                aria-expanded={open}
+                aria-controls={`${id}-panel`}
+                onClick={(e) => {
+                  if (open) return;
+                  pressed.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top };
+                  setActive(idx);
+                }}
+                className="v7-chain-btn relative flex w-full items-center gap-5 text-left lg:flex-col-reverse lg:gap-0 lg:text-center"
+              >
+                <span className="flex shrink-0 items-center justify-center lg:h-[calc(var(--node)*1.2)]">
+                  <span data-v7-chain-node className="block rounded-full">
+                    <span
+                      className="v7-chain-dot flex flex-col items-center justify-center rounded-full text-white"
+                      style={{ background: dotFill(step) }}
+                    >
+                      <span className="text-[15px] font-bold leading-none tabular-nums lg:text-[17px]">
+                        <span aria-hidden="true">{idx + 1}</span>
+                        <span className="sr-only">{t.stepLabel.replace("{n}", String(idx + 1))}</span>
+                      </span>
+                      <span className="mt-1 flex w-full justify-center">
+                        <FlowIcon index={idx} />
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span data-v7-chain-text className="block lg:px-2 lg:pb-4">
+                  <span className="block text-[19px] font-bold leading-[1.3] tracking-[-0.035em] text-ink lg:text-[clamp(16.5px,1.45vw,21px)]">
+                    {step.title}
+                  </span>
+                  <span className="mt-1 flex flex-wrap gap-x-2 text-[15px] font-bold leading-[1.4] tracking-[-0.025em] lg:justify-center lg:text-[clamp(13.5px,1.1vw,16px)]">
+                    {step.links.map((l) => (
+                      <span key={l.slug} style={{ color: accentOf(l.slug) }}>
+                        {t.ownerNames[l.slug]}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+                {/* 아래에 내용이 열린다는 표시 — 열린 단계에서는 연결선이 그 자리를 대신한다 */}
+                <svg
+                  viewBox="0 0 18 10"
+                  width="18"
+                  height="10"
+                  fill="none"
+                  aria-hidden="true"
+                  className={`v7-chain-caret ml-auto shrink-0 lg:absolute lg:-bottom-[7px] lg:left-1/2 lg:ml-0 lg:-translate-x-1/2 ${open ? "invisible" : ""}`}
+                  style={{ color: lastOwner(step) }}
+                >
+                  <path d="m2 2 7 6 7-6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </h3>
+
+            <div
+              id={`${id}-panel`}
+              role="group"
+              aria-labelledby={id}
+              data-active={open}
+              className={`v7-chain-panel pointer-events-none relative mt-4 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:flex lg:flex-col ${open ? "" : "hidden lg:invisible"}`}
+            >
+              <Stems step={step} index={idx} total={total} />
+              <OwnerPanel step={step} index={idx} t={t} locale={locale} basePrefix={basePrefix} />
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 function NetworkIcon({ index }: { index: number }) {
   const c = { stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -92,8 +327,10 @@ function ExpertIcon() {
 
 /**
  * 사업 체계 (클라이언트 회사 소개서 기반)
- * ① 사업화 6단계 흐름도 — 아이콘 원 6개를 선으로 잇고 담당 법인을 색으로 구분
- *    (2026-12-14 "한눈에 파악" 피드백: 글 6칸 → 아이콘 흐름도, 모바일은 세로 타임라인)
+ * ① 업무 단계 도식(StageChain) — 이어진 원 6개, 원의 색과 이름표가 담당 법인이고
+ *    고른 단계가 담당 법인의 상담 버튼으로 이어진다.
+ *    (2026-12 회의 피드백 "서로 연결된 원형, 어느 단계에서 어디가 연결되는지 보이게"
+ *     + 사용자 피드백 "한눈에 이해되고 상담 버튼이 분명하게")
  * ② 참여 인력 · 협력기관
  * ③ 산하 법인 상세 페이지(새 탭) 바로가기
  */
@@ -106,35 +343,16 @@ export default function Process({ locale }: Props) {
     if (prefersReduced() || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      const trigger = { trigger: "[data-v7-process-steps]", start: "top 80%", end: "bottom 60%", scrub: true };
-      gsap.fromTo("[data-v7-process-line-x]", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: trigger });
-      gsap.fromTo("[data-v7-process-line-y]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: trigger });
+      const panel = '.v7-chain-panel[data-active="true"]';
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        scrollTrigger: { trigger: "[data-v7-chain]", start: "top 78%", once: true },
+      });
+      tl.fromTo("[data-v7-chain-node]", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, stagger: 0.08, clearProps: "transform,opacity" })
+        .fromTo("[data-v7-chain-line]", { scaleX: 0 }, { scaleX: 1, duration: 0.4, stagger: 0.08, clearProps: "transform" }, "<0.1")
+        .fromTo("[data-v7-chain-text]", { opacity: 0 }, { opacity: 1, duration: 0.45, stagger: 0.08, clearProps: "opacity" }, "<")
+        .fromTo(panel, { y: 20 }, { y: 0, duration: 0.55, clearProps: "transform" }, "<0.2");
 
-      gsap.fromTo(
-        "[data-v7-process-node]",
-        { scale: 0.55, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "back.out(1.6)",
-          clearProps: "transform,opacity",
-          scrollTrigger: { trigger: "[data-v7-process-steps]", start: "top 85%", once: true },
-        },
-      );
-      gsap.fromTo(
-        "[data-v7-process-text]",
-        { opacity: 0, y: 12 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.55,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: "[data-v7-process-steps]", start: "top 85%", once: true },
-        },
-      );
       gsap.fromTo(
         "[data-v7-chip]",
         { opacity: 0, y: 8 },
@@ -155,7 +373,7 @@ export default function Process({ locale }: Props) {
   return (
     <section ref={rootRef} id="process" className="relative bg-paper py-16 text-ink sm:py-22">
       <div className="v7-container">
-        <div className="grid gap-4 pb-10 lg:grid-cols-12 lg:items-end lg:gap-10">
+        <div className="grid gap-4 pb-10 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-14">
           <div className="lg:col-span-6">
             <h2 className="v7-heading text-ink">{t.title}</h2>
           </div>
@@ -164,60 +382,7 @@ export default function Process({ locale }: Props) {
           </div>
         </div>
 
-        {/* ① 사업화 6단계 흐름도 */}
-        <div data-v7-process-steps className="relative pt-2">
-          {/* 진행선: 데스크톱 가로(원 중심 연결) · 모바일 세로 */}
-          <div aria-hidden="true" className="absolute top-[calc(0.5rem+36px)] left-[36px] hidden h-[2px] w-[83.333%] bg-line lg:block">
-            <span data-v7-process-line-x className="absolute inset-0 origin-left" style={{ background: `linear-gradient(90deg, ${FLOW_GRADIENT})` }} />
-          </div>
-          <div aria-hidden="true" className="absolute top-[calc(0.5rem+28px)] bottom-12 left-[27px] w-[2px] bg-line lg:hidden">
-            <span data-v7-process-line-y className="absolute inset-0 origin-top" style={{ background: `linear-gradient(180deg, ${FLOW_GRADIENT})` }} />
-          </div>
-
-          <ol className="relative flex flex-col gap-7 lg:grid lg:grid-cols-6 lg:gap-0">
-            {t.steps.map((step, idx) => {
-              const fill = FLOW_RAMP[idx] ?? FLOW_RAMP[FLOW_RAMP.length - 1];
-              const light = idx < 2;
-              return (
-                <li key={step.title} className="v7-flow-step flex gap-5 lg:block lg:pr-6">
-                  <span
-                    data-v7-process-node
-                    className="v7-flow-node relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 lg:h-[72px] lg:w-[72px]"
-                    style={{
-                      backgroundColor: fill,
-                      borderColor: light ? FLOW_RAMP[idx + 2] : fill,
-                      color: light ? "#12543f" : "#ffffff",
-                    }}
-                  >
-                    <FlowIcon index={idx} />
-                  </span>
-                  <div data-v7-process-text className="pt-1 lg:pt-6">
-                    <p className="text-[12.5px] font-bold tabular-nums" style={{ color: light ? "#358394" : fill }}>
-                      <span className="sr-only">{t.stepLabel} </span>
-                      {idx + 1}
-                    </p>
-                    <h3 className="mt-1 text-[17px] font-bold leading-[1.35] tracking-[-0.03em] text-ink lg:text-[19px]">{step.title}</h3>
-                    <p className="mt-1.5 text-[13.5px] leading-[1.6] text-ink-soft">{step.caption}</p>
-                    <ul className="mt-3 flex flex-wrap gap-1.5">
-                      {step.owners.map((o) => {
-                        const biz = getBusiness(o);
-                        return (
-                          <li
-                            key={o}
-                            className="inline-flex px-2 py-0.5 text-[12px] font-bold text-white"
-                            style={{ backgroundColor: biz.theme.accent }}
-                          >
-                            {t.ownerNames[o as "ip" | "biz"]}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+        <StageChain t={t} locale={locale} basePrefix={basePrefix} />
 
         {/* ② 함께하는 사람과 기관 — 왼쪽: 무엇인지 한 줄 설명 / 오른쪽: 실제 목록 */}
         <div data-v7-network className="mt-16 border-t border-ink">
@@ -275,28 +440,21 @@ export default function Process({ locale }: Props) {
         </div>
 
         {/* ③ 산하 법인 상세 바로가기 (새 탭) */}
-        <div className="grid gap-px border-y border-line bg-line sm:grid-cols-2">
-          {t.detailLinks.map((link) => {
-            const biz = getBusiness(link.slug);
-            return (
-              <a
-                key={link.slug}
-                href={asset(`${basePrefix}/${link.slug}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 bg-paper py-4 text-[15px] font-bold text-ink sm:px-5 sm:first:pl-0"
-                style={{ ["--accent-color" as string]: biz.theme.accent }}
-              >
-                <span className="flex items-center gap-2.5">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: biz.theme.accent }} />
-                  {link.label}
-                </span>
-                <span className="v7-circle-arrow h-8 w-8 text-[13px]" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            );
-          })}
+        <div className="grid gap-2 sm:grid-cols-2">
+          {t.detailLinks.map((link) => (
+            <a
+              key={link.slug}
+              href={asset(`${basePrefix}/${link.slug}${link.path}`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="v7-door v7-door-solid flex min-h-[72px] items-center justify-between gap-5 px-6 py-4 text-[18px] font-bold leading-[1.35] tracking-[-0.03em] lg:min-h-[84px] lg:px-8 lg:text-[20px]"
+              style={{ "--accent-color": getBusiness(link.slug).theme.accent } as CSSProperties}
+            >
+              {link.label}
+              <EnterArrow size={20} />
+              <span className="sr-only">({t.newTabHint})</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { asset } from "@/lib/env";
 import { businesses, type Locale } from "@/drafts/v7/content/businesses";
-import { heroContent } from "@/drafts/v7/content/group";
+import { heroContent, navContent } from "@/drafts/v7/content/group";
 import { gsap, prefersReduced, SplitText } from "@/drafts/v7/lib/motion";
+import EnterArrow from "../EnterArrow";
 
 type Props = {
   locale: Locale;
@@ -19,12 +20,12 @@ const HERO_POSTER = "/v5/hero-sol.jpg";
 
 /**
  * 섹션 1 — 풀블리드 100dvh WebM 시네마틱 그룹 본사 Hero (v7)
- * - 한화(풀스크린 영상 · 철학) × 기흥(1그룹-N계열사 즉시 인지) × Richemont(하단 3단 직각 보더 퀵 바) × Novo Holdings(한 줄 법인 실체 정의)
- * - 방문 후 3초 안에 "미래연 그룹 본사"와 산하 3개 독립 법인(특허법률사무소 · 주식회사 · 사단법인)의 실체를 완벽히 인식
- * - GSAP SplitText 문자 마스크 리빌 + 듀얼 슬롯 롤링 CTA + 직각(0px) 지주사 버튼 문법
+ * - 배경 영상 위에 슬로건과 소개, 아래에 계열사로 들어가는 큰 입구 3개(법인 색 판 + 흰색 버튼, 새 탭)
+ * - 첫 화면에서 누를 곳은 이 입구 3개뿐이다. 스크롤만 시키는 버튼은 두지 않는다(2026-12 회의 의견).
  */
 export default function Hero({ locale, onVideoReady }: Props) {
   const t = heroContent[locale];
+  const nav = navContent[locale];
   const basePrefix = locale === "en" ? "/v7/en" : "/v7";
 
   const rootRef = useRef<HTMLElement | null>(null);
@@ -228,7 +229,7 @@ export default function Hero({ locale, onVideoReady }: Props) {
     <section
       ref={rootRef}
       id="top"
-      className="relative flex h-[100dvh] min-h-[680px] flex-col justify-between overflow-hidden bg-obsidian text-white"
+      className="relative flex min-h-[max(100dvh,600px)] flex-col lg:min-h-[max(100dvh,680px)] justify-between overflow-hidden bg-obsidian text-white"
     >
       {/* 풀블리드 A/B 크로스페이드 WebM 배경 영상 */}
       <div ref={bgRef} className="pointer-events-none absolute inset-0 will-change-transform">
@@ -277,7 +278,7 @@ export default function Hero({ locale, onVideoReady }: Props) {
       <div className="h-[var(--header-h)] shrink-0" aria-hidden="true" />
 
       {/* 메인 히어로 카피 — 지주사 정체성 선언 + 시그니처 슬로건 + 0px 직각 CTA */}
-      <div className="v7-container relative z-10 my-auto pt-4">
+      <div className="v7-container relative z-10 my-auto pt-7">
         <div className="max-w-[940px]">
           <p
             data-v7-hero-fade
@@ -303,29 +304,15 @@ export default function Hero({ locale, onVideoReady }: Props) {
 
           <p
             data-v7-hero-fade
-            className="mt-6 max-w-[58ch] text-[clamp(15px,1.2vw,18px)] font-normal leading-[1.76] text-white/82"
+            className={`mt-6 max-w-[58ch] text-[clamp(15px,1.2vw,18px)] font-normal leading-[1.76] text-white/82 ${
+              // 낮은 휴대폰 화면에서는 계열사 입구 3개가 첫 화면에 다 보이는 것을 먼저 챙긴다
+              locale === "en" ? "max-md:[@media(max-height:760px)]:hidden" : "max-md:[@media(max-height:630px)]:hidden"
+            }`}
           >
             {t.sub}
           </p>
 
-          <div data-v7-hero-fade className="mt-8 flex flex-wrap items-center gap-3.5">
-            {/* Exor · Richemont 식 0px 직각 솔리드 CTA + AE 롤링 텍스트 */}
-            <a
-              href="#businesses"
-              className="group inline-flex h-12 items-center gap-3 bg-white px-7 text-[14px] font-bold text-ink transition-colors hover:bg-stone-deep"
-            >
-              <span className="v7-roll">
-                <span className="v7-roll-track">
-                  <span className="v7-roll-copy">{t.cta}</span>
-                  <span aria-hidden="true" className="v7-roll-clone">
-                    {t.cta}
-                  </span>
-                </span>
-              </span>
-              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">
-                ↓
-              </span>
-            </a>
+        </div>
 
             <button
               type="button"
@@ -339,68 +326,47 @@ export default function Hero({ locale, onVideoReady }: Props) {
                     ? "배경 영상 일시정지"
                     : "Pause background video"
               }
-              className="inline-flex h-12 items-center gap-2 border border-white/30 bg-black/25 px-4 text-[12.5px] font-medium text-white/85 backdrop-blur-xs transition-colors hover:border-white hover:text-white"
+              className="absolute right-[var(--gutter)] top-[18px] inline-flex size-10 items-center justify-center rounded-full border border-white/35 bg-black/25 text-white/85 backdrop-blur-xs transition-colors hover:border-white hover:text-white lg:bottom-0 lg:top-auto"
             >
-              {isPaused ? (
-                <>
-                  <svg viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true">
-                    <path d="M2.5 1.8l7.5 4.2-7.5 4.2V1.8z" />
-                  </svg>
-                  <span>{locale === "ko" ? "재생" : "Play"}</span>
-                </>
-              ) : (
-                <>
-                  <svg viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true">
-                    <rect x="2.2" y="2" width="2.4" height="8" />
-                    <rect x="7.4" y="2" width="2.4" height="8" />
-                  </svg>
-                  <span>{locale === "ko" ? "일시정지" : "Pause"}</span>
-                </>
-              )}
+              <svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor" aria-hidden="true">
+                {isPaused ? (
+                  <path d="M2.5 1.8l7.5 4.2-7.5 4.2V1.8z" />
+                ) : (
+                  <path d="M2.2 2h2.4v8H2.2zM7.4 2h2.4v8H7.4z" />
+                )}
+              </svg>
             </button>
-          </div>
-        </div>
       </div>
 
-      {/* 하단 Richemont × 기흥식 1px 직각 3단 독립 법인 엔트리 바 — 3초 안에 3개 법인 실체와 역할 인지 */}
-      <nav
-        aria-label={t.entitiesHeading}
-        data-v7-hero-fade
-        className="relative z-10 border-t border-white/18 bg-[#0d1014]/55 pb-[74px] backdrop-blur-md sm:pb-[76px]"
-      >
-        <div className="v7-container grid grid-cols-3 divide-x divide-white/15">
+      {/* 계열사 입구 — 넓은 화면은 가로 3칸, 휴대폰은 세로 3줄 */}
+      <nav aria-label={t.entitiesHeading} data-v7-hero-fade className="relative z-10 pb-[76px] pt-6 sm:pb-[88px]">
+        <ul className="v7-container grid gap-1.5 md:grid-cols-3 md:gap-2">
           {businesses.map((biz) => (
-            <a
-              key={biz.slug}
-              href={asset(`${basePrefix}/${biz.slug}`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative flex flex-col justify-between gap-1 px-3 py-4 first:pl-0 last:pr-0 transition-colors hover:bg-white/[0.06] sm:flex-row sm:items-center sm:px-6 sm:py-5"
-            >
-              {/* 상단 2px 법인 시그니처 컬러 라인 (호버 시 좌→우 확장) */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-[0.28] transition-transform duration-500 group-hover:scale-x-100"
-                style={{ backgroundColor: biz.theme.bright }}
-              />
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 text-[10.5px] font-bold leading-tight sm:text-[12px]">
-                  <span style={{ color: biz.theme.bright }}>{biz.roleTag[locale]}</span>
-                  <span className="hidden text-white/55 md:inline">{biz.entityType[locale]}</span>
-                </div>
-                <span className="mt-1 block text-[11.5px] font-bold leading-snug text-white sm:truncate sm:text-[15.5px]">
-                  {biz.shortName[locale]}
-                </span>
-              </div>
-              <span
-                aria-hidden="true"
-                className="hidden shrink-0 text-[14px] font-semibold text-white/65 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white sm:inline"
+            <li key={biz.slug}>
+              <a
+                href={asset(`${basePrefix}/${biz.slug}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ "--accent-color": biz.theme.accent } as CSSProperties}
+                className="v7-door flex h-full items-center justify-between gap-4 py-2.5 pl-5 pr-2.5 md:flex-col md:items-stretch md:gap-5 md:p-5 lg:p-6"
               >
-                ↗
-              </span>
-            </a>
+                <span className="min-w-0">
+                  <span className="block text-[13.5px] font-semibold leading-[1.4] text-white/85 md:text-[15px] lg:text-[16px]">
+                    {biz.roleTag[locale]}
+                  </span>
+                  <span className="mt-0.5 block text-[18.5px] font-bold leading-[1.25] tracking-[-0.035em] md:mt-1 md:text-[clamp(18px,1.9vw,28px)]">
+                    {biz.shortName[locale]}
+                  </span>
+                </span>
+                <span className="v7-enter size-12 shrink-0 justify-center md:h-14 md:w-auto md:justify-between md:gap-2 md:px-4 md:text-[16px] md:whitespace-nowrap lg:px-5 lg:text-[18px]">
+                  <span className="sr-only md:not-sr-only">{nav.openSite}</span>
+                  <EnterArrow />
+                </span>
+                <span className="sr-only">({nav.newTabHint})</span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </nav>
     </section>
   );

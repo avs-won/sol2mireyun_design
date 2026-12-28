@@ -241,8 +241,7 @@ export const notices: T<string[]> = {
 };
 
 export const location = {
-  // 주의: 동 이름 · 번지 · 한글 건물명은 쓰지 않는다 (scripts/deploy-draft.mjs 연락처 점검에 걸림)
-  addressEn: "Gangnam-gu, Seoul",
+  // 주소(한글·영문)는 공용 contact(src/content/site.ts)를 쓴다
   address: { ko: "주소", en: "Address" } satisfies T,
   phone: { ko: "전화", en: "Phone" } satisfies T,
   fax: { ko: "팩스", en: "Fax" } satisfies T,

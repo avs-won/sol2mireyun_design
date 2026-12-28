@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { asset } from "@/lib/env";
 import { getBusiness, type Locale } from "@/drafts/v7/content/businesses";
 import { navContent, valuesContent } from "@/drafts/v7/content/group";
 import { gsap, prefersReduced } from "@/drafts/v7/lib/motion";
+import EnterArrow from "../EnterArrow";
 
 type Props = {
   locale: Locale;
@@ -106,8 +107,8 @@ export default function Values({ locale }: Props) {
               <li
                 key={c.id}
                 data-v7-step-card
-                className="group relative flex flex-col p-8 text-white sm:p-10 lg:min-h-[380px]"
-                style={{ backgroundColor: accent }}
+                className="group relative flex flex-col p-6 pt-8 text-white sm:p-10 lg:min-h-[400px] lg:p-8 xl:p-10"
+                style={{ "--accent-color": accent, backgroundColor: accent } as CSSProperties}
               >
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white" style={{ color: accent }}>
                   <CustomerIcon id={c.id} />
@@ -118,21 +119,18 @@ export default function Values({ locale }: Props) {
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
-                <a
-                  href={asset(`${basePrefix}/${c.slug}${c.link.path}#${c.link.anchor}`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto flex items-center justify-between gap-4 pt-8 text-[15px] font-bold outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline"
-                >
-                  <span className="border-b border-white/40 pb-1 transition-colors group-hover:border-white">{c.link.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                <div className="mt-auto pt-8">
+                  <a
+                    href={asset(`${basePrefix}/${c.slug}${c.link.path}#${c.link.anchor}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v7-enter min-h-[62px] px-6 text-[17.5px] after:absolute after:inset-0 after:content-['']"
                   >
-                    ↗
-                  </span>
-                  <span className="sr-only"> ({nav.newTabHint})</span>
-                </a>
+                    {c.link.label}
+                    <EnterArrow size={20} />
+                    <span className="sr-only">({nav.newTabHint})</span>
+                  </a>
+                </div>
               </li>
             );
           })}

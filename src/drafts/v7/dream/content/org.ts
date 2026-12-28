@@ -365,7 +365,7 @@ export const organization: { root: L; units: OrgUnit[]; board: L; advisors: L } 
   advisors: { ko: "자문위원: 대학 교수, 문화예술 현장 전문가", en: "Advisors: professors and arts professionals" },
 };
 
-/** 오시는 길 — 주소 · 전화는 그룹 공용 contact(마스킹 규칙 적용)를 쓴다. 기존 사이트 기준 같은 건물 */
+/** 오시는 길 — 주소 · 전화는 그룹 공용 contact(마스킹 규칙 적용)를 쓴다. 꿈키세도 함께 이전했는지는 클라이언트 확인 필요(2026-12-28) */
 export const locationCopy = {
   title: { ko: "오시는 길", en: "Location" } as L,
   labels: {
@@ -374,5 +374,4 @@ export const locationCopy = {
     fax: { ko: "팩스", en: "Fax" } as L,
     map: { ko: "네이버 지도에서 보기", en: "Open map" } as L,
   },
-  addressEn: "Gangnam-gu, Seoul",
 };
