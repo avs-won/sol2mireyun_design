@@ -74,7 +74,9 @@
 
 - `RESEND_API_KEY` — Resend API 키
 - `CONTACT_FROM_EMAIL` — Resend에서 인증한 도메인의 보내는 주소
-- `CONTACT_TO_EMAIL` — 받는 주소 (비우면 ma********@gmail.com)
+- `CONTACT_TO_EMAIL` — 받는 주소
+
+화면에 보이는 전화 · 팩스 · 이메일 · 주소도 환경 변수(`NEXT_PUBLIC_CONTACT_*`, `NEXT_PUBLIC_DREAM_*`)에서 읽습니다. 저장소가 공개 상태라 코드에는 적지 않으며, 값이 없으면 가린 연락처가 나옵니다.
 
 키가 없으면 폼은 "지금은 온라인 접수를 받을 수 없습니다"와 함께 전화 · 이메일을 안내합니다. (가짜 성공 메시지를 띄우지 않습니다.)
 

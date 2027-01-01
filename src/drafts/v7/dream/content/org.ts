@@ -4,17 +4,23 @@
  * - 기존 사이트는 본문이 대부분 이미지였으므로 텍스트로 다시 옮겨 적었다.
  * - 임원 · 자문위원 개인 명단은 2018년 이전 자료라 최신 여부를 알 수 없어 싣지 않았다(정식 오픈 전 확인).
  */
-import { contact } from "@/content/site";
+import { contact, telHref } from "@/content/site";
 import type { DreamPage, Locale } from "../i18n";
 
 type L<T = string> = Record<Locale, T>;
 
 /**
- * 꿈키세 고유 연락처 — dreamtogether.kr 하단 표기(전화 · 팩스 · 이메일) 기준.
+ * 꿈키세 고유 연락처 — dreamtogether.kr 하단 표기(전화 · 팩스 · 이메일) 기준. 실제 값은 환경 변수(NEXT_PUBLIC_DREAM_*)에 둔다.
  * 주소는 그룹 공용 `contact.address`(같은 건물)를 쓰고, 공개 시안 빌드(NEXT_PUBLIC_MASK_CONTACT=1)에서는
  * 그룹 연락처와 같은 규칙으로 가린다. 후원 계좌번호는 원본 출처를 확인하지 못해 싣지 않았다(정식 오픈 전 확인).
  */
-export const dreamContact = contact.masked
+const real = {
+  phone: process.env.NEXT_PUBLIC_DREAM_PHONE || "",
+  fax: process.env.NEXT_PUBLIC_DREAM_FAX || "",
+  email: process.env.NEXT_PUBLIC_DREAM_EMAIL || "",
+};
+
+export const dreamContact = contact.masked || Object.values(real).some((v) => !v)
   ? {
       phone: "070-4099-****",
       phoneHref: "#contact",
@@ -24,11 +30,11 @@ export const dreamContact = contact.masked
       masked: true,
     }
   : {
-      phone: "070-4099-****",
-      phoneHref: "tel:0704099****",
-      fax: "02-508-****",
-      email: "dream******@gmail.com",
-      emailHref: "mailto:dream******@gmail.com",
+      phone: real.phone,
+      phoneHref: telHref(real.phone),
+      fax: real.fax,
+      email: real.email,
+      emailHref: `mailto:${real.email}`,
       masked: false,
     };
 

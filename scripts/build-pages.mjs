@@ -9,6 +9,7 @@
 // - 평소 개발(npm run dev)과 정식 배포 빌드(npm run build)에는 영향이 없다.
 
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,11 +26,15 @@ if (!base.startsWith("/")) {
   process.exit(1);
 }
 
+// 이 컴퓨터의 .env.local 에 실제 연락처가 있어도 공개 빌드에는 섞이지 않게 빈 값으로 덮는다
+const contactEnv = readFileSync(join(root, ".env.example"), "utf8").match(/^NEXT_PUBLIC_(?:CONTACT|DREAM)_\w+/gm) ?? [];
+
 const r = spawnSync(process.execPath, [join(root, "node_modules/next/dist/bin/next"), "build"], {
   cwd: root,
   stdio: "inherit",
   env: {
     ...process.env,
+    ...Object.fromEntries(contactEnv.map((k) => [k, ""])),
     DEPLOY_TARGET: "pages",
     NEXT_PUBLIC_BASE_PATH: base,
     NEXT_PUBLIC_SITE_URL: site,

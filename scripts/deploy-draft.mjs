@@ -29,8 +29,25 @@ const site = `https://${user}.github.io${base}`;
 /** gh-pages 루트에서 지우지 않고 남겨 둘 것 */
 const KEEP = new Set([".git", ".nojekyll", "v1"]);
 
-/** 결과물 어디에도 나오면 안 되는 실제 연락처 */
-const SENSITIVE = []; // 실제 연락처 목록은 공개 저장소에서 뺐다
+/**
+ * 결과물 어디에도 나오면 안 되는 실제 연락처.
+ * 저장소가 공개 상태라 번호를 직접 적지 않고 "연락처처럼 생긴 글자"를 모두 찾는다(입력칸 예시 번호는 제외).
+ * 이 컴퓨터에 .env.local 이 있으면 거기 적힌 실제 값도 함께 찾는다.
+ */
+const SENSITIVE = [
+  /(?<!\d)(?!010-0000-0000)0\d{1,3}-\d{3,4}-\d{4}(?!\d)/,
+  /\+82-\d{1,3}-\d{3,4}-\d{4}/,
+  /tel:\+?\d/,
+  /[\w.+-]+@(?:gmail|naver|daum|hanmail)\.(?:com|net)/i,
+  /[가-힣]+(?:대로|로)\s?\d+길\s?\d/,
+  /[가-힣]+동\s\d+-\d+/,
+  /\d+\s[A-Z][a-z]+-(?:daero|ro)\b/,
+];
+const local = join(root, ".env.local");
+if (existsSync(local))
+  for (const [, v] of readFileSync(local, "utf8").matchAll(/^(?:NEXT_PUBLIC_(?:CONTACT|DREAM)_\w+|CONTACT_TO_EMAIL)="?([^"\r\n]+)"?/gm))
+    for (const s of new Set([v, encodeURIComponent(v), v.replace(/\D/g, "").length >= 9 ? v.replace(/\D/g, "") : v]))
+      SENSITIVE.push(new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 
 /* 1. 연락처를 가린 정적 빌드 → out/ */
 const r = spawnSync(process.execPath, [join(root, "scripts/build-pages.mjs"), "--base", base, "--site", site], { stdio: "inherit" });

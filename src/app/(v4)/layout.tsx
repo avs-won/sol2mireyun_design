@@ -6,7 +6,7 @@ import Header from "@/drafts/v4/components/Header";
 import SmoothScroll from "@/drafts/v4/components/SmoothScroll";
 import DraftSwitcher from "@/components/DraftSwitcher";
 import { asset, IS_DRAFT } from "@/lib/env";
-import { contact, site } from "@/content/site";
+import { contactJsonLd, site } from "@/content/site";
 import { ceo } from "@/content/ceo";
 
 const serif = localFont({
@@ -69,21 +69,7 @@ const jsonLd = {
   url: site.url,
   logo: `${site.url}/brand/logo.png`,
   description: site.description,
-  ...(contact.masked
-    ? {}
-    : {
-        telephone: "+82-2-558-****",
-        faxNumber: "+82-504-461-****",
-        email: contact.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "서울특별시 서초구 ○○동 ○○빌딩",
-          addressLocality: "서초구",
-          postalCode: "*****",
-          addressRegion: "서울특별시",
-          addressCountry: "KR",
-        },
-      }),
+  ...contactJsonLd,
   founder: { "@type": "Person", name: ceo.name, jobTitle: ceo.role },
   areaServed: "KR",
   knowsAbout: ["특허", "지식재산 권리화", "기술이전", "기술거래", "기술사업화", "IP 금융", "특허맵"],

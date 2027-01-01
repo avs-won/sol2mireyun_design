@@ -1,4 +1,4 @@
-// 회사 기본 정보 — 기존 사이트(sol2mireyun.com)에서 옮겨 왔다. 주소·팩스는 2026-12 회의에서 받은 새 값이다.
+// 회사 기본 정보 — 기존 사이트(sol2mireyun.com)에서 옮겨 왔다. 연락처는 환경 변수에서 읽는다.
 
 export const site = {
   name: "미래연 그룹",
@@ -23,11 +23,23 @@ type Contact = {
 };
 
 /**
- * 공개 시안 빌드(NEXT_PUBLIC_MASK_CONTACT=1)에서는 연락처를 가린다.
- * 빌드 때 값이 고정되므로 가린 빌드의 결과물에는 실제 연락처가 들어가지 않는다.
+ * 저장소가 공개 상태라 실제 연락처는 코드에 적지 않고 환경 변수에서 읽는다(로컬은 `.env.local`, 이름은 `.env.example`).
+ * 값이 하나라도 비어 있거나 공개 시안 빌드(NEXT_PUBLIC_MASK_CONTACT=1)면 가린 값을 쓴다.
+ * NEXT_PUBLIC_ 값은 빌드 때 글자 그대로 바뀌므로 `process.env.이름`을 줄여 쓰거나 반복문으로 읽지 말 것.
  */
+const real = {
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
+  fax: process.env.NEXT_PUBLIC_CONTACT_FAX || "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS || "",
+  addressEn: process.env.NEXT_PUBLIC_CONTACT_ADDRESS_EN || "",
+  mapQuery: process.env.NEXT_PUBLIC_CONTACT_MAP_QUERY || "",
+};
+
+export const telHref = (phone: string) => `tel:${phone.replace(/\D/g, "")}`;
+
 export const contact: Contact =
-  process.env.NEXT_PUBLIC_MASK_CONTACT === "1"
+  process.env.NEXT_PUBLIC_MASK_CONTACT === "1" || Object.values(real).some((v) => !v)
     ? {
         phone: "02-558-****",
         phoneHref: "#contact",
@@ -40,16 +52,34 @@ export const contact: Contact =
         masked: true,
       }
     : {
-        phone: "02-558-****",
-        phoneHref: "tel:02558****",
-        fax: "0504-461-****",
-        email: "ma********@gmail.com",
-        emailHref: "mailto:ma********@gmail.com",
-        address: "서울특별시 서초구 ○○동 ○○빌딩",
-        addressEn: "Seocho-gu, Seoul 06626, Korea",
-        mapHref: "https://map.naver.com/p/search/" + encodeURIComponent("서울특별시 서초구 ○○동 ○○빌딩"),
+        phone: real.phone,
+        phoneHref: telHref(real.phone),
+        fax: real.fax,
+        email: real.email,
+        emailHref: `mailto:${real.email}`,
+        address: real.address,
+        addressEn: real.addressEn,
+        mapHref: "https://map.naver.com/p/search/" + encodeURIComponent(real.mapQuery),
         masked: false,
       };
+
+/** 검색엔진용(JSON-LD) 연락처 — 가린 상태에서는 넣지 않는다. 주소 형식: "(우편번호) 시도 시군구 나머지" */
+const [, postalCode, addressRegion, addressLocality, streetAddress] = contact.address.match(/^\((\d{5})\)\s+(\S+)\s+(\S+)\s+(.+)$/) ?? [];
+export const contactJsonLd = contact.masked
+  ? {}
+  : {
+      telephone: `+82-${contact.phone.slice(1)}`,
+      faxNumber: `+82-${contact.fax.slice(1)}`,
+      email: contact.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: streetAddress ?? contact.address,
+        addressLocality,
+        postalCode,
+        addressRegion,
+        addressCountry: "KR",
+      },
+    };
 
 export const entities = [
   {

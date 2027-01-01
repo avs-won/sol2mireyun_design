@@ -1,7 +1,7 @@
 // 문의 폼 → 메일 발송 (Resend). 기존 사이트의 /api/contact 와 같은 JSON 계약을 쓴다.
 // 필요한 환경 변수 (README 참고):
 //   RESEND_API_KEY      — Resend API 키 (없으면 503을 돌려주고, 화면은 전화·이메일로 안내)
-//   CONTACT_TO_EMAIL    — 받는 주소 (기본: 기존 사이트의 문의 메일)
+//   CONTACT_TO_EMAIL    — 받는 주소 (없으면 503)
 //   CONTACT_FROM_EMAIL  — 보내는 주소 (Resend에서 인증한 도메인의 주소)
 
 type Payload = {
@@ -51,11 +51,11 @@ export async function POST(request: Request) {
   if (limited(ip)) return Response.json({ ok: false, error: "too_many_requests" }, { status: 429 });
 
   const key = process.env.RESEND_API_KEY;
-  if (!key) {
+  const to = process.env.CONTACT_TO_EMAIL;
+  if (!key || !to) {
     return Response.json({ ok: false, error: "mail_not_configured" }, { status: 503 });
   }
 
-  const to = process.env.CONTACT_TO_EMAIL || "ma********@gmail.com";
   const from = process.env.CONTACT_FROM_EMAIL || "미래연 홈페이지 <onboarding@resend.dev>";
 
   const text = [

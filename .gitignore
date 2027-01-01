@@ -43,3 +43,20 @@ next-env.d.ts
 
 # local AI tooling
 /.claude/
+
+# 내부 문서 — 저장소가 공개 상태라 회의 내용 · 클라이언트 메모가 든 문서는 올리지 않는다
+/AGENTS.md
+/CLAUDE.md
+
+# 클라이언트 원본 자료
+*.ai
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.hwp
+*.hwpx
+*.pdf
+!/public/**/*.pdf
